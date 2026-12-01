@@ -72,9 +72,10 @@ commands and a 21-point skeleton (normalised points, never pixels). Needs radspi
 cargo build --release --locked
 ```
 
-Copy `target/release/gestures[.exe]` to `bin/<os>-<arch>/`; `.github/workflows/native-plugins.yml` builds the three
-systems. The SDK comes from a radspider checkout beside this repository (`../radspider`) and must have controllers
-(radspider branch `plugin-api-10` until it is merged: run the workflow with `radspider_ref = plugin-api-10`).
+Copy `target/release/gestures[.exe]` to `bin/<os>-<arch>/` (built by hand: there is no CI). Linux: `--target
+x86_64-unknown-linux-musl` (static). Windows from Linux: `--target x86_64-pc-windows-gnu` with mingw-w64. macOS: on a
+Mac, `--target aarch64-apple-darwin`. The SDK comes from a radspider checkout beside this repository (`../radspider`)
+and must have controllers (radspider branch `plugin-api-10` until it is merged).
 `THIRD-PARTY-NOTICES.txt`: `cargo about generate -c about.toml notices.hbs > THIRD-PARTY-NOTICES.txt` (radspider's
 accepted licences plus IJG; Windows, Linux musl and macOS targets).
 
@@ -95,5 +96,5 @@ prints the protocol 6 messages a landmark file gives (one JSON line each), with 
 | Replay | `cargo test`: `replay_gives_the_expected_messages` runs `tests/replay.jsonl` (synthetic: none → open hand 1.5 s → index down → pinch right → open hand up → swipe right → V → two-hand spread → fist 1.5 s → none) and asserts `searching, engaging, armed, scroll start/+y/end, window start/+x/end, pan start/−y/end, next_series, open_mpr, zoom start/−y/end, paused`; with no `next_series` in the vocabulary the swipe sends `next_viewport`; HUD skeleton within 0–1, ≤ 64 points; map parser; One-Euro. 5 passed. `cargo clippy --all-targets`: clean |
 | Models | Real ONNX files downloaded through the code above (SHA-256 matched). Same photo (tfjs-models `hand-pose-detection/test_data/hands.jpg`, two open hands, one upside down, letterboxed to 640×480) through this port and through OpenCV Zoo's reference Python (`mp_palmdet.py`, `mp_handpose.py`, OpenCV DNN): both find 2 hands, confidence 0.99, wrist within 2 px (513.5, 91.6 vs 511.7, 92.5); this port classifies both as open; tracking from landmarks re-finds both |
 | Host | radspider `plugin-api-10` (`17b0e5b`), a temporary test (not committed) on its `tests/plugins.rs` helpers: `Registry::install` accepts the manifest; `Controller::start` runs the Linux executable: `hello`, three *Loading the hand models* statuses, then the camera error (no camera here) as an `error`, and the controller stays running |
-| Windows build | `bin/windows-x86_64/gestures.exe` cross-compiled here (`x86_64-pc-windows-gnu`, mingw-w64), not by the workflow's MSVC job (it stops at the missing `RADSPIDER_READ_TOKEN`). Imports only Windows system DLLs (kernel32, Media Foundation, ole32, bcrypt, crypt32, ws2_32, msvcrt…); the GCC runtime is linked in statically (GPL-3.0 with the GCC Runtime Library Exception, which allows this). Not run on Windows |
-| Not run | A real camera, a real hand, the GUI (HUD, consent, Settings), the Windows executable on Windows, macOS (no executable: it needs Apple's SDK, i.e. the workflow) |
+| Windows build | `bin/windows-x86_64/gestures.exe` cross-compiled here (`x86_64-pc-windows-gnu`, mingw-w64). Imports only Windows system DLLs (kernel32, Media Foundation, ole32, bcrypt, crypt32, ws2_32, msvcrt…); the GCC runtime is linked in statically (GPL-3.0 with the GCC Runtime Library Exception, which allows this). Not run on Windows |
+| Not run | A real camera, a real hand, the GUI (HUD, consent, Settings), the Windows executable on Windows, macOS (no executable: it must be built on a Mac) |

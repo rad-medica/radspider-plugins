@@ -96,8 +96,8 @@
       "package": {
         "file": "org.radspider.gestures-1.0.0.zip",
         "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.gestures-v1.0.0/org.radspider.gestures-1.0.0.zip",
-        "sha256": "b396905b8c1e27eb41d54286d2829c1bba4f6a700269251e84b8d51244c90467",
-        "size": 46533499
+        "sha256": "24b6cfeca19d671340bbafaf4006c5e36f3609f8ae8b9f73bc098acfb7f54ee1",
+        "size": 46533489
       },
       "tag": "org.radspider.gestures-v1.0.0",
       "second_volume": false,
