@@ -210,11 +210,15 @@ class InputKey(unittest.TestCase):
             errors = self.errors(f"input = {value}", api=5)
             self.assertTrue(any("input needs api >= 6" in e for e in errors), (value, errors))
 
-    def test_api_is_1_to_9(self):
-        for api in (6, 7, 8, 9):
+    def test_api_is_1_to_10(self):
+        for api in (6, 7, 8, 9, 10):
             self.assertEqual(self.errors("", api=api), [], api)
-        for api in (0, 10):
-            self.assertTrue(any("api must be 1 to 9" in e for e in self.errors("", api=api)), api)
+        for api in (0, 11):
+            self.assertTrue(any("api must be 1 to 10" in e for e in self.errors("", api=api)), api)
+
+    def test_controller_needs_api_10(self):
+        self.assertEqual(self.errors("", api=10, kind="controller"), [])
+        self.assertTrue(any("controller needs api >= 10" in e for e in self.errors("", api=9, kind="controller")))
 
 
 class NativePlugin(unittest.TestCase):

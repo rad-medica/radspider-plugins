@@ -1,0 +1,16 @@
+Third-party crates
+
+gestures (this plugin's executable) is built from the Rust crates below. Each group lists the crates
+distributed under one license text, followed by that text.
+{{#each licenses}}
+
+================================================================================
+{{{name}}} ({{id}})
+Used by:
+{{#each used_by}}
+  - {{crate.name}} {{crate.version}}
+{{/each}}
+================================================================================
+
+{{{text}}}
+{{/each}}

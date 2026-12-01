@@ -3,7 +3,7 @@
 
 Checks, per ``org.radspider.*`` folder:
 
-* ``plugin.toml`` parses, folder name equals ``id``, ``version`` is semver, ``api`` is 1-9 (the levels the host speaks);
+* ``plugin.toml`` parses, folder name equals ``id``, ``version`` is semver, ``api`` is 1-10 (the levels the host speaks);
 * the module (``module`` key, default ``plugin``) exists and compiles; or, for a native plugin (``command`` key,
   api >= 4), the command name is valid, there is no ``module`` or ``requirements``, an executable
   ``[bin/<os>-<arch>/]<command>[.exe]`` exists, and ``src/**/*.rs`` registers the entries with
@@ -11,8 +11,9 @@ Checks, per ``org.radspider.*`` folder:
 * ``requirements`` points at an existing file, and every line is a plain pip requirement (a name, extras, version
   specifiers, an environment marker): no options (``-r``, ``-e``, ``--index-url``, ``--extra-index-url``,
   ``--find-links``), no URLs or direct references, no local paths;
-* every ``[[synth_node]]`` / ``[[segmentation]]`` / ``[[tool]]`` has a unique ``name`` and a ``label``, and the
-  module registers exactly the same names with ``@rp.<kind>("name")``;
+* every ``[[synth_node]]`` / ``[[segmentation]]`` / ``[[tool]]`` / ``[[controller]]`` has a unique ``name`` and a
+  ``label``, and the module registers exactly the same names with ``@rp.<kind>("name")``; ``[[controller]]`` needs
+  ``api >= 10``;
 * parameter ``name`` is unique per entry and ``min <= default <= max`` when bounds are given;
 * ``second_volume`` is only used with ``api >= 3``;
 * ``input`` (tools only) is ``"volume"`` or ``"image"`` and needs ``api >= 6``; ``"image"`` takes no
@@ -32,7 +33,7 @@ import sys
 import tomllib
 from pathlib import Path
 
-KINDS = {"synth_node": "synth_node", "segmentation": "segmentation", "tool": "tool"}
+KINDS = {"synth_node": "synth_node", "segmentation": "segmentation", "tool": "tool", "controller": "controller"}
 SEMVER = re.compile(  # semver.org 2.0.0; same rules as tools/marketplace.py
     r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
     r"(?:-(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?"
@@ -48,7 +49,7 @@ PINNED_GIT = re.compile(
     r"^[A-Za-z0-9][A-Za-z0-9._-]*\s*@\s*git\+https://github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+@[0-9a-f]{40}\Z"
 )
 COMMAND = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\Z")  # radspider's rule for `command`
-NATIVE_ENTRY = re.compile(r'\.(synth_node|segmentation|tool)\(\s*"([^"]+)"')
+NATIVE_ENTRY = re.compile(r'\.(synth_node|segmentation|tool|controller)\(\s*"([^"]+)"')
 LOCAL_PATH = re.compile(r"^(?:\.{1,2}[/\\]|[/\\~]|[A-Za-z]:[/\\])")
 
 
@@ -164,8 +165,8 @@ def check_plugin(root: Path, plugin: Path, readme: str) -> list[str]:
     if "version" in manifest and not SEMVER.match(str(manifest["version"])):
         errors.append(f"{plugin.name}: version {manifest['version']!r} is not semver")
     api = manifest.get("api")
-    if api not in range(1, 10):
-        errors.append(f"{plugin.name}: api must be 1 to 9, got {api!r}")
+    if api not in range(1, 11):
+        errors.append(f"{plugin.name}: api must be 1 to 10, got {api!r}")
     check_icon(plugin, plugin.name, manifest, api, errors)
 
     module = plugin / f"{manifest.get('module', 'plugin')}.py"
@@ -192,6 +193,8 @@ def check_plugin(root: Path, plugin: Path, readme: str) -> list[str]:
             declared[kind].add(name)
             if not entry.get("label"):
                 errors.append(f"{where}: no label")
+            if kind == "controller" and not (isinstance(api, int) and api >= 10):
+                errors.append(f"{where}: controller needs api >= 10")
             if entry.get("second_volume") and isinstance(api, int) and api < 3:
                 errors.append(f"{where}: second_volume needs api >= 3")
             check_icon(plugin, where, entry, api, errors)

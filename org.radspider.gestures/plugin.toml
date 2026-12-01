@@ -1,0 +1,24 @@
+# Native plugin (Rust, api 10): a controller that drives the viewer with hand poses seen by the webcam. Build with
+# `cargo build --release --locked` and copy target/release/gestures[.exe] to bin/<os>-<arch>/ (see README.md).
+id = "org.radspider.gestures"
+name = "Gestures"
+version = "1.0.0"
+api = 10                       # 10: [[controller]]
+description = "Hands-free: scroll, window, pan, zoom and change series with hand poses in front of the webcam."
+icon = "hand-palm"
+command = "gestures"
+
+[[controller]]
+name = "gestures"
+label = "Hand gestures"
+description = "Webcam hand poses drive the active viewport. Frames stay on this computer, in memory only."
+icon = "hand-palm"
+devices = ["camera"]
+grants = ["actions", "drag"]
+params = [
+  { name = "camera", kind = "integer", default = 0, min = 0, max = 9, label = "Camera number" },
+  { name = "mirror", kind = "bool", default = true, label = "Mirror (move as in a mirror)" },
+  { name = "sensitivity", default = 1.0, min = 0.1, max = 5.0, label = "Sensitivity" },
+  { name = "hold_time", default = 1.0, min = 0.3, max = 3.0, label = "Open-hand hold to start (s)" },
+  { name = "gesture_map", kind = "text", default = "index=scroll pinch=window open=pan spread=zoom swipe=series v=open_mpr", max_length = 200, label = "Gesture map" },
+]

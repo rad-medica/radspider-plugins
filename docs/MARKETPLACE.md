@@ -10,8 +10,8 @@ TL;DR: each plugin carries a semver `version`; `marketplace/index.json` is the c
 |---|---|
 | `id`, `name`, `description` | From `plugin.toml` |
 | `version` | Semver from `plugin.toml` |
-| `api` | radspider plugin API level the plugin needs (1-9). A client on an older API must not offer it |
-| `entries` | Count of `synth_node`, `segmentation` and `tool` entries |
+| `api` | radspider plugin API level the plugin needs (1-10). A client on an older API must not offer it |
+| `entries` | Count of `synth_node`, `segmentation`, `tool` and `controller` entries |
 | `requirements` | Lines of `requirements.txt` (without comments) |
 | `package.file` / `package.url` | `<id>-<version>.zip`, a GitHub release asset of tag `<id>-v<version>` |
 | `package.sha256` / `package.size` | Of the zip; a client verifies it after download, before installing |
