@@ -4,7 +4,7 @@
 
 - How to write a plugin: copy `org.radspider.examples`, folder name = `id`.
 - Checks: `python tools/validate_plugins.py`, `ruff check .`, `python tools/marketplace.py update`.
-- Any change inside a plugin folder needs a higher `version`; CI enforces it.
+- Any change inside a plugin folder needs a higher `version`; `marketplace.py check --base` enforces it.
 - Install it in radspider (Settings → Modules → *Install folder…*), run it once, document what you ran.
 
 ## Start from the examples
@@ -44,7 +44,7 @@ python tools/marketplace.py update
 
 ## Versioning
 
-Every change to a file inside a plugin folder needs a higher `version` and a regenerated `marketplace/index.json` (`python tools/marketplace.py update`). CI enforces it ([MARKETPLACE.md](MARKETPLACE.md)). Docs-only changes under `docs/` do not.
+Every change to a file inside a plugin folder needs a higher `version` and a regenerated `marketplace/index.json` (`python tools/marketplace.py update`). `marketplace.py check --base` enforces it ([MARKETPLACE.md](MARKETPLACE.md)). Docs-only changes under `docs/` do not.
 
 - `version` in `plugin.toml` is semver per plugin. Behaviour change that alters results → minor; breaking param or entry rename → major; fix → patch.
 - Raising `api` is a compatibility break for older radspider builds: say so in `CHANGELOG.md`.

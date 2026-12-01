@@ -34,7 +34,7 @@ Client side: `installed < index` → update available; `installed == index` → 
 
 Download → check `sha256` → install over the old folder (radspider recreates the venv when `requirements` changed).
 
-## Rules (enforced by CI)
+## Rules (`marketplace.py check`, run before a push)
 
 | Rule | Check |
 |---|---|
@@ -48,7 +48,7 @@ Choosing the bump: fix → patch; new entry, new param or results that change �
 
 ## Release
 
-Merging to `main` runs `.github/workflows/release.yml`: it rebuilds the packages, verifies their SHA-256 against the index, and creates the GitHub release `<id>-v<version>` (asset `<id>-<version>.zip`) for every version that has none. Existing releases are never touched: a published version is immutable, a fix is a new version.
+By hand after merging to `main` (no CI since 2026-12-01): `python tools/marketplace.py check`, `python tools/marketplace.py build dist`, then `gh release create <id>-v<version> dist/<id>-<version>.zip --target main` for every version in the index that has no release. Check the zip SHA-256 against `marketplace/index.json` first. Existing releases are never touched: a published version is immutable, a fix is a new version.
 
 ## Client contract
 

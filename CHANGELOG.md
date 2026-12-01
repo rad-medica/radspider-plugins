@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Plugin version
 
 ## [Unreleased]
 
+### Removed
+- GitHub Actions (`ci`, `native-plugins`, `radspider-integration`, `release`) and Dependabot: checks run locally, native executables are built and releases created by hand (`docs/MARKETPLACE.md` "Release").
+
 ### Added
 - New plugins, 1.0.0 each (api 6, standard library, English and Spanish), structured reports in a window with a copyable report table: `org.radspider.birads` (BI-RADS lexicon, reader's categories, ACR hierarchy), `org.radspider.pirads` (PI-RADS v2.1 category computed from T2W / DWI / DCE, volume, PSA density), `org.radspider.lirads` (LI-RADS CT/MRI v2018 diagnostic table and ancillary features), `org.radspider.lungrads` (Lung-RADS v2022 categories, stepped follow-up, 4X / S / 0), `org.radspider.tirads` (ACR TI-RADS, cervical lymph node map, AJCC 8 clinical TNM). Rules tested by `tools/test_reports.py`; not run in radspider and not reviewed by a radiologist; see each README's sources and "Verified" row.
 - New plugin `org.radspider.rust-example` 1.0.0 (api 6, native): `org.radspider.examples` in Rust (`window_clip`, `threshold`, `stats`), Spanish catalog, Windows executable in `bin/windows-x86_64/`. Run through radspider's plugin host on Windows with the assertions of the Python example; see its README.

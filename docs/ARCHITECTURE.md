@@ -20,8 +20,7 @@ radspider-plugins/
 ├── docs/                      this documentation
 ├── tools/validate_plugins.py  manifest ↔ module consistency checks
 ├── tools/marketplace.py       packages and version index builder
-├── marketplace/index.json     versions, package URLs and SHA-256 per plugin
-└── .github/workflows/         CI
+└── marketplace/index.json     versions, package URLs and SHA-256 per plugin
 ```
 
 The plugin folders sit at the repository root because radspider's integration tests and `RADSPIDER_PLUGIN_EXAMPLES` resolve `<checkout>/<id>`. Do not move them under a subdirectory without changing radspider first.
@@ -61,6 +60,6 @@ The plugin folders sit at the repository root because radspider's integration te
 
 | Layer | Where | Covers |
 |---|---|---|
-| Static | `tools/validate_plugins.py`, `ruff` (CI, every push) | Manifest ↔ module, requirements, docs, syntax, pyflakes |
-| Integration | radspider `tests/plugins.rs` (CI job, needs a token) | `examples`, `numpy-demo`, `testkit` end to end; manifests of `sam` and `auto-segmentation` |
-| By hand | the plugin page's "Verified" row | Model plugins: weights and minutes of CPU make CI impractical |
+| Static | `tools/validate_plugins.py`, `ruff` (before a push) | Manifest ↔ module, requirements, docs, syntax, pyflakes |
+| Integration | radspider `tests/plugins.rs` (run from a radspider checkout) | `examples`, `numpy-demo`, `testkit` end to end; manifests of `sam` and `auto-segmentation` |
+| By hand | the plugin page's "Verified" row | Model plugins: weights and minutes of CPU make automated runs impractical |

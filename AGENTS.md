@@ -12,7 +12,7 @@ Humans: see `CONTRIBUTING.md`.
 
 ## What this is
 
-Plugins for [radspider](https://github.com/rad-medica/radspider), a medical image viewer. One folder per plugin at the repository root, named exactly as its id (`org.radspider.<name>`), each with `plugin.toml`, a Python module, `README.md` (its docs: entries, limits, licence, "Verified") and optionally `requirements.txt`; a native plugin has `command` instead of a module, Rust source (`Cargo.toml`, `src/`) and its executables in `bin/<os>-<arch>/`, built by `.github/workflows/native-plugins.yml`. The `radspider_plugin` SDK (`import radspider_plugin as rp`) is provided by the host at runtime: it is not installable here, so a plugin cannot be run outside radspider.
+Plugins for [radspider](https://github.com/rad-medica/radspider), a medical image viewer. One folder per plugin at the repository root, named exactly as its id (`org.radspider.<name>`), each with `plugin.toml`, a Python module, `README.md` (its docs: entries, limits, licence, "Verified") and optionally `requirements.txt`; a native plugin has `command` instead of a module, Rust source (`Cargo.toml`, `src/`) and its executables in `bin/<os>-<arch>/`, built by hand (see that plugin.s README). The `radspider_plugin` SDK (`import radspider_plugin as rp`) is provided by the host at runtime: it is not installable here, so a plugin cannot be run outside radspider.
 
 ## Shared rules (all radspider repositories)
 
