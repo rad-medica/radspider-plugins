@@ -1,0 +1,56 @@
+# English phrases of the voice plugin, for the vosk-model-small-en-us-0.15 model. Same form as es.toml.
+# Words the small model lacks cannot be heard: "mediastinum", "subdural", "angio", "viewport" were replaced by
+# "chest", "hematoma", "vascular", "panel".
+prefix = "viewer"
+yes = ["yes", "okay"]
+no = ["no", "cancel"]
+numbers = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+           "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
+repeatable = ["next", "previous"]
+
+[phrases]
+"next" = "next_image"
+"previous" = "previous_image"
+"first" = "first_image"
+"last" = "last_image"
+"next series" = "next_series"
+"previous series" = "previous_series"
+"next phase" = "next_phase"
+"previous phase" = "previous_phase"
+"window abdomen" = "preset:Abdomen"
+"window lung" = "preset:Lung"
+"window bone" = "preset:Bone"
+"window brain" = "preset:Brain"
+"window chest" = "preset:Mediastinum"
+"window stroke" = "preset:Stroke"
+"window hematoma" = "preset:Subdural"
+"window liver" = "preset:Liver"
+"window vascular" = "preset:Angio"
+"default window" = "default_window"
+"wider" = "drag:window:40:0"
+"narrower" = "drag:window:-40:0"
+"zoom in" = "zoom_in"
+"zoom out" = "zoom_out"
+"fit" = "fit"
+"reset" = "reset_view"
+"invert" = "invert"
+"axial view" = "view_as.axial"
+"coronal view" = "view_as.coronal"
+"sagittal view" = "view_as.sagittal"
+"three d view" = "view_as.3d"
+"open m p r" = "open_mpr"
+"two by two" = "layout.2x2"
+"one by two" = "layout.1x2"
+"one by one" = "layout.1x1"
+"window tool" = "tool.window_level"
+"pan tool" = "tool.pan"
+"zoom tool" = "tool.zoom"
+"ruler" = "tool.length"
+"angle tool" = "tool.angle"
+"ellipse tool" = "tool.ellipse"
+"next panel" = "next_viewport"
+"maximize" = "toggle_maximize"
+"cine" = "toggle_cine"
+"undo" = "undo_measurement"
+"key image" = "toggle_key_image"
+"help" = "help"

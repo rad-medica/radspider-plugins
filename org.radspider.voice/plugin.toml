@@ -1,0 +1,30 @@
+# Python plugin (api 10): a controller that turns spoken commands into viewer commands, offline (Vosk), and the window
+# that downloads its two models.
+id = "org.radspider.voice"
+name = "Voice"
+version = "1.0.0"
+api = 10                       # 10: [[controller]]
+description = "Hands-free: say viewer commands (push to talk, offline). Spanish and English."
+icon = "microphone"
+requirements = "requirements.txt"
+
+[[controller]]
+name = "voice"
+label = "Voice commands"
+description = "Hold the talk key and say a command. Speech is recognised on this computer by Vosk; nothing is recorded or sent."
+icon = "microphone"
+devices = ["microphone"]
+grants = ["actions", "drag"]
+triggers = [{ name = "talk", label = "Push to talk", key = "F9", mode = "hold" }]
+params = [
+  { name = "model", kind = "choice", options = ["es-small", "en-small"], default = "es-small", label = "Model" },
+  { name = "prefix", kind = "bool", default = false, label = "Spoken prefix (microphone always open)" },
+  { name = "phrases", kind = "text", default = "", max_length = 1000, label = "My phrases (phrase = command id; …)" },
+]
+
+[[tool]]
+name = "models"
+label = "Voice models"
+icon = "microphone"
+description = "Downloads or deletes the two speech models (Spanish 40 MB, English 41 MB). Opens on the active series because every plugin tool does; the series is not read."
+window = { title = "Voice models", width = 640, height = 300, reuse = true }

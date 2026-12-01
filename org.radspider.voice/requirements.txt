@@ -1,0 +1,4 @@
+# Speech recognition (Apache-2.0). Pulls in cffi, requests, srt, websockets and tqdm (MPL-2.0 AND MIT): see README.md.
+vosk>=0.3.45
+# Microphone (MIT); the Windows and macOS wheels carry PortAudio (MIT), Linux uses the system's libportaudio2.
+sounddevice>=0.5

@@ -1,0 +1,59 @@
+# Spanish phrases of the voice plugin, for the vosk-model-small-es-0.42 model. Lower case, words the model knows.
+# Words the small model lacks cannot be heard: "coronal", "mediastino", "subdural", "angio", "multiplanar" were
+# replaced by "frontal", "tórax", "hematoma", "vascular", "reconstrucción".
+# A target is a command id of the viewer (`next_image`), `preset:<English preset name>`, `drag:<tool>:<dx>:<dy>`,
+# or `help`. A phrase whose target the viewer does not offer right now (a `never` command, a module that is off, an id
+# this radspider does not have) is left out of the grammar. User additions (the `phrases` param) use the same form.
+prefix = "visor"
+yes = ["sí", "si", "vale"]
+no = ["no", "cancelar"]
+numbers = ["uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez",
+           "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve", "veinte"]
+repeatable = ["siguiente", "anterior"]
+
+[phrases]
+"siguiente" = "next_image"
+"anterior" = "previous_image"
+"primera" = "first_image"
+"última" = "last_image"
+"siguiente serie" = "next_series"
+"serie anterior" = "previous_series"
+"siguiente fase" = "next_phase"
+"fase anterior" = "previous_phase"
+"ventana abdomen" = "preset:Abdomen"
+"ventana pulmón" = "preset:Lung"
+"ventana hueso" = "preset:Bone"
+"ventana cerebro" = "preset:Brain"
+"ventana tórax" = "preset:Mediastinum"
+"ventana ictus" = "preset:Stroke"
+"ventana hematoma" = "preset:Subdural"
+"ventana hígado" = "preset:Liver"
+"ventana vascular" = "preset:Angio"
+"ventana por defecto" = "default_window"
+"más ancho" = "drag:window:40:0"
+"más estrecho" = "drag:window:-40:0"
+"zoom más" = "zoom_in"
+"zoom menos" = "zoom_out"
+"ajustar" = "fit"
+"reiniciar" = "reset_view"
+"invertir" = "invert"
+"vista axial" = "view_as.axial"
+"vista frontal" = "view_as.coronal"
+"vista sagital" = "view_as.sagittal"
+"vista tres de" = "view_as.3d"
+"abrir reconstrucción" = "open_mpr"
+"dos por dos" = "layout.2x2"
+"uno por dos" = "layout.1x2"
+"uno por uno" = "layout.1x1"
+"herramienta ventana" = "tool.window_level"
+"herramienta mover" = "tool.pan"
+"herramienta zoom" = "tool.zoom"
+"herramienta regla" = "tool.length"
+"herramienta ángulo" = "tool.angle"
+"herramienta elipse" = "tool.ellipse"
+"siguiente visor" = "next_viewport"
+"maximizar" = "toggle_maximize"
+"cine" = "toggle_cine"
+"deshacer" = "undo_measurement"
+"imagen clave" = "toggle_key_image"
+"ayuda" = "help"

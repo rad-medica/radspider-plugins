@@ -132,7 +132,7 @@ def describe(plugin: Path, extra: dict[str, str] | None = None) -> dict:
         "version": version,
         "api": manifest["api"],
         "description": manifest["description"],
-        "entries": {k: len(manifest.get(k, [])) for k in ("synth_node", "segmentation", "tool")},
+        "entries": {k: len(manifest.get(k, [])) for k in ("synth_node", "segmentation", "tool", "controller")},
         "requirements": requirements,
         "package": {
             "file": f"{plugin.name}-{version}.zip",

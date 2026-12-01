@@ -11,7 +11,8 @@
       "entries": {
         "synth_node": 0,
         "segmentation": 1,
-        "tool": 1
+        "tool": 1,
+        "controller": 0
       },
       "requirements": [
         "numpy>=1.26",
@@ -42,7 +43,8 @@
       "entries": {
         "synth_node": 0,
         "segmentation": 0,
-        "tool": 1
+        "tool": 1,
+        "controller": 0
       },
       "requirements": [],
       "package": {
@@ -64,7 +66,8 @@
       "entries": {
         "synth_node": 1,
         "segmentation": 1,
-        "tool": 1
+        "tool": 1,
+        "controller": 0
       },
       "requirements": [],
       "package": {
@@ -78,6 +81,30 @@
       "icon": "book-open"
     },
     {
+      "id": "org.radspider.gestures",
+      "name": "Gestures",
+      "version": "1.0.0",
+      "api": 10,
+      "description": "Hands-free: scroll, window, pan, zoom and change series with hand poses in front of the webcam.",
+      "entries": {
+        "synth_node": 0,
+        "segmentation": 0,
+        "tool": 0,
+        "controller": 1
+      },
+      "requirements": [],
+      "package": {
+        "file": "org.radspider.gestures-1.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.gestures-v1.0.0/org.radspider.gestures-1.0.0.zip",
+        "sha256": "d291a0d7584a72e7da129c4070eb046d1367d17fc98af7396c3708379bc52cad",
+        "size": 24141486
+      },
+      "tag": "org.radspider.gestures-v1.0.0",
+      "second_volume": false,
+      "icon": "hand-palm",
+      "first_run_download": "Downloads the two OpenCV Zoo hand models (3.9 MB and 4.1 MB, Apache-2.0) from GitHub on first start."
+    },
+    {
       "id": "org.radspider.lirads",
       "name": "LI-RADS report",
       "version": "2.0.0",
@@ -86,7 +113,8 @@
       "entries": {
         "synth_node": 0,
         "segmentation": 0,
-        "tool": 1
+        "tool": 1,
+        "controller": 0
       },
       "requirements": [],
       "package": {
@@ -108,7 +136,8 @@
       "entries": {
         "synth_node": 0,
         "segmentation": 3,
-        "tool": 2
+        "tool": 2,
+        "controller": 0
       },
       "requirements": [
         "numpy>=1.26",
@@ -133,7 +162,8 @@
       "entries": {
         "synth_node": 0,
         "segmentation": 0,
-        "tool": 1
+        "tool": 1,
+        "controller": 0
       },
       "requirements": [],
       "package": {
@@ -155,7 +185,8 @@
       "entries": {
         "synth_node": 0,
         "segmentation": 0,
-        "tool": 1
+        "tool": 1,
+        "controller": 0
       },
       "requirements": [
         "Pillow>=10.0"
@@ -179,7 +210,8 @@
       "entries": {
         "synth_node": 1,
         "segmentation": 1,
-        "tool": 1
+        "tool": 1,
+        "controller": 0
       },
       "requirements": [
         "numpy>=1.26"
@@ -203,7 +235,8 @@
       "entries": {
         "synth_node": 0,
         "segmentation": 0,
-        "tool": 1
+        "tool": 1,
+        "controller": 0
       },
       "requirements": [],
       "package": {
@@ -225,7 +258,8 @@
       "entries": {
         "synth_node": 0,
         "segmentation": 0,
-        "tool": 1
+        "tool": 1,
+        "controller": 0
       },
       "requirements": [
         "pyradiomics @ git+https://github.com/AIM-Harvard/pyradiomics@67d1f268c67c2caffdbe043362f3f7333472af0f",
@@ -252,7 +286,8 @@
       "entries": {
         "synth_node": 0,
         "segmentation": 0,
-        "tool": 8
+        "tool": 8,
+        "controller": 0
       },
       "requirements": [
         "numpy>=1.26",
@@ -277,7 +312,8 @@
       "entries": {
         "synth_node": 1,
         "segmentation": 1,
-        "tool": 1
+        "tool": 1,
+        "controller": 0
       },
       "requirements": [],
       "package": {
@@ -299,7 +335,8 @@
       "entries": {
         "synth_node": 0,
         "segmentation": 3,
-        "tool": 1
+        "tool": 1,
+        "controller": 0
       },
       "requirements": [
         "numpy>=1.26",
@@ -329,7 +366,8 @@
       "entries": {
         "synth_node": 0,
         "segmentation": 0,
-        "tool": 1
+        "tool": 1,
+        "controller": 0
       },
       "requirements": [
         "numpy>=1.26",
@@ -355,7 +393,8 @@
       "entries": {
         "synth_node": 0,
         "segmentation": 1,
-        "tool": 5
+        "tool": 5,
+        "controller": 0
       },
       "requirements": [
         "numpy>=1.26",
@@ -380,7 +419,8 @@
       "entries": {
         "synth_node": 4,
         "segmentation": 4,
-        "tool": 9
+        "tool": 9,
+        "controller": 0
       },
       "requirements": [
         "numpy>=1.26"
@@ -404,7 +444,8 @@
       "entries": {
         "synth_node": 0,
         "segmentation": 0,
-        "tool": 1
+        "tool": 1,
+        "controller": 0
       },
       "requirements": [],
       "package": {
@@ -418,6 +459,33 @@
       "icon": "clipboard-text"
     },
     {
+      "id": "org.radspider.voice",
+      "name": "Voice",
+      "version": "1.0.0",
+      "api": 10,
+      "description": "Hands-free: say viewer commands (push to talk, offline). Spanish and English.",
+      "entries": {
+        "synth_node": 0,
+        "segmentation": 0,
+        "tool": 1,
+        "controller": 1
+      },
+      "requirements": [
+        "vosk>=0.3.45",
+        "sounddevice>=0.5"
+      ],
+      "package": {
+        "file": "org.radspider.voice-1.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.voice-v1.0.0/org.radspider.voice-1.0.0.zip",
+        "sha256": "23700e7099d6a779228b8e3a3498e2df6f6f706f44ecd1a8d549c4322542db23",
+        "size": 597412
+      },
+      "tag": "org.radspider.voice-v1.0.0",
+      "second_volume": false,
+      "icon": "microphone",
+      "first_run_download": "Its Voice models window downloads the speech model you choose from alphacephei.com: Spanish 40 MB or English 41 MB (Apache-2.0)."
+    },
+    {
       "id": "org.radspider.volume-tools",
       "name": "Volume tools",
       "version": "1.2.0",
@@ -426,7 +494,8 @@
       "entries": {
         "synth_node": 2,
         "segmentation": 0,
-        "tool": 4
+        "tool": 4,
+        "controller": 0
       },
       "requirements": [
         "numpy>=1.26",
