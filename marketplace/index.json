@@ -179,8 +179,8 @@
     {
       "id": "org.radspider.measurement-reference",
       "name": "Measurement reference",
-      "version": "1.0.1",
-      "api": 6,
+      "version": "1.1.0",
+      "api": 11,
       "description": "A searchable guide of radiological measurements: how each is drawn, normal values, a reference picture. Entries are Markdown files you can edit or add.",
       "entries": {
         "synth_node": 0,
@@ -192,12 +192,12 @@
         "Pillow>=10.0"
       ],
       "package": {
-        "file": "org.radspider.measurement-reference-1.0.1.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.measurement-reference-v1.0.1/org.radspider.measurement-reference-1.0.1.zip",
-        "sha256": "a326a406e740e891def5b5172090a30ed4158303bb732e546a5d5df98fed4d5b",
-        "size": 3606341
+        "file": "org.radspider.measurement-reference-1.1.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.measurement-reference-v1.1.0/org.radspider.measurement-reference-1.1.0.zip",
+        "sha256": "90134a9b5d8687c02202ee961e92ab5b3542df2974f5bdb793e09ec86b223c93",
+        "size": 3606817
       },
-      "tag": "org.radspider.measurement-reference-v1.0.1",
+      "tag": "org.radspider.measurement-reference-v1.1.0",
       "second_volume": false,
       "icon": "ruler"
     },

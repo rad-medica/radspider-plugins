@@ -1,7 +1,7 @@
 id = "org.radspider.measurement-reference"
 name = "Measurement reference"
-version = "1.0.1"
-api = 6
+version = "1.1.0"
+api = 11
 description = "A searchable guide of radiological measurements: how each is drawn, normal values, a reference picture. Entries are Markdown files you can edit or add."
 icon = "ruler"
 module = "reference"
@@ -14,4 +14,4 @@ description = "Opens the guide: search by name, keyword or region, pick a measur
 icon = "ruler"
 # An image tool only because a tool must run on something: one image costs far less per search than a whole volume.
 input = "image"
-window = { title = "Measurement reference", width = 560, height = 760, reuse = true }
+window = { title = "Measurement reference", width = 560, height = 760, reuse = true, os = true }

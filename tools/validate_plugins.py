@@ -3,7 +3,7 @@
 
 Checks, per ``org.radspider.*`` folder:
 
-* ``plugin.toml`` parses, folder name equals ``id``, ``version`` is semver, ``api`` is 1-10 (the levels the host speaks);
+* ``plugin.toml`` parses, folder name equals ``id``, ``version`` is semver, ``api`` is 1-11 (the levels the host speaks);
 * the module (``module`` key, default ``plugin``) exists and compiles; or, for a native plugin (``command`` key,
   api >= 4), the command name is valid, there is no ``module`` or ``requirements``, an executable
   ``[bin/<os>-<arch>/]<command>[.exe]`` exists, and ``src/**/*.rs`` registers the entries with
@@ -18,6 +18,7 @@ Checks, per ``org.radspider.*`` folder:
 * ``second_volume`` is only used with ``api >= 3``;
 * ``input`` (tools only) is ``"volume"`` or ``"image"`` and needs ``api >= 6``; ``"image"`` takes no
   ``second_volume``, ``inputs`` or ``stack``;
+* ``window.os`` (a tool's windows are system windows) only with ``api >= 11``;
 * ``icon`` (plugin and entries) and ``window`` (tools) only with ``api >= 6``; a PNG ``icon`` is a file inside the
   plugin folder;
 * the plugin has its own ``README.md`` in its folder and is listed in the README table.
@@ -165,8 +166,8 @@ def check_plugin(root: Path, plugin: Path, readme: str) -> list[str]:
     if "version" in manifest and not SEMVER.match(str(manifest["version"])):
         errors.append(f"{plugin.name}: version {manifest['version']!r} is not semver")
     api = manifest.get("api")
-    if api not in range(1, 11):
-        errors.append(f"{plugin.name}: api must be 1 to 10, got {api!r}")
+    if api not in range(1, 12):
+        errors.append(f"{plugin.name}: api must be 1 to 11, got {api!r}")
     check_icon(plugin, plugin.name, manifest, api, errors)
 
     module = plugin / f"{manifest.get('module', 'plugin')}.py"
@@ -200,6 +201,8 @@ def check_plugin(root: Path, plugin: Path, readme: str) -> list[str]:
             check_icon(plugin, where, entry, api, errors)
             if "window" in entry and not (isinstance(api, int) and api >= 6):
                 errors.append(f"{where}: window needs api >= 6")
+            if isinstance(entry.get("window"), dict) and entry["window"].get("os") and not (isinstance(api, int) and api >= 11):
+                errors.append(f"{where}: window.os needs api >= 11")
             check_input(where, kind, entry, api, errors)
             check_params(where, entry, errors)
         for name in sorted(declared[kind] - registered[kind]):
