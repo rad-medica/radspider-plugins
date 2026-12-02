@@ -18,7 +18,8 @@ Checks, per ``org.radspider.*`` folder:
 * ``second_volume`` is only used with ``api >= 3``;
 * ``input`` (tools only) is ``"volume"`` or ``"image"`` and needs ``api >= 6``; ``"image"`` takes no
   ``second_volume``, ``inputs`` or ``stack``;
-* ``window.os`` (a tool's windows are system windows) only with ``api >= 11``;
+* ``window.os`` (a tool's windows are system windows) and ``window.os_switch = false`` (the user may not switch
+  panel / system window) only with ``api >= 11``;
 * ``icon`` (plugin and entries) and ``window`` (tools) only with ``api >= 6``; a PNG ``icon`` is a file inside the
   plugin folder;
 * the plugin has its own ``README.md`` in its folder and is listed in the README table.
@@ -201,8 +202,11 @@ def check_plugin(root: Path, plugin: Path, readme: str) -> list[str]:
             check_icon(plugin, where, entry, api, errors)
             if "window" in entry and not (isinstance(api, int) and api >= 6):
                 errors.append(f"{where}: window needs api >= 6")
-            if isinstance(entry.get("window"), dict) and entry["window"].get("os") and not (isinstance(api, int) and api >= 11):
+            window, api_11 = entry.get("window"), isinstance(api, int) and api >= 11
+            if isinstance(window, dict) and window.get("os") and not api_11:
                 errors.append(f"{where}: window.os needs api >= 11")
+            if isinstance(window, dict) and window.get("os_switch") is False and not api_11:
+                errors.append(f"{where}: window.os_switch needs api >= 11")
             check_input(where, kind, entry, api, errors)
             check_params(where, entry, errors)
         for name in sorted(declared[kind] - registered[kind]):
