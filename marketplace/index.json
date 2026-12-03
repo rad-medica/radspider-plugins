@@ -459,6 +459,31 @@
       "icon": "clipboard-text"
     },
     {
+      "id": "org.radspider.tractography",
+      "name": "Tractography",
+      "version": "1.0.0",
+      "api": 7,
+      "description": "Diffusion tensor fit of a DWI series and deterministic streamline tractography, drawn in the 3D view; FA map as a new series.",
+      "entries": {
+        "synth_node": 0,
+        "segmentation": 0,
+        "tool": 1,
+        "controller": 0
+      },
+      "requirements": [
+        "numpy>=1.26"
+      ],
+      "package": {
+        "file": "org.radspider.tractography-1.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.tractography-v1.0.0/org.radspider.tractography-1.0.0.zip",
+        "sha256": "5ce319145e0fc7b28164a661fc80de037e05cb0e60e0e9340cdd16e87ee0ae1b",
+        "size": 19969
+      },
+      "tag": "org.radspider.tractography-v1.0.0",
+      "second_volume": false,
+      "icon": "flow-arrow"
+    },
+    {
       "id": "org.radspider.voice",
       "name": "Voice",
       "version": "1.0.0",
