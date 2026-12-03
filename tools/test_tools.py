@@ -221,6 +221,11 @@ class InputKey(unittest.TestCase):
         errors = self.errors("window = { os = true }", api=10)
         self.assertTrue(any("window.os needs api >= 11" in e for e in errors), errors)
 
+    def test_app_needs_api_11(self):
+        self.assertEqual(self.errors("app = true", api=11), [])
+        errors = self.errors("app = true", api=10)
+        self.assertTrue(any("app is for tools and controllers of api >= 11" in e for e in errors), errors)
+
     def test_os_switch_lock_needs_api_11(self):
         self.assertEqual(self.errors("window = { os = true, os_switch = false }", api=11), [])
         self.assertEqual(self.errors("window = { os_switch = true }", api=10), [])

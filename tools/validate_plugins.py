@@ -20,6 +20,7 @@ Checks, per ``org.radspider.*`` folder:
   ``second_volume``, ``inputs`` or ``stack``;
 * ``window.os`` (a tool's windows are system windows) and ``window.os_switch = false`` (the user may not switch
   panel / system window) only with ``api >= 11``;
+* ``app = true`` (the app's windows, devices, tools and shortcuts) only on a tool or controller, with ``api >= 11``;
 * ``icon`` (plugin and entries) and ``window`` (tools) only with ``api >= 6``; a PNG ``icon`` is a file inside the
   plugin folder;
 * the plugin has its own ``README.md`` in its folder and is listed in the README table.
@@ -197,6 +198,8 @@ def check_plugin(root: Path, plugin: Path, readme: str) -> list[str]:
                 errors.append(f"{where}: no label")
             if kind == "controller" and not (isinstance(api, int) and api >= 10):
                 errors.append(f"{where}: controller needs api >= 10")
+            if entry.get("app") and (kind not in ("tool", "controller") or not (isinstance(api, int) and api >= 11)):
+                errors.append(f"{where}: app is for tools and controllers of api >= 11")
             if entry.get("second_volume") and isinstance(api, int) and api < 3:
                 errors.append(f"{where}: second_volume needs api >= 3")
             check_icon(plugin, where, entry, api, errors)
