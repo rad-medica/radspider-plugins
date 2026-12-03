@@ -58,7 +58,7 @@ def _controls(o, segment_names):
                   help=rp.tr("Width of the grey-level bins, in the unit of the series (25 suits HU)")),
         rp.Number("resample_mm", rp.tr("Resampled voxel size (mm, 0 = none)"), o["resample_mm"], min=0.0, max=50.0,
                   step=0.5, help=rp.tr("Isotropic voxel size the image and the mask are resampled to before extraction")),
-        rp.Checkbox("symmetric_glcm", rp.tr("Symmetrical GLCM"), o["symmetric_glcm"]),
+        rp.Switch("symmetric_glcm", rp.tr("Symmetrical GLCM"), o["symmetric_glcm"]),
     ]
     out += [
         rp.Number(k, rp.tr("LoG kernel size {number} (mm, 0 = off)", number=i + 1), o["log_sigmas"][i], min=0.0, max=50.0,
@@ -67,8 +67,8 @@ def _controls(o, segment_names):
         for i, k in enumerate(LOG_FIELDS)
     ]
     out += [
-        rp.Checkbox("wavelet", rp.tr("Wavelet features (8 decompositions, slow)"), o["wavelet"]),
-        rp.Button("extract", rp.tr("Extract")),
+        rp.Switch("wavelet", rp.tr("Wavelet features (8 decompositions, slow)"), o["wavelet"]),
+        rp.Button("extract", rp.tr("Extract"), primary=True),
     ]
     return out
 

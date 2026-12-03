@@ -1,8 +1,8 @@
 # TI-RADS structured thyroid report: ACR TI-RADS points per nodule, cervical lymph node map, optional clinical TNM.
 id = "org.radspider.tirads"
 name = "TI-RADS report"
-version = "2.0.0"
-api = 8                        # 8: sketch (nodules and nodes drawn on a schematic); 6: input = "image", windows
+version = "3.0.0"
+api = 12                       # 12: widgets host (API 12); 8: sketch (nodules and nodes drawn on a schematic); 6: input = "image", windows
 icon = "clipboard-text"
 description = "Structured thyroid ultrasound report: nodules and lymph nodes drawn on a neck schematic; nodules scored with ACR TI-RADS (points, level, FNA or follow-up by size), lymph nodes classed by level and side (ETA 2013), optional clinical TNM stage of differentiated carcinoma (AJCC 8th edition). Not a medical device."
 module = "tirads"

@@ -364,8 +364,8 @@ def report(volume, ctx):
                        "describe it."), weak=True),
     ]
     if outside:
-        blocks.append(rp.Label(rp.tr("A mark outside the thyroid and the lymph node levels is not reported: move it "
-                                     "or delete it."), weak=True))
+        blocks.append(rp.Note(rp.tr("A mark outside the thyroid and the lymph node levels is not reported: move it "
+                                    "or delete it."), "warn"))
     if value["selected"] is not None:
         kind = locate(selected["x"], selected["y"])[0]
         head = [rp.Label(selected["title"] or rp.tr("Outside the schematic")), rp.Button("delete", rp.tr("Delete"),

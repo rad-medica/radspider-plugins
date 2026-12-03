@@ -6,7 +6,7 @@ TL;DR: automatic and hybrid interactive measurements on 2D skeletal radiographs 
 `numpy` and `scipy`: spine (Cobb angle, coronal/sagittal balance, vertebral wedging), full-leg alignment (HKA, MAD,
 mLDFA, MPTA, JLCA, limb lengths and discrepancy), AP hip/pelvis (Wiberg LCEA, Tönnis acetabular index, neck-shaft CCD
 angle, pelvic obliquity), diaphyseal cortical morphometry (Barnett-Nordin index, corticomedullary ratio) and extremity
-goniometry (Foot AP, Foot Lateral, Hand/Wrist AP), plus a 3D/2D bone silhouette segmentation. `api = 6` (1.1.0): plugin icon `bone`, one icon per entry, Spanish catalog `lang/es.toml`. **Research use
+goniometry (Foot AP, Foot Lateral, Hand/Wrist AP), plus a 3D/2D bone silhouette segmentation. `api = 12` (2.0.0; 6 since 1.1.0): plugin icon `bone`, one icon per entry, Spanish catalog `lang/es.toml`. **Research use
 only: not clinically evaluated.**
 
 | Entry | Kind | Does |
@@ -105,3 +105,10 @@ only: not clinically evaluated.**
 | Spanish | `lang/es.toml`: every manifest text and every marked text (table headers and label cells, classes, messages, progress, chart titles, axis labels, series names, picture titles, control labels and help). `lang/template.toml`: `python -m radspider_plugin template org.radspider.skeletal-radiology` (SDK on `PYTHONPATH`) |
 | Retyped parameters | `foot_hand.view_mode`: `choice` (was 0 auto, 1 foot AP, 2 foot lat, 3 hand AP). The others are measured quantities and stay `number` |
 | Not translated | The text of the stamped ROIs (study data) and of a raised error (an exception carries a plain string). In a message that names a limb alignment (*Lower limb*), the alignment word stays English |
+
+## API 12 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 6): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). *Override endplates with 2 drawn lines when present* is a switch. |
+| Verified (2.0.0) | `ruff check`, `tools/validate_plugins.py`. Not rerun. GUI not checked |

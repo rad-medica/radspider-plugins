@@ -5,8 +5,8 @@
     {
       "id": "org.radspider.auto-segmentation",
       "name": "Automatic segmentation",
-      "version": "1.2.0",
-      "api": 6,
+      "version": "2.0.0",
+      "api": 12,
       "description": "Automatic anatomical segmentation of CT with a choice of model (TotalSegmentator, MONAI whole body, CADS, TotalSegmentator liver tasks), and a window that manages the downloaded weights.",
       "entries": {
         "synth_node": 0,
@@ -24,12 +24,12 @@
         "dynamic-network-architectures>=0.4"
       ],
       "package": {
-        "file": "org.radspider.auto-segmentation-1.2.0.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.auto-segmentation-v1.2.0/org.radspider.auto-segmentation-1.2.0.zip",
-        "sha256": "1ed9f9145458a0db3ac294bfaf44594048545a4df7371b806401597946f615f7",
-        "size": 137641
+        "file": "org.radspider.auto-segmentation-2.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.auto-segmentation-v2.0.0/org.radspider.auto-segmentation-2.0.0.zip",
+        "sha256": "0af72e47ca68dc579cd63f6288bdb3a056438c1b788e261c4555357f6d2e0aa4",
+        "size": 138796
       },
-      "tag": "org.radspider.auto-segmentation-v1.2.0",
+      "tag": "org.radspider.auto-segmentation-v2.0.0",
       "second_volume": false,
       "icon": "magic-wand",
       "first_run_download": "Downloads the weights of a model the first time it runs, or from its Segmentation models window: TotalSegmentator 135 MB (converted to a 65 MB ONNX file), MONAI 71 MB per resolution, CADS about 762 MB per group and weight set, TotalSegmentator liver tasks about 230 MB each."
@@ -37,8 +37,8 @@
     {
       "id": "org.radspider.birads",
       "name": "BI-RADS report",
-      "version": "2.0.0",
-      "api": 8,
+      "version": "3.0.0",
+      "api": 12,
       "description": "Structured breast imaging report with the BI-RADS lexicon (mammography, ultrasound, MRI): breast composition, findings drawn on a schematic of both breasts (breast and clock position from the drawing), the reader's assessment categories, the overall assessment with its management. Not a medical device.",
       "entries": {
         "synth_node": 0,
@@ -48,20 +48,20 @@
       },
       "requirements": [],
       "package": {
-        "file": "org.radspider.birads-2.0.0.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.birads-v2.0.0/org.radspider.birads-2.0.0.zip",
-        "sha256": "ce6d22f6453b73834e3d139c0053ef767d0d06378d6e0580b56c97c10424659e",
-        "size": 42754
+        "file": "org.radspider.birads-3.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.birads-v3.0.0/org.radspider.birads-3.0.0.zip",
+        "sha256": "2c11fddeebb39f963c78b250d864e9b93e0a95f5b5920ba4d505c204e5a234db",
+        "size": 43230
       },
-      "tag": "org.radspider.birads-v2.0.0",
+      "tag": "org.radspider.birads-v3.0.0",
       "second_volume": false,
       "icon": "clipboard-text"
     },
     {
       "id": "org.radspider.examples",
       "name": "Examples",
-      "version": "1.1.1",
-      "api": 6,
+      "version": "2.0.0",
+      "api": 12,
       "description": "One entry of each kind, standard library only.",
       "entries": {
         "synth_node": 1,
@@ -71,20 +71,20 @@
       },
       "requirements": [],
       "package": {
-        "file": "org.radspider.examples-1.1.1.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.examples-v1.1.1/org.radspider.examples-1.1.1.zip",
-        "sha256": "8d3184ba4941cd810f46343c6a4538505d86c132bff3dda65b454876cc2c3d74",
-        "size": 6092
+        "file": "org.radspider.examples-2.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.examples-v2.0.0/org.radspider.examples-2.0.0.zip",
+        "sha256": "b2610a2406aa8dfbdb9ca6cc802f54c556c273c22fc9c6889046b9898ac58645",
+        "size": 6473
       },
-      "tag": "org.radspider.examples-v1.1.1",
+      "tag": "org.radspider.examples-v2.0.0",
       "second_volume": false,
       "icon": "book-open"
     },
     {
       "id": "org.radspider.gestures",
       "name": "Gestures",
-      "version": "1.0.0",
-      "api": 10,
+      "version": "2.0.0",
+      "api": 12,
       "description": "Hands-free: scroll, window, pan, zoom and change series with hand poses in front of the webcam.",
       "entries": {
         "synth_node": 0,
@@ -94,12 +94,12 @@
       },
       "requirements": [],
       "package": {
-        "file": "org.radspider.gestures-1.0.0.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.gestures-v1.0.0/org.radspider.gestures-1.0.0.zip",
-        "sha256": "24b6cfeca19d671340bbafaf4006c5e36f3609f8ae8b9f73bc098acfb7f54ee1",
-        "size": 46533489
+        "file": "org.radspider.gestures-2.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.gestures-v2.0.0/org.radspider.gestures-2.0.0.zip",
+        "sha256": "fb159341801e03b39faf581027bc4500e16d6b1a4ded5a0bf2c2142816acb05d",
+        "size": 46533909
       },
-      "tag": "org.radspider.gestures-v1.0.0",
+      "tag": "org.radspider.gestures-v2.0.0",
       "second_volume": false,
       "icon": "hand-palm",
       "first_run_download": "Downloads the two OpenCV Zoo hand models (3.9 MB and 4.1 MB, Apache-2.0) from GitHub on first start."
@@ -107,8 +107,8 @@
     {
       "id": "org.radspider.lirads",
       "name": "LI-RADS report",
-      "version": "2.0.0",
-      "api": 8,
+      "version": "3.0.0",
+      "api": 12,
       "description": "Structured liver CT/MRI report for patients at high risk for HCC: observations drawn on a Couinaud schematic (segment from where they sit) with size and major features, the LI-RADS v2018 category (diagnostic table and ancillary features, or the reader's LR-NC, LR-TIV, LR-1, LR-2, LR-M) and its management. Not a medical device.",
       "entries": {
         "synth_node": 0,
@@ -118,20 +118,20 @@
       },
       "requirements": [],
       "package": {
-        "file": "org.radspider.lirads-2.0.0.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.lirads-v2.0.0/org.radspider.lirads-2.0.0.zip",
-        "sha256": "4cdb505502d99afaa89500705d7e607ad419ef3dd6163943cd06ddf37268c0ae",
-        "size": 31644
+        "file": "org.radspider.lirads-3.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.lirads-v3.0.0/org.radspider.lirads-3.0.0.zip",
+        "sha256": "8796329366c0be1c34c5a4e4ddc6dd0a96ef02d431abc6e618bf3573c72bd198",
+        "size": 32136
       },
-      "tag": "org.radspider.lirads-v2.0.0",
+      "tag": "org.radspider.lirads-v3.0.0",
       "second_volume": false,
       "icon": "clipboard-text"
     },
     {
       "id": "org.radspider.lung-ct-analyzer",
       "name": "Lung CT analyzer",
-      "version": "1.2.0",
-      "api": 6,
+      "version": "2.0.0",
+      "api": 12,
       "description": "Lung volumes by density on CT: emphysema, inflated, infiltrated, collapsed, vessels per lung, functional and affected volume; five Gaussian-mixture density classes (air, healthy, ground glass, consolidation, denser). Lung masks without AI.",
       "entries": {
         "synth_node": 0,
@@ -144,20 +144,20 @@
         "scipy>=1.11"
       ],
       "package": {
-        "file": "org.radspider.lung-ct-analyzer-1.2.0.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.lung-ct-analyzer-v1.2.0/org.radspider.lung-ct-analyzer-1.2.0.zip",
-        "sha256": "dbca7e65866b453dc12a3d95ec9a7800ec7fa6dfeef08b2f563c80d539e6feb6",
-        "size": 63994
+        "file": "org.radspider.lung-ct-analyzer-2.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.lung-ct-analyzer-v2.0.0/org.radspider.lung-ct-analyzer-2.0.0.zip",
+        "sha256": "330a7adacb56cc05e46482248c79a91dae1f77e5f77949508cf1bc9d6a40bb48",
+        "size": 64347
       },
-      "tag": "org.radspider.lung-ct-analyzer-v1.2.0",
+      "tag": "org.radspider.lung-ct-analyzer-v2.0.0",
       "second_volume": false,
       "icon": "wind"
     },
     {
       "id": "org.radspider.lungrads",
       "name": "Lung-RADS report",
-      "version": "2.0.0",
-      "api": 8,
+      "version": "3.0.0",
+      "api": 12,
       "description": "Structured lung cancer screening CT report: nodules or atypical cysts drawn on a lung schematic (lobe from where they sit), with type, behaviour and mean diameters, the Lung-RADS v2022 category of each (computed, or assigned where the rules give none), 4X and S modifiers, category 0 and management. Not a medical device.",
       "entries": {
         "synth_node": 0,
@@ -167,20 +167,20 @@
       },
       "requirements": [],
       "package": {
-        "file": "org.radspider.lungrads-2.0.0.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.lungrads-v2.0.0/org.radspider.lungrads-2.0.0.zip",
-        "sha256": "e6ed741a542de84319703d676da74b29b9d40bde449fb63e86577d0effd73e42",
-        "size": 35273
+        "file": "org.radspider.lungrads-3.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.lungrads-v3.0.0/org.radspider.lungrads-3.0.0.zip",
+        "sha256": "63b1c43f68763b0765a2cab114a79d48bf1838e51ec35946757ef427c8710d34",
+        "size": 35747
       },
-      "tag": "org.radspider.lungrads-v2.0.0",
+      "tag": "org.radspider.lungrads-v3.0.0",
       "second_volume": false,
       "icon": "clipboard-text"
     },
     {
       "id": "org.radspider.measurement-reference",
       "name": "Measurement reference",
-      "version": "1.1.0",
-      "api": 11,
+      "version": "2.0.0",
+      "api": 12,
       "description": "A searchable guide of radiological measurements: how each is drawn, normal values, a reference picture. Entries are Markdown files you can edit or add.",
       "entries": {
         "synth_node": 0,
@@ -192,20 +192,20 @@
         "Pillow>=10.0"
       ],
       "package": {
-        "file": "org.radspider.measurement-reference-1.1.0.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.measurement-reference-v1.1.0/org.radspider.measurement-reference-1.1.0.zip",
-        "sha256": "90134a9b5d8687c02202ee961e92ab5b3542df2974f5bdb793e09ec86b223c93",
-        "size": 3606817
+        "file": "org.radspider.measurement-reference-2.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.measurement-reference-v2.0.0/org.radspider.measurement-reference-2.0.0.zip",
+        "sha256": "8a0b0a968fe2286bbdf2e25fad8fd915ebd71831e3d7e59c4c9bb75714901495",
+        "size": 3607315
       },
-      "tag": "org.radspider.measurement-reference-v1.1.0",
+      "tag": "org.radspider.measurement-reference-v2.0.0",
       "second_volume": false,
       "icon": "ruler"
     },
     {
       "id": "org.radspider.numpy-demo",
       "name": "NumPy demo",
-      "version": "1.1.1",
-      "api": 6,
+      "version": "2.0.0",
+      "api": 12,
       "description": "Vectorised entries with numpy.",
       "entries": {
         "synth_node": 1,
@@ -217,20 +217,20 @@
         "numpy>=1.26"
       ],
       "package": {
-        "file": "org.radspider.numpy-demo-1.1.1.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.numpy-demo-v1.1.1/org.radspider.numpy-demo-1.1.1.zip",
-        "sha256": "02eeee22c926504307f39199feff5d38d96b2246c3fe48da2e0f7b14567d8e03",
-        "size": 6558
+        "file": "org.radspider.numpy-demo-2.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.numpy-demo-v2.0.0/org.radspider.numpy-demo-2.0.0.zip",
+        "sha256": "17fbec293bb8bd56f437daed408bc755e51891b1c37b49e0a8ae1e128e9dc222",
+        "size": 6939
       },
-      "tag": "org.radspider.numpy-demo-v1.1.1",
+      "tag": "org.radspider.numpy-demo-v2.0.0",
       "second_volume": false,
       "icon": "function"
     },
     {
       "id": "org.radspider.pirads",
       "name": "PI-RADS report",
-      "version": "2.0.0",
-      "api": 8,
+      "version": "3.0.0",
+      "api": 12,
       "description": "Structured prostate MRI report: prostate volume and PSA density, lesions drawn on an axial sector map with size and T2W, DWI and DCE scores, the PI-RADS v2.1 category of each (computed), local staging and the overall category. Not a medical device.",
       "entries": {
         "synth_node": 0,
@@ -240,20 +240,20 @@
       },
       "requirements": [],
       "package": {
-        "file": "org.radspider.pirads-2.0.0.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.pirads-v2.0.0/org.radspider.pirads-2.0.0.zip",
-        "sha256": "8e1a9ea29d4c572b41621f9da9a4b47c2af46e4a1025d1d1dea8d9f4bee3a6c1",
-        "size": 29747
+        "file": "org.radspider.pirads-3.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.pirads-v3.0.0/org.radspider.pirads-3.0.0.zip",
+        "sha256": "ca826e01354df1f36fe27dcf092f2edb18a60444e2535fb54770d6ca49594e04",
+        "size": 30229
       },
-      "tag": "org.radspider.pirads-v2.0.0",
+      "tag": "org.radspider.pirads-v3.0.0",
       "second_volume": false,
       "icon": "clipboard-text"
     },
     {
       "id": "org.radspider.radiomics",
       "name": "Radiomics (pyradiomics)",
-      "version": "1.1.1",
-      "api": 6,
+      "version": "2.0.0",
+      "api": 12,
       "description": "pyradiomics features per segment (first order, shape, GLCM, GLRLM, GLSZM, GLDM, NGTDM; optional LoG and wavelet filters), as one table to save as CSV. The options of SlicerRadiomics.",
       "entries": {
         "synth_node": 0,
@@ -268,20 +268,20 @@
         "PyWavelets>=1.6.0"
       ],
       "package": {
-        "file": "org.radspider.radiomics-1.1.1.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.radiomics-v1.1.1/org.radspider.radiomics-1.1.1.zip",
-        "sha256": "029278567e70847afbe97d6c9dcbf4e85511c60950c5063004f5abd2077c1d32",
-        "size": 25853
+        "file": "org.radspider.radiomics-2.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.radiomics-v2.0.0/org.radspider.radiomics-2.0.0.zip",
+        "sha256": "239530cf01afdd5e2d8a272575d77254381577dde0c64de3c5b7f479e8838816",
+        "size": 26306
       },
-      "tag": "org.radspider.radiomics-v1.1.1",
+      "tag": "org.radspider.radiomics-v2.0.0",
       "second_volume": false,
       "icon": "chart-scatter"
     },
     {
       "id": "org.radspider.roi-tools",
       "name": "ROI tools",
-      "version": "3.0.0",
-      "api": 6,
+      "version": "4.0.0",
+      "api": 12,
       "description": "Eight measurement tools: ROI export, ROI rotation, points to line, sphere volumes, ROIs to segments, sector statistics, point counting, region growing from a probe.",
       "entries": {
         "synth_node": 0,
@@ -294,20 +294,20 @@
         "scipy>=1.11"
       ],
       "package": {
-        "file": "org.radspider.roi-tools-3.0.0.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.roi-tools-v3.0.0/org.radspider.roi-tools-3.0.0.zip",
-        "sha256": "51632c119244ed092bd9c56e018c536e34bb540d6efa706dd765f1885f7408e1",
-        "size": 65944
+        "file": "org.radspider.roi-tools-4.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.roi-tools-v4.0.0/org.radspider.roi-tools-4.0.0.zip",
+        "sha256": "3d8766bf14288a53b867300ec0c251ee6c63b32f814104e397155c1423c4fd27",
+        "size": 66300
       },
-      "tag": "org.radspider.roi-tools-v3.0.0",
+      "tag": "org.radspider.roi-tools-v4.0.0",
       "second_volume": false,
       "icon": "ruler"
     },
     {
       "id": "org.radspider.rust-example",
       "name": "Rust example",
-      "version": "1.0.1",
-      "api": 6,
+      "version": "2.0.0",
+      "api": 12,
       "description": "One entry of each kind written in Rust: a native plugin, no Python.",
       "entries": {
         "synth_node": 1,
@@ -317,20 +317,20 @@
       },
       "requirements": [],
       "package": {
-        "file": "org.radspider.rust-example-1.0.1.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.rust-example-v1.0.1/org.radspider.rust-example-1.0.1.zip",
-        "sha256": "703beceb573701c70c3fe8f9775808ce7aea701fc490a79aa3ca8f6c849d1c5d",
-        "size": 499990
+        "file": "org.radspider.rust-example-2.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.rust-example-v2.0.0/org.radspider.rust-example-2.0.0.zip",
+        "sha256": "72fa62c9ced42fd6d100bb987606de50d2beac40d15bad87ac5b8edfb521ff74",
+        "size": 500426
       },
-      "tag": "org.radspider.rust-example-v1.0.1",
+      "tag": "org.radspider.rust-example-v2.0.0",
       "second_volume": false,
       "icon": "gear"
     },
     {
       "id": "org.radspider.sam",
       "name": "SAM",
-      "version": "1.0.0",
-      "api": 6,
+      "version": "2.0.0",
+      "api": 12,
       "description": "Click-prompted segmentation: SAM ViT-B (ONNX) on single slices with slice propagation, SAM-Med3D on a 3D window, and the bidirectional measurement of segments.",
       "entries": {
         "synth_node": 0,
@@ -347,12 +347,12 @@
         "requests"
       ],
       "package": {
-        "file": "org.radspider.sam-1.0.0.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.sam-v1.0.0/org.radspider.sam-1.0.0.zip",
-        "sha256": "0424c5f9e19990bf5fb65b0ee0d303a68feac12d6da300601cfc8c0b16bf1431",
-        "size": 36804
+        "file": "org.radspider.sam-2.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.sam-v2.0.0/org.radspider.sam-2.0.0.zip",
+        "sha256": "384068d45b3ec6afd6c8596888137f298cd3cb251568a1719b9b2887e061a243",
+        "size": 37168
       },
-      "tag": "org.radspider.sam-v1.0.0",
+      "tag": "org.radspider.sam-v2.0.0",
       "second_volume": false,
       "icon": "magic-wand",
       "first_run_download": "Downloads from Hugging Face on the first run of each model: the 2D entries two ONNX files (encoder 171 MB, decoder 15 MB), the 3D entry the SAM-Med3D turbo checkpoint (about 400 MB)."
@@ -360,8 +360,8 @@
     {
       "id": "org.radspider.series-identifier",
       "name": "Series identifier",
-      "version": "1.0.1",
-      "api": 6,
+      "version": "2.0.0",
+      "api": 12,
       "description": "Says what the series on screen is, its plane or projection, and explains both. Rules over DICOM tags for every modality; dcm-classifier (Apache-2.0) as a second opinion on MR.",
       "entries": {
         "synth_node": 0,
@@ -374,12 +374,12 @@
         "onnxruntime>=1.20"
       ],
       "package": {
-        "file": "org.radspider.series-identifier-1.0.1.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.series-identifier-v1.0.1/org.radspider.series-identifier-1.0.1.zip",
-        "sha256": "7d60e27facc3063fb5b588fd018df4adbf8f882a9c776fa50e2b24b58f546733",
-        "size": 210148
+        "file": "org.radspider.series-identifier-2.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.series-identifier-v2.0.0/org.radspider.series-identifier-2.0.0.zip",
+        "sha256": "7a7f3dfa86c1a9f187141a7bdc02429130b620f0c2c0e5057fd42e68eeaa3bcc",
+        "size": 210488
       },
-      "tag": "org.radspider.series-identifier-v1.0.1",
+      "tag": "org.radspider.series-identifier-v2.0.0",
       "second_volume": false,
       "icon": "identification-card",
       "first_run_download": "Downloads the 305 KB dcm-classifier ONNX model (MR only) from GitHub on first run; everything else works offline."
@@ -387,8 +387,8 @@
     {
       "id": "org.radspider.skeletal-radiology",
       "name": "Skeletal radiology",
-      "version": "1.2.1",
-      "api": 6,
+      "version": "2.0.0",
+      "api": 12,
       "description": "Automatic skeletal radiography measurements with interactive refinement: spine (Cobb angle, coronal/sagittal balance, vertebral wedging), lower limb alignment (HKA, MAD, mLDFA, MPTA, JLCA, limb lengths and discrepancy), hip and pelvis (Wiberg LCEA, Tönnis angle, neck-shaft CCD angle, pelvic obliquity), diaphyseal cortical morphometry (Barnett-Nordin index, corticomedullary ratio), and foot/hand goniometry (hallux valgus, intermetatarsal, Böhler, Gissane, metacarpal index).",
       "entries": {
         "synth_node": 0,
@@ -401,45 +401,45 @@
         "scipy>=1.11"
       ],
       "package": {
-        "file": "org.radspider.skeletal-radiology-1.2.1.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.skeletal-radiology-v1.2.1/org.radspider.skeletal-radiology-1.2.1.zip",
-        "sha256": "eb63e206bf8fc4b2c2092d750b9b5b01830d963e046272f00e9b1cb1145fbdeb",
-        "size": 135529
+        "file": "org.radspider.skeletal-radiology-2.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.skeletal-radiology-v2.0.0/org.radspider.skeletal-radiology-2.0.0.zip",
+        "sha256": "db9a4ee84ce62d2a55899e5bc7c8884f6e82d5b0293ee2886d309147c8134f81",
+        "size": 135921
       },
-      "tag": "org.radspider.skeletal-radiology-v1.2.1",
+      "tag": "org.radspider.skeletal-radiology-v2.0.0",
       "second_volume": false,
       "icon": "bone"
     },
     {
       "id": "org.radspider.testkit",
       "name": "Test kit",
-      "version": "1.3.1",
-      "api": 6,
-      "description": "Exercises every plugin feature: three kinds, parameters, units, progress, messages, errors, cancel, reading and editing ROIs and segments, an interactive window, icons, translations, several windows per run.",
+      "version": "2.0.0",
+      "api": 12,
+      "description": "Exercises every plugin feature: three kinds, parameters, units, progress, messages, errors, cancel, reading and editing ROIs and segments, an interactive window, icons, translations, several windows per run, every API 12 widget.",
       "entries": {
         "synth_node": 4,
         "segmentation": 4,
-        "tool": 9,
+        "tool": 10,
         "controller": 0
       },
       "requirements": [
         "numpy>=1.26"
       ],
       "package": {
-        "file": "org.radspider.testkit-1.3.1.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.testkit-v1.3.1/org.radspider.testkit-1.3.1.zip",
-        "sha256": "80c3741dcd7a8a55d8d098d93c4f92abeae75d93a30eb9794e2ee37fc4f9ff8f",
-        "size": 46807
+        "file": "org.radspider.testkit-2.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.testkit-v2.0.0/org.radspider.testkit-2.0.0.zip",
+        "sha256": "8a14951222f035e401b5f17530a8ec963994e6fae59e1cedc61019671424ef92",
+        "size": 52542
       },
-      "tag": "org.radspider.testkit-v1.3.1",
+      "tag": "org.radspider.testkit-v2.0.0",
       "second_volume": false,
       "icon": "flask"
     },
     {
       "id": "org.radspider.tirads",
       "name": "TI-RADS report",
-      "version": "2.0.0",
-      "api": 8,
+      "version": "3.0.0",
+      "api": 12,
       "description": "Structured thyroid ultrasound report: nodules and lymph nodes drawn on a neck schematic; nodules scored with ACR TI-RADS (points, level, FNA or follow-up by size), lymph nodes classed by level and side (ETA 2013), optional clinical TNM stage of differentiated carcinoma (AJCC 8th edition). Not a medical device.",
       "entries": {
         "synth_node": 0,
@@ -449,20 +449,20 @@
       },
       "requirements": [],
       "package": {
-        "file": "org.radspider.tirads-2.0.0.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.tirads-v2.0.0/org.radspider.tirads-2.0.0.zip",
-        "sha256": "7d950a11c1eca3b41cfced3b470dee7eff04e1f47671dfd201c2327364b279ce",
-        "size": 41276
+        "file": "org.radspider.tirads-3.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.tirads-v3.0.0/org.radspider.tirads-3.0.0.zip",
+        "sha256": "abe2572c005996e63ce98ba13b3262a7f8d2ecf0ac691a47d52dea9542a515b6",
+        "size": 41777
       },
-      "tag": "org.radspider.tirads-v2.0.0",
+      "tag": "org.radspider.tirads-v3.0.0",
       "second_volume": false,
       "icon": "clipboard-text"
     },
     {
       "id": "org.radspider.tractography",
       "name": "Tractography",
-      "version": "1.0.0",
-      "api": 7,
+      "version": "2.0.0",
+      "api": 12,
       "description": "Diffusion tensor fit of a DWI series and deterministic streamline tractography, drawn in the 3D view; FA map as a new series.",
       "entries": {
         "synth_node": 0,
@@ -474,20 +474,20 @@
         "numpy>=1.26"
       ],
       "package": {
-        "file": "org.radspider.tractography-1.0.0.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.tractography-v1.0.0/org.radspider.tractography-1.0.0.zip",
-        "sha256": "5ce319145e0fc7b28164a661fc80de037e05cb0e60e0e9340cdd16e87ee0ae1b",
-        "size": 19969
+        "file": "org.radspider.tractography-2.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.tractography-v2.0.0/org.radspider.tractography-2.0.0.zip",
+        "sha256": "dbf40508efd45d571b916c434554b5decbdca9fa37ec2bed150060e27d0f733b",
+        "size": 20310
       },
-      "tag": "org.radspider.tractography-v1.0.0",
+      "tag": "org.radspider.tractography-v2.0.0",
       "second_volume": false,
       "icon": "flow-arrow"
     },
     {
       "id": "org.radspider.voice",
       "name": "Voice",
-      "version": "1.0.0",
-      "api": 10,
+      "version": "2.0.0",
+      "api": 12,
       "description": "Hands-free: say viewer commands (push to talk, offline). Spanish and English.",
       "entries": {
         "synth_node": 0,
@@ -500,12 +500,12 @@
         "sounddevice>=0.5"
       ],
       "package": {
-        "file": "org.radspider.voice-1.0.0.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.voice-v1.0.0/org.radspider.voice-1.0.0.zip",
-        "sha256": "23700e7099d6a779228b8e3a3498e2df6f6f706f44ecd1a8d549c4322542db23",
-        "size": 597412
+        "file": "org.radspider.voice-2.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.voice-v2.0.0/org.radspider.voice-2.0.0.zip",
+        "sha256": "ea433df7a28954279f052026228c100f58cb36ef4a5a9f51be379f2bd7186316",
+        "size": 598090
       },
-      "tag": "org.radspider.voice-v1.0.0",
+      "tag": "org.radspider.voice-v2.0.0",
       "second_volume": false,
       "icon": "microphone",
       "first_run_download": "Its Voice models window downloads the speech model you choose from alphacephei.com: Spanish 40 MB or English 41 MB (Apache-2.0)."
@@ -513,8 +513,8 @@
     {
       "id": "org.radspider.volume-tools",
       "name": "Volume tools",
-      "version": "1.2.0",
-      "api": 7,
+      "version": "2.0.0",
+      "api": 12,
       "description": "Invert, scale / normalize to a region, ΔR2 map of two series, tag grid from two tagged series, rigid mutual-information registration.",
       "entries": {
         "synth_node": 2,
@@ -527,12 +527,12 @@
         "scipy>=1.11"
       ],
       "package": {
-        "file": "org.radspider.volume-tools-1.2.0.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.volume-tools-v1.2.0/org.radspider.volume-tools-1.2.0.zip",
-        "sha256": "447359dd9987ff14f6389957629cbe653d417c5f866c968fa7559c820b087b0f",
-        "size": 64735
+        "file": "org.radspider.volume-tools-2.0.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.volume-tools-v2.0.0/org.radspider.volume-tools-2.0.0.zip",
+        "sha256": "02f02fc92537c63be3df1914cccccaafbcc91a17e09c58c5db737f5693b1536a",
+        "size": 65075
       },
-      "tag": "org.radspider.volume-tools-v1.2.0",
+      "tag": "org.radspider.volume-tools-v2.0.0",
       "second_volume": true,
       "icon": "cube"
     }

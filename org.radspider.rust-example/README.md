@@ -36,5 +36,12 @@ radspider, for the SDK). `target/` is ignored by git and left out of the package
 |---|---|
 | Size | Release build stripped, LTO: about 0.5 MB on Windows |
 | Limits | No executable for the user's system (Intel macOS, Linux on ARM): radspider lists the plugin with a warning and a call says where it looked. Values are read with `Volume::values()`, which reads the file on every call |
-| API | `api = 6`. Icons (Phosphor): plugin `gear`, *window_clip* `scissors`, *threshold* `sliders-horizontal`, *stats* `chart-bar` |
+| API | `api = 12` (icons since 6). Icons (Phosphor): plugin `gear`, *window_clip* `scissors`, *threshold* `sliders-horizontal`, *stats* `chart-bar` |
 | Verified | Windows 11, executable built here with `cargo build --release --locked`: radspider's real plugin host (`tests/plugins.rs` helpers, a temporary test that was not committed) installed the folder and ran the three entries on the 24-voxel volume of `stdlib_example_plugin_runs_every_kind`, with the same assertions (NaN outside [50, 100], 60 kept; 4 voxels and `Above 200`; 23 voxels, 0.23 ml, `23 voxels`); an undeclared entry is refused. Linux and macOS executables come from the workflow, not run here. Not driven in the GUI |
+
+## API 12 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 6): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). No code change. |
+| Verified (2.0.0) | `tools/validate_plugins.py` (manifest). Not rerun after the bump; the executables in `bin/` are unchanged (the manifest is not built into them). GUI not checked |
