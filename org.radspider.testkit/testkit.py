@@ -428,6 +428,69 @@ def windows_demo(volume, ctx):
     return rp.Result(windows=[main, residuals, log], volumes=volumes)
 
 
+# ------------------------------------------------------------------ API 12: widgets
+
+
+_ROLES = ["info", "ok", "warn", "error", "accent", "muted"]
+
+
+@rp.tool("widgets_demo")
+def widgets_demo(volume, ctx):
+    """One window with every API 12 block and control, to check them by eye: columns, a grid of stat tiles, cards
+    (title, note, icon, actions), a row with a spacer and a row aligned to the end, pills and notes in every role,
+    progress (known and unknown length), an empty state with its action, a switch, a segmented control, the
+    window's one primary button and a disabled control with its reason. *Empty state* on shows only the empty state;
+    *Step* advances the bar; the segmented control picks the tone of the first tile."""
+    c = ctx.controls
+    tone = str(c.get("tone", "ok"))
+    step = int(c.get("step_count", 0)) + (1 if ctx.event == "step" else 0)
+    if ctx.event in ("reset", "reset_end", "fill"):
+        step = 0
+    empty = bool(c.get("empty", False)) and ctx.event != "fill"
+    vals = volume.numpy()
+    vals = vals[~np.isnan(vals)]
+    unit = volume.unit or ""
+    switch = rp.Switch("empty", "Empty state", empty, help="On: the window shows only its empty state")
+    if empty:
+        blocks = [
+            rp.Row([rp.Label("Widgets demo"), rp.Spacer(), switch]),
+            rp.Empty("Nothing to show yet", hint="Fill brings the widgets back",
+                     action=rp.Button("fill", "Fill", icon="plus", primary=True)),
+        ]
+        return rp.Result(windows=[rp.Window("main", "Widgets demo", blocks, size=(640, 760), icon="squares-four")])
+    tiles = [
+        rp.Value("Voxels", int(vals.size), tone=tone, help="Voxels with data", digits=0),
+        rp.Value("Mean", float(vals.mean()) if vals.size else 0.0, unit=unit, digits=1, delta=-1.25, delta_tone="ok"),
+        rp.Value("SD", float(vals.std()) if vals.size else 0.0, unit=unit, delta=2.5, delta_tone="warn"),
+        rp.Value("Status", "Text value", tone="muted"),
+    ]
+    fraction = min(step, 10) / 10.0
+    blocks = [
+        rp.Row([rp.Label("Widgets demo"), rp.Pill("API 12", "accent"), rp.Spacer(), switch]),
+        rp.Grid(4, tiles),
+        rp.Columns([
+            (2, [rp.Card([
+                rp.Segmented("tone", "Tone", _ROLES[:5], tone, help="The tone of the first tile"),
+                rp.Row([rp.Pill(r, r) for r in _ROLES]),
+                rp.Progress(fraction, "%d of 10 steps" % min(step, 10)),
+                rp.Progress(None, "Unknown length"),
+            ], title="Controls", note="weight 2", icon="sliders",
+                actions=[rp.Button("reset", "Reset", icon="arrow-counter-clockwise")])]),
+            [rp.Card([rp.Note("Every role has its icon and lead word.", r) for r in ("info", "ok", "warn", "error")],
+                     title="Notes", icon="info")],
+        ], min_width=240),
+        rp.Row([
+            rp.Number("step_count", "Steps", step, min=0, max=10, step=1).disabled("Set by Step and Reset"),
+            rp.Button("export", "Export", icon="export").disabled("Nothing to export in a demo"),
+        ]),
+        rp.Row([
+            rp.Button("reset_end", "Reset", icon="arrow-counter-clockwise", help="A button aligned to the end"),
+            rp.Button("step", "Step", icon="play", primary=True, help="Advances the bar by one step"),
+        ], align="end"),
+    ]
+    return rp.Result(windows=[rp.Window("main", "Widgets demo", blocks, size=(640, 760), icon="squares-four")])
+
+
 # ------------------------------------------------------------------ API 6: image tools
 
 

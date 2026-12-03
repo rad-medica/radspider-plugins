@@ -5,8 +5,8 @@ Plugin id: `org.radspider.lungrads`
 TL;DR: a structured lung cancer screening CT report built on a frontal lung schematic: drag on a lobe to draw a
 nodule or atypical cyst, then describe the selected mark below (type, behaviour since the prior exam, mean diameters
 to one decimal). Each gets its Lung-RADS v2022 category computed from them (assigned by the reader where the rules
-give none), with the 4X and S modifiers, category 0, and the exam category with its management. `api = 8` (the
-sketch control: radspider with plugin API 8), standard library only. One tool, `report`, icon `clipboard-text`.
+give none), with the 4X and S modifiers, category 0, and the exam category with its management. `api = 12` (radspider
+with plugin API 12; 8: the sketch control), standard library only. One tool, `report`, icon `clipboard-text`.
 
 | Finding | Category |
 |---|---|
@@ -34,7 +34,7 @@ sketch control: radspider with plugin API 8), standard library only. One tool, `
   must run on something (`input = "image"`; not on an MPR, slab or MIP plane).
 - At most 16 marks. Mark size on the schematic is not a measurement: diameters are typed in. The lobe follows the
   mark on the schematic, not the CT: check it.
-- Needs radspider with plugin API 8; an older viewer refuses the plugin (`api 8 is not supported`).
+- Needs radspider with plugin API 12; an older viewer refuses the plugin (`api 12 is not supported`).
 - Each change starts Python again (about 0.1-0.3 s).
 - Report: a two-column table (item, finding) in the language on screen; *Copy table* puts it on the clipboard as
   tab-separated lines. English and Spanish (`lang/es.toml`).
@@ -45,3 +45,10 @@ sketch control: radspider with plugin API 8), standard library only. One tool, `
 |---|---|
 | Verified (2.0.0) | **Not run in the radspider GUI.** Run outside the viewer with Python 3.13, a scratch test with the stand-in SDK of `tools/test_reports.py`: the lobe hit-test on a table of points (each lobe, between the lungs, a corner), the edit flow (an edit of nodule 1 survives selecting nodule 2 before the run; labels `N1 4A`, `N2 ?`, `?` and tones; the exam stays not assigned while a nodule has no diameter, then 4A); the window built with the real SDK of radspider main (API 8) and serialised as JSON; `ruff check`. **Not checked:** the look of the sketch, dragging in the GUI, plus everything listed as not checked for 1.0.0 Then `tools/test_reports.py` (26 tests: its hit-test and edit-flow tests included) and radspider's plugin host (main at 222ac45, a throwaway test in `tests/plugins.rs`, removed after): first open, then 7 marks (each lobe and the lingula, outside) each selected in turn: the host accepted the 15 shapes and the marks (`N1 ?`-`N6 ?` warn, `?` muted). The GUI was not run. |
 | Verified (1.0.0) | **Not run in radspider.** Run outside the viewer with Python 3.13: (1) `python -m unittest tools.test_reports` (16 tests): the scoring rules against the tables in this README (written from the sources below, so they prove the code matches this page, not the ACR documents) with a stand-in SDK; a first open shows no finding and a finding without a category leaves the summary unassigned; every form at its largest built with the real SDK of the radspider checkout (`assets/python/radspider_plugin.py`, `Window._wire`) and checked against the host's window limits (≤ 8 windows, ≤ 32 controls per window, ≤ 64 per instance, unique names); `lang/es.toml` ids and placeholders equal to `lang/template.toml` (made by `python -m radspider_plugin template`); (2) `tools/validate_plugins.py`, `ruff check`. **Not checked:** the radspider host accepting the reply, the look of the windows, *Copy table* pasted into a RIS, the Spanish wording by a native radiologist, the solid and part-solid size rows, the stepped rows and the management wording against the ACR document |
+
+## API 12 (3.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 8): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). *A mark outside the lungs is not reported* is now a warning state card. |
+| Verified (3.0.0) | `tools/test_reports.py`, its window-limit test with the real SDK of radspider `claude/happy-goldberg-sc4uae` (API 12). Not run in radspider. GUI not checked |

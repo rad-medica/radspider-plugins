@@ -250,8 +250,8 @@ def report(volume, ctx):
         rp.Label(rp.tr("Drag on a section to draw a lesion; click a lesion to describe it."), weak=True),
     ]
     if outside:
-        blocks.append(rp.Label(rp.tr("A mark outside the three sections is not reported: move it or delete it."),
-                               weak=True))
+        blocks.append(rp.Note(rp.tr("A mark outside the three sections is not reported: move it or delete it."),
+                              "warn"))
     if selected is not None:
         head = [rp.Label(selected["title"] or rp.tr("Outside the map")),
                 rp.Button("delete", rp.tr("Delete"), icon="trash")]

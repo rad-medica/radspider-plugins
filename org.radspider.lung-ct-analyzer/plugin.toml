@@ -3,8 +3,8 @@
 # org.radspider.density-lung-segmentation). CT in Hounsfield units only. Not clinically evaluated. See README.md.
 id = "org.radspider.lung-ct-analyzer"
 name = "Lung CT analyzer"
-version = "1.2.0"
-api = 6                        # 6: icons, translations (lang/); 2: reads the series' segments (lung masks), interactive window
+version = "2.0.0"
+api = 12                       # 12: widgets host (API 12); 6: icons, translations (lang/); 2: reads the series' segments (lung masks), interactive window
 icon = "wind"
 description = "Lung volumes by density on CT: emphysema, inflated, infiltrated, collapsed, vessels per lung, functional and affected volume; five Gaussian-mixture density classes (air, healthy, ground glass, consolidation, denser). Lung masks without AI."
 requirements = "requirements.txt"

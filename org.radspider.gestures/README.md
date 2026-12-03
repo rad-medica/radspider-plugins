@@ -4,7 +4,7 @@ Plugin id: `org.radspider.gestures`
 
 TL;DR: a **controller** (api 10, native Rust): hold an open hand still in front of the webcam for 1 s, then scroll,
 window, pan, zoom and change series with hand poses. Frames stay in memory on this computer; the viewer only gets
-commands and a 21-point skeleton (normalised points, never pixels). Needs radspider with plugin API 10.
+commands and a 21-point skeleton (normalised points, never pixels). Needs radspider with plugin API 12.
 
 | Path | What |
 |---|---|
@@ -98,3 +98,10 @@ prints the protocol 6 messages a landmark file gives (one JSON line each), with 
 | Host | radspider `plugin-api-10` (`17b0e5b`), a temporary test (not committed) on its `tests/plugins.rs` helpers: `Registry::install` accepts the manifest; `Controller::start` runs the Linux executable: `hello`, three *Loading the hand models* statuses, then the camera error (no camera here) as an `error`, and the controller stays running |
 | Windows build | `bin/windows-x86_64/gestures.exe` cross-compiled here (`x86_64-pc-windows-gnu`, mingw-w64). Imports only Windows system DLLs (kernel32, Media Foundation, ole32, bcrypt, crypt32, ws2_32, msvcrt…); the GCC runtime is linked in statically (GPL-3.0 with the GCC Runtime Library Exception, which allows this). Not run on Windows |
 | Not run | A real camera, a real hand, the GUI (HUD, consent, Settings), the Windows executable on Windows, macOS (no executable: it must be built on a Mac) |
+
+## API 12 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 10): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). No code change. |
+| Verified (2.0.0) | `tools/validate_plugins.py` (manifest). Not rerun after the bump; the executables in `bin/` are unchanged (the manifest is not built into them). GUI not checked |

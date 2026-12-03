@@ -4,7 +4,7 @@ Plugin id: `org.radspider.tractography`
 
 TL;DR: one tool, *DTI tractography*, on a diffusion series: a diffusion tensor per voxel, deterministic streamlines
 drawn as fibres in the 3D view (coloured by direction: red x, green y, blue z), and an FA map as a new series.
-Needs radspider with plugin API 7.
+Needs radspider with plugin API 12.
 
 | Entry | Kind | Does |
 |---|---|---|
@@ -57,3 +57,10 @@ TL;DR: each step of the pipeline follows a published method. The defaults for th
 | Defaults `seed_fa` 0.3, `stop_fa` 0.15, `max_angle` 45°, `step_mm` 1, length 20–250 mm | Common values in tractography software; none of the sources above was checked for them. Adjust them per study |
 | Brain mask at 10 % of the 99th percentile of S0 | Own heuristic, not validated |
 | FA value checked against an analytic value | Only on the synthetic phantom of the "Verified" row (0.799 against 0.80) |
+
+## API 12 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 7): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). No code change. |
+| Verified (2.0.0) | `tools/validate_plugins.py` (manifest). Not rerun after the bump. GUI not checked |

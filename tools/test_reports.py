@@ -109,7 +109,7 @@ class TiRadsTests(unittest.TestCase):
         captured = {}
         rp = _stand_in()
         stub = types.SimpleNamespace
-        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Row", "Section", "Separator", "Button"):
+        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Note", "Row", "Section", "Separator", "Button"):
             setattr(rp, kind, lambda *a, **k: stub())
         rp.Sketch = lambda *a, value=None, **k: captured.setdefault("value", value)
         rp.Table = lambda rows, csv=True: captured.setdefault("rows", [[str(c) for c in r] for r in rows])
@@ -176,7 +176,7 @@ class PiRadsTests(unittest.TestCase):
         captured = {}
         rp = _stand_in()
         stub = types.SimpleNamespace
-        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Row", "Section", "Separator", "Button"):
+        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Note", "Row", "Section", "Separator", "Button"):
             setattr(rp, kind, lambda *a, **k: stub())
         rp.Sketch = lambda *a, value=None, **k: captured.setdefault("value", value)
         rp.Table = lambda rows, csv=True: captured.setdefault("rows", [[str(c) for c in r] for r in rows])
@@ -239,7 +239,7 @@ class LiRadsTests(unittest.TestCase):
         captured = {}
         rp = _stand_in()
         stub = types.SimpleNamespace
-        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Row", "Section", "Separator", "Button"):
+        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Note", "Row", "Section", "Separator", "Button"):
             setattr(rp, kind, lambda *a, **k: stub())
         rp.Sketch = lambda *a, value=None, **k: captured.setdefault("value", value)
         rp.Table = lambda rows, csv=True: captured.setdefault("rows", [[str(c) for c in r] for r in rows])
@@ -312,7 +312,7 @@ class LungRadsTests(unittest.TestCase):
         captured = {}
         rp = _stand_in()
         stub = types.SimpleNamespace
-        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Row", "Section", "Separator", "Button"):
+        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Note", "Row", "Section", "Separator", "Button"):
             setattr(rp, kind, lambda *a, **k: stub())
         rp.Sketch = lambda *a, value=None, **k: captured.setdefault("value", value)
         rp.Table = lambda rows, csv=True: captured.setdefault("rows", [[str(c) for c in r] for r in rows])
@@ -352,7 +352,7 @@ class SummaryTests(unittest.TestCase):
             return stub()
 
         rp = _stand_in()
-        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Row", "Section", "Separator", "Sketch",
+        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Note", "Row", "Section", "Separator", "Sketch",
                      "Button"):
             setattr(rp, kind, lambda *a, _k=kind, **k: stub(kind=_k))
         rp.Table = lambda rows, csv=True: stub(kind="table", rows=rows)
@@ -413,7 +413,7 @@ class BiRadsTests(unittest.TestCase):
         captured = {}
         rp = _stand_in()
         stub = types.SimpleNamespace
-        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Row", "Section", "Separator", "Button"):
+        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Note", "Row", "Section", "Separator", "Button"):
             setattr(rp, kind, lambda *a, **k: stub())
         rp.Sketch = lambda *a, value=None, **k: captured.setdefault("value", value)
         rp.Table = lambda rows, csv=True: captured.setdefault("rows", [[str(c) for c in r] for r in rows])

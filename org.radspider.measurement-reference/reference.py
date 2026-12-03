@@ -96,7 +96,7 @@ def text_blocks(text):
 def picture(entry):
     path = entry["path"].parent / entry["image"]
     if not path.is_file():
-        return rp.Label("Picture not found: %s" % path, weak=True)
+        return rp.Note("Picture not found: %s" % path, "warn")
     with Image.open(path) as im:
         im = im.convert("RGB")
         im.thumbnail((MAX_SIDE, MAX_SIDE))
@@ -140,6 +140,6 @@ def guide(volume, ctx):
             *entry_blocks(entry),
         ]
     else:
-        blocks.append(rp.Label("No measurement matches. Try fewer words or region All."))
+        blocks.append(rp.Empty("No measurement matches", hint="Try fewer words or region All."))
     blocks += [rp.Separator(), rp.Label("Your own entries (Markdown, see _template.md): %s" % USER, weak=True)]
     return rp.Result(windows=[rp.Window("main", "Measurement reference", blocks)])

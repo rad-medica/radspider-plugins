@@ -1,8 +1,8 @@
 # LI-RADS structured liver CT/MRI report: observations through the LI-RADS v2018 diagnostic algorithm.
 id = "org.radspider.lirads"
 name = "LI-RADS report"
-version = "2.0.0"
-api = 8                        # 8: sketch (observations drawn on a Couinaud schematic); 6: input = "image", windows
+version = "3.0.0"
+api = 12                       # 12: widgets host (API 12); 8: sketch (observations drawn on a Couinaud schematic); 6: input = "image", windows
 icon = "clipboard-text"
 description = "Structured liver CT/MRI report for patients at high risk for HCC: observations drawn on a Couinaud schematic (segment from where they sit) with size and major features, the LI-RADS v2018 category (diagnostic table and ancillary features, or the reader's LR-NC, LR-TIV, LR-1, LR-2, LR-M) and its management. Not a medical device."
 module = "lirads"

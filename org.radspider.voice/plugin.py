@@ -207,13 +207,13 @@ def models(volume, ctx):
     blocks = [rp.Label(rp.tr("Speech models for Voice. Apache 2.0 (alphacephei.com/vosk/models); the download is "
                              "checked against a pinned SHA-256. Recognition runs on this computer."))]
     if note is not None:
-        blocks.append(rp.Label(note))
+        blocks.append(rp.Note(note, "ok"))
     for key, (name, lang, size, _) in vc.MODELS.items():
         if vc.installed(key):
-            state, button = rp.tr("Ready"), rp.Button("del_" + key, rp.tr("Delete"), icon="trash")
+            state, button = rp.Pill(rp.tr("Ready"), "ok"), rp.Button("del_" + key, rp.tr("Delete"), icon="trash")
         else:
-            state, button = rp.tr("Not downloaded"), rp.Button("dl_" + key, rp.tr("Download {size}", size=human(size)),
+            state, button = rp.Pill(rp.tr("Not downloaded")), rp.Button("dl_" + key, rp.tr("Download {size}", size=human(size)),
                                                                icon="download-simple")
-        blocks.append(rp.Row([rp.Label(name), rp.Label(state, weak=True), button]))
+        blocks.append(rp.Row([rp.Label(name), state, rp.Spacer(), button]))
     blocks.append(rp.Label(rp.tr("Folder: {dir}", dir=vc.cache_dir()), weak=True))
     return rp.Result(windows=[rp.Window("main", rp.tr("Voice models"), blocks, icon="microphone")])

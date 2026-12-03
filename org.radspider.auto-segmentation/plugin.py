@@ -260,48 +260,48 @@ def free_space(path):
 
 
 def status(w, job, confirm):
-    """The state text of one row and its one action: (text, button or None)."""
+    """The state of one row as a block (pill, progress bar or error note) and its one action: (block, button or None)."""
     if w.external():
-        return rp.tr("Your file ({var})", var=w.external()), None
+        return rp.Label(rp.tr("Your file ({var})", var=w.external()), weak=True), None
     i = w.index
     if job and job["running"]:
         f = float(job.get("fraction") or 0.0)
         if w.convert_at is None:
-            text = rp.tr("Downloading…")
+            bar = rp.Progress(None, rp.tr("Downloading…"))
         elif f >= 1.0:
-            text = rp.tr("Converting (once)…")
+            bar = rp.Progress(None, rp.tr("Converting (once)…"))
         else:
-            text = rp.tr("Downloading: {pct} %", pct=int(f * 100))
-        return text, rp.Button("stop_%d" % i, rp.tr("Stop"), icon="stop",
+            bar = rp.Progress(f, rp.tr("Downloading: {pct} %", pct=int(f * 100)))
+        return bar, rp.Button("stop_%d" % i, rp.tr("Stop"), icon="stop",
                                help=rp.tr("Stops the download and removes what it wrote"))
     if job and job.get("error"):
-        return rp.tr("Failed: {error}", error=job["error"]), rp.Button("dl_%d" % i, rp.tr("Retry"),
+        return rp.Note(rp.tr("Failed: {error}", error=job["error"]), "error"), rp.Button("dl_%d" % i, rp.tr("Retry"),
                                                                         icon="arrow-clockwise")
     size = w.size()
     if size and confirm:
-        return rp.tr("{size} · ready", size=human(size)), rp.Button(
+        return rp.Pill(rp.tr("{size} · ready", size=human(size)), "ok"), rp.Button(
             "yes_%d" % i, rp.tr("Confirm delete"), icon="check",
             help=rp.tr("Removes the weights from the cache; the next run downloads them again"))
     if size:
-        return rp.tr("{size} · ready", size=human(size)), rp.Button("del_%d" % i, rp.tr("Delete…"), icon="trash")
-    return rp.tr("Not downloaded ({size})", size=w.download), rp.Button(
+        return rp.Pill(rp.tr("{size} · ready", size=human(size)), "ok"), rp.Button("del_%d" % i, rp.tr("Delete…"), icon="trash")
+    return rp.Pill(rp.tr("Not downloaded ({size})", size=w.download)), rp.Button(
         "dl_%d" % i, rp.tr("Download"), icon="download-simple",
         help=rp.tr("Downloads, checks and converts the weights in the background; the window can be closed"))
 
 
 def act(weights, event):
-    """Carries out a button of the window; returns the note to show, or None."""
+    """Carries out a button of the window; returns the note (a state card) to show, or None."""
     if event in ("refresh", None):
         return None
     if event == "clean":
         if any((jobs.state(w.label) or {}).get("running") for w in weights):
-            return rp.tr("Not while a download runs: its files would be removed")
+            return rp.Note(rp.tr("Not while a download runs: its files would be removed"), "warn")
         found = leftovers()
         freed = sum(size_of(p) for p in found)
         for p in found:
             remove(p)
-        return rp.trn(len(found), "{n} leftover removed: {size} freed", "{n} leftovers removed: {size} freed",
-                      size=human(freed))
+        return rp.Note(rp.trn(len(found), "{n} leftover removed: {size} freed", "{n} leftovers removed: {size} freed",
+                              size=human(freed)), "ok")
     m = re.fullmatch(r"(dl|stop|del|yes|web)_(\w+)", event)
     if not m:
         return None
@@ -309,24 +309,25 @@ def act(weights, event):
     if what == "web":
         url = FAMILIES[arg][3]
         if webbrowser.open(url):
-            return rp.tr("Opened {url} in the browser", url=url)
-        return rp.tr("No browser could be opened: {url}", url=url)
+            return rp.Note(rp.tr("Opened {url} in the browser", url=url), "info")
+        return rp.Note(rp.tr("No browser could be opened: {url}", url=url), "warn")
     w = weights[int(arg)]
     if what == "dl":
         if w.external() or w.size():
             return None
         if free_space(w.path()) < w.need:
-            return rp.tr("Not enough free disk space for {item}: it needs {size}", item=w.label, size=human(w.need))
+            return rp.Note(rp.tr("Not enough free disk space for {item}: it needs {size}", item=w.label,
+                                 size=human(w.need)), "warn")
         jobs.start(w.label)
-        return rp.tr("Downloading {item} in the background", item=w.label)
+        return rp.Note(rp.tr("Downloading {item} in the background", item=w.label), "info")
     if what == "stop":
         jobs.stop(w.label)
-        return rp.tr("{item}: download stopped", item=w.label)
+        return rp.Note(rp.tr("{item}: download stopped", item=w.label), "ok")
     if what == "del":
-        return rp.tr("Press Confirm delete to remove {item}", item=w.label)
+        return rp.Note(rp.tr("Press Confirm delete to remove {item}", item=w.label), "warn")
     if w.external():
-        return rp.tr("{item} comes from {var}: it is not deleted", item=w.label, var=w.external())
-    return rp.tr("{item} deleted: {size} freed", item=w.label, size=human(delete(w)))
+        return rp.Note(rp.tr("{item} comes from {var}: it is not deleted", item=w.label, var=w.external()), "warn")
+    return rp.Note(rp.tr("{item} deleted: {size} freed", item=w.label, size=human(delete(w))), "ok")
 
 
 def watch(weights, ctx):
@@ -360,16 +361,16 @@ def models(volume, ctx):
                     size=human(sum(ready)), free=human(free_space(cache_dirs()[0])))
     blocks = [rp.Row([rp.Label(summary), rp.Button("refresh", rp.tr("Refresh"), icon="arrow-clockwise")])]
     if note is not None:
-        blocks.append(rp.Label(note))
+        blocks.append(note)
     query = str(ctx.controls.get("find", "")).strip()
     blocks.append(rp.TextField("find", rp.tr("Find a structure"), query, max_length=60,
                                help=rp.tr("Part of a structure name, in English: liver, kidney, vertebrae_L1, aorta…")))
 
     def row(w, detail=None):
         title, _, licence, _ = FAMILIES[w.family]
-        text, button = status(w, states[w.label], confirm == str(w.index))
+        state, button = status(w, states[w.label], confirm == str(w.index))
         return rp.Row([rp.Label(w.part), rp.Label(title, weak=True), rp.Label(detail or licence, weak=True),
-                       rp.Label(text, weak=True), *([button] if button else [])])
+                       state, *([button] if button else [])])
 
     if query:
         hits = [(w, matches(w, query)) for w in weights]

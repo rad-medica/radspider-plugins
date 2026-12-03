@@ -5,8 +5,8 @@ Plugin id: `org.radspider.tirads`
 TL;DR: a structured thyroid ultrasound report built on a neck schematic: drag on a lobe to draw a nodule, inside a
 lymph node level to draw a node, then describe the selected mark below. Nodules are scored with ACR TI-RADS (points,
 TR level, FNA or follow-up by size), nodes classed with ETA 2013 (normal, indeterminate, suspicious) and,
-optionally, the clinical TNM and stage of a differentiated thyroid carcinoma follow (AJCC 8th edition). `api = 8`
-(the sketch control: radspider with plugin API 8), standard library only. One tool, `report`, icon `clipboard-text`.
+optionally, the clinical TNM and stage of a differentiated thyroid carcinoma follow (AJCC 8th edition). `api = 12`
+(radspider with plugin API 12; 8: the sketch control), standard library only. One tool, `report`, icon `clipboard-text`.
 
 | Part | Applied |
 |---|---|
@@ -33,7 +33,7 @@ optionally, the clinical TNM and stage of a differentiated thyroid carcinoma fol
 - At most 16 marks (nodules and nodes together). Mark size on the schematic is not a measurement: diameters are typed
   in. Moving a mark from the thyroid into a level (or back) turns it into the other kind; its old descriptors are
   dropped at the next edit.
-- Needs radspider with plugin API 8; an older viewer refuses the plugin (`api 8 is not supported`).
+- Needs radspider with plugin API 12; an older viewer refuses the plugin (`api 12 is not supported`).
 - Each change starts Python again (about 0.1-0.3 s).
 - Report: a two-column table (item, finding) in the language on screen; *Copy table* puts it on the clipboard as
   tab-separated lines. English and Spanish (`lang/es.toml`).
@@ -44,3 +44,10 @@ optionally, the clinical TNM and stage of a differentiated thyroid carcinoma fol
 |---|---|
 | Verified (2.0.0) | (1) `python -m unittest tools.test_reports` (18 tests): the rules below, the hit-test of the schematic (lobe thirds, isthmus, levels, outside) and the edit flow with a stand-in SDK (an edit of nodule 1 survives selecting node 2 before the run; labels, tones and cN follow the marks); the window built with the real SDK, within the host limits and serialisable as JSON. (2) Through radspider's plugin host (main at 222ac45, a throwaway test in `tests/plugins.rs`, removed after): first open, then a nodule, a level III node and a mark outside, each selected in turn; the host accepted the 33 shapes and the marks and read back `N1 TR4` circle warn, `L1` square ok, `?` muted. **Not checked:** the look of the sketch and dragging in the GUI (no screenshot), plus everything listed as not checked for 1.0.0 |
 | Verified (1.0.0) | **Not run in radspider.** Run outside the viewer with Python 3.13: (1) `python -m unittest tools.test_reports` (16 tests): the scoring rules against the tables in this README (written from the sources below, so they prove the code matches this page, not the ACR documents) with a stand-in SDK; a first open shows no finding and a finding without a category leaves the summary unassigned; every form at its largest built with the real SDK of the radspider checkout (`assets/python/radspider_plugin.py`, `Window._wire`) and checked against the host's window limits (≤ 8 windows, ≤ 32 controls per window, ≤ 64 per instance, unique names); `lang/es.toml` ids and placeholders equal to `lang/template.toml` (made by `python -m radspider_plugin template`); (2) `tools/validate_plugins.py`, `ruff check`. **Not checked:** the radspider host accepting the reply, the look of the windows, *Copy table* pasted into a RIS, the Spanish wording by a native radiologist, the ETA 2013 node criteria against the guideline (its full text was not available) |
+
+## API 12 (3.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 8): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). *A mark outside the thyroid and the lymph node levels is not reported* is now a warning state card. |
+| Verified (3.0.0) | `tools/test_reports.py`, its window-limit test with the real SDK of radspider `claude/happy-goldberg-sc4uae` (API 12). Not run in radspider. GUI not checked |

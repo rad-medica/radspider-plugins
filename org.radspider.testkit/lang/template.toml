@@ -15,7 +15,7 @@ name = ""
 
 # plugin.toml
 "Test kit" = ""
-"Exercises every plugin feature: three kinds, parameters, units, progress, messages, errors, cancel, reading and editing ROIs and segments, an interactive window, icons, translations, several windows per run." = ""
+"Exercises every plugin feature: three kinds, parameters, units, progress, messages, errors, cancel, reading and editing ROIs and segments, an interactive window, icons, translations, several windows per run, every API 12 widget." = ""
 "Scale + offset" = ""
 "x · gain + offset. Keeps the unit: HU stay HU." = ""
 "Gain" = ""
@@ -57,6 +57,8 @@ name = ""
 "An interactive window: pick a slice, a threshold, bins, log scale and a profile; the chart and picture follow. Mark adds a note on the slice." = ""
 "Windows demo" = ""
 "Several windows from one run: a form first, then a main window (row, table, section), a residuals window with tabs and a log window kept as it is. A checkbox closes the residuals window, a button reopens it. Every text is translated (lang/)." = ""
+"Widgets demo" = ""
+"One window with every API 12 block and control: columns, grid, cards, spacer, end-aligned row, stat tiles, pills, progress, notes, empty state, switch, segmented control, a primary button and disabled controls with their reason." = ""
 "Image info" = ""
 "Runs on the one image on screen, not on a volume (input = \"image\"): echoes its size, pixel spacing source, frame, photometric interpretation, whether it is colour, four DICOM tags with where each was found, and the facts of the series." = ""
 

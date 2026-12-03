@@ -518,7 +518,7 @@ def spine(volume, ctx):
         rp.Slider("smooth_mm", rp.tr("Midline smoothing (mm)"), smooth_mm, 1.0, 40.0, step=0.5),
         rp.Slider("cranial_frac", rp.tr("Superior endplate level (0–0.48)"), cranial_frac, 0.05, 0.48, step=0.01),
         rp.Slider("caudal_frac", rp.tr("Inferior endplate level (0.52–0.95)"), caudal_frac, 0.52, 0.95, step=0.01),
-        rp.Checkbox("use_drawn_lines", rp.tr("Override endplates with 2 drawn lines when present"), use_drawn),
+        rp.Switch("use_drawn_lines", rp.tr("Override endplates with 2 drawn lines when present"), use_drawn),
         rp.Button(
             "stamp",
             rp.tr("Stamp ROIs on image"),

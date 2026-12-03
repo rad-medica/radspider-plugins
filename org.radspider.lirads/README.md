@@ -6,8 +6,8 @@ TL;DR: a structured liver CT/MRI report for patients at high risk for HCC built 
 the liver to draw an observation (its segment comes from where it sits), then describe the selected one: size and
 either a category the reader takes before the diagnostic table (LR-NC, LR-TIV, LR-1, LR-2, LR-M) or the LI-RADS
 v2018 diagnostic table (nonrim APHE, size, nonperipheral washout, enhancing capsule, threshold growth) adjusted by
-ancillary features, with the management of each category. `api = 8` (the sketch control: radspider with plugin
-API 8), standard library only. One tool, `report`, icon `clipboard-text`.
+ancillary features, with the management of each category. `api = 12` (radspider with plugin API 12; 8: the sketch
+control), standard library only. One tool, `report`, icon `clipboard-text`.
 
 | Rule | Applied |
 |---|---|
@@ -32,7 +32,7 @@ API 8), standard library only. One tool, `report`, icon `clipboard-text`.
   must run on something (`input = "image"`; not on an MPR, slab or MIP plane).
 - At most 9 observations (mark labels fit the host's 8 characters). Mark size on the schematic is not a
   measurement: the diameter is typed in. The schematic is a diagram, not the patient's anatomy.
-- Needs radspider with plugin API 8; an older viewer refuses the plugin (`api 8 is not supported`).
+- Needs radspider with plugin API 12; an older viewer refuses the plugin (`api 12 is not supported`).
 - Each change starts Python again (about 0.1-0.3 s).
 - Report: a two-column table (item, finding) in the language on screen; *Copy table* puts it on the clipboard as
   tab-separated lines. English and Spanish (`lang/es.toml`).
@@ -43,3 +43,10 @@ API 8), standard library only. One tool, `report`, icon `clipboard-text`.
 |---|---|
 | Verified (2.0.0) | **Not run in the radspider GUI.** Run outside the viewer with Python 3.13 (a scratch script, since moved into `tools/test_reports.py`): the hit-test of the schematic on every segment and two points outside; the edit flow with a stand-in SDK (an edit of observation 1 survives selecting observation 2 before the run; labels, tones, unassigned and most-worrying summary follow the marks); the window built with the real SDK of radspider main (API 8): 12 controls, unique names, serialisable as JSON; `ruff check`. **Not checked:** the look of the sketch, dragging in the GUI, plus everything listed as not checked for 1.0.0 Then `tools/test_reports.py` (26 tests: its hit-test and edit-flow tests included) and radspider's plugin host (main at 222ac45, a throwaway test in `tests/plugins.rs`, removed after): first open, then 5 marks (V, I, II, VII, outside) each selected in turn: the host accepted the 17 shapes and the marks (`O1`-`O4` accent, `?` muted). The GUI was not run. |
 | Verified (1.0.0) | **Not run in radspider.** Run outside the viewer with Python 3.13: (1) `python -m unittest tools.test_reports` (16 tests): the scoring rules against the tables in this README (written from the sources below, so they prove the code matches this page, not the ACR documents) with a stand-in SDK; a first open shows no finding and a finding without a category leaves the summary unassigned; every form at its largest built with the real SDK of the radspider checkout (`assets/python/radspider_plugin.py`, `Window._wire`) and checked against the host's window limits (≤ 8 windows, ≤ 32 controls per window, ≤ 64 per instance, unique names); `lang/es.toml` ids and placeholders equal to `lang/template.toml` (made by `python -m radspider_plugin template`); (2) `tools/validate_plugins.py`, `ruff check`. **Not checked:** the radspider host accepting the reply, the look of the windows, *Copy table* pasted into a RIS, the Spanish wording by a native radiologist, the v2018 table cells and management against the ACR document |
+
+## API 12 (3.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 8): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). *A mark outside the liver is not reported* and *Enter the size* are now a warning state card. |
+| Verified (3.0.0) | `tools/test_reports.py`, its window-limit test with the real SDK of radspider `claude/happy-goldberg-sc4uae` (API 12). Not run in radspider. GUI not checked |

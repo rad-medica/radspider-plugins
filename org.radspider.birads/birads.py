@@ -402,7 +402,7 @@ def report(volume, ctx):
         rp.Label(rp.tr("Drag on a breast to draw a finding; click a mark to describe it."), weak=True),
     ]
     if outside:
-        blocks.append(rp.Label(rp.tr("A mark outside the breasts is not reported: move it or delete it."), weak=True))
+        blocks.append(rp.Note(rp.tr("A mark outside the breasts is not reported: move it or delete it."), "warn"))
     if selected is not None:
         title = selected["title"] or rp.tr("Outside the schematic")
         blocks += [rp.Separator(), rp.Row([rp.Label(title), rp.Button("delete", rp.tr("Delete"), icon="trash")])]
