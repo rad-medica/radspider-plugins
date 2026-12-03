@@ -4,7 +4,7 @@
 # Every line restates what the plugin's README.md already says; add a plugin only with such a statement.
 
 "org.radspider.sam" = "Downloads from Hugging Face on the first run of each model: the 2D entries two ONNX files (encoder 171 MB, decoder 15 MB), the 3D entry the SAM-Med3D turbo checkpoint (about 400 MB)."
-"org.radspider.auto-segmentation" = "Downloads the weights of a model the first time it runs, or from its Segmentation models window: TotalSegmentator 135 MB (converted to a 65 MB ONNX file), MONAI 71 MB per resolution, CADS about 762 MB per group and weight set."
+"org.radspider.auto-segmentation" = "Downloads the weights of a model the first time it runs, or from its Segmentation models window: TotalSegmentator 135 MB (converted to a 65 MB ONNX file), MONAI 71 MB per resolution, CADS about 762 MB per group and weight set, TotalSegmentator liver tasks about 230 MB each."
 "org.radspider.series-identifier" = "Downloads the 305 KB dcm-classifier ONNX model (MR only) from GitHub on first run; everything else works offline."
 "org.radspider.gestures" = "Downloads the two OpenCV Zoo hand models (3.9 MB and 4.1 MB, Apache-2.0) from GitHub on first start."
 "org.radspider.voice" = "Its Voice models window downloads the speech model you choose from alphacephei.com: Spanish 40 MB or English 41 MB (Apache-2.0)."

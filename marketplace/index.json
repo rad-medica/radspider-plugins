@@ -5,9 +5,9 @@
     {
       "id": "org.radspider.auto-segmentation",
       "name": "Automatic segmentation",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "api": 6,
-      "description": "Automatic anatomical segmentation of CT with a choice of model (TotalSegmentator, MONAI whole body, CADS), and a window that manages the downloaded weights.",
+      "description": "Automatic anatomical segmentation of CT with a choice of model (TotalSegmentator, MONAI whole body, CADS, TotalSegmentator liver tasks), and a window that manages the downloaded weights.",
       "entries": {
         "synth_node": 0,
         "segmentation": 1,
@@ -24,15 +24,15 @@
         "dynamic-network-architectures>=0.4"
       ],
       "package": {
-        "file": "org.radspider.auto-segmentation-1.1.1.zip",
-        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.auto-segmentation-v1.1.1/org.radspider.auto-segmentation-1.1.1.zip",
-        "sha256": "7260df1cbd499bb70ee97992b57017600a6bee8d380171067782a5ec0253ce86",
-        "size": 111729
+        "file": "org.radspider.auto-segmentation-1.2.0.zip",
+        "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.auto-segmentation-v1.2.0/org.radspider.auto-segmentation-1.2.0.zip",
+        "sha256": "1ed9f9145458a0db3ac294bfaf44594048545a4df7371b806401597946f615f7",
+        "size": 137641
       },
-      "tag": "org.radspider.auto-segmentation-v1.1.1",
+      "tag": "org.radspider.auto-segmentation-v1.2.0",
       "second_volume": false,
       "icon": "magic-wand",
-      "first_run_download": "Downloads the weights of a model the first time it runs, or from its Segmentation models window: TotalSegmentator 135 MB (converted to a 65 MB ONNX file), MONAI 71 MB per resolution, CADS about 762 MB per group and weight set."
+      "first_run_download": "Downloads the weights of a model the first time it runs, or from its Segmentation models window: TotalSegmentator 135 MB (converted to a 65 MB ONNX file), MONAI 71 MB per resolution, CADS about 762 MB per group and weight set, TotalSegmentator liver tasks about 230 MB each."
     },
     {
       "id": "org.radspider.birads",

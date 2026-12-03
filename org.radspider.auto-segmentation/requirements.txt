@@ -7,5 +7,6 @@ onnxruntime>=1.18
 torch>=2.5
 monai>=1.3
 huggingface_hub
-# PlainConvUNet (TotalSegmentator conversion) and ResidualEncoderUNet (CADS); nnunetv2 itself is not needed:
+# PlainConvUNet (TotalSegmentator conversion, liver tasks at run time) and ResidualEncoderUNet (CADS); nnunetv2 itself
+# is not needed:
 dynamic-network-architectures>=0.4

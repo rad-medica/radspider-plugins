@@ -5,7 +5,9 @@ The models keep their pipelines in their own modules, as they were in the plugin
 * ``autoseg_totalseg``: TotalSegmentator v2, 117 structures, 3 mm, ONNX Runtime (was ``org.radspider.totalsegmentator``);
 * ``autoseg_monai``: MONAI ``wholeBody_ct_segmentation``, 104 structures, 3 or 1.5 mm (was
   ``org.radspider.monai-wholebody``);
-* ``autoseg_cads``: CADS, 167 structures in nine task groups, 1.5 mm (was ``org.radspider.cads``).
+* ``autoseg_cads``: CADS, 167 structures in nine task groups, 1.5 mm (was ``org.radspider.cads``);
+* ``autoseg_liver``: TotalSegmentator's liver tasks (Couinaud segments, vessels and tumour, lesions), cropped to the
+  liver of ``autoseg_totalseg``.
 
 This file only picks the model and lists, downloads and deletes the cached weights; ``autoseg_jobs`` runs the
 downloads in the background.
@@ -21,6 +23,7 @@ import radspider_plugin as rp
 
 import autoseg_cads as cads
 import autoseg_jobs as jobs
+import autoseg_liver as liver
 import autoseg_monai as monai
 import autoseg_totalseg as totalseg
 
@@ -33,7 +36,10 @@ CADS_GROUPS = {
     556: "RT risk organs", 557: "brain tissues", 558: "head-neck organs", 559: "body regions",
 }
 CADS_TASKS = {"CADS %d: %s (%d structures)" % (t, g, len(cads.NAMES[t])): t for t, g in CADS_GROUPS.items()}
-MODELS = [TOTALSEG, MONAI_3, MONAI_15, *CADS_TASKS]
+LIVER_GROUPS = {570: "Couinaud segments", 8: "vessels and tumour", 591: "lesions"}
+LIVER_TASKS = {"Liver: Couinaud segments (8 structures)": 570, "Liver: vessels and tumour (2 structures)": 8,
+               "Liver: lesions (1 structure)": 591}
+MODELS = [TOTALSEG, MONAI_3, MONAI_15, *CADS_TASKS, *LIVER_TASKS]
 DEFAULT_STEP = 0.5  # nnU-Net's tile_step_size; MONAI's overlap 0.25 is a step of 0.75
 
 
@@ -54,6 +60,8 @@ def segment(volume, ctx):
         variant = "research" if ctx.params["cads_weights"].startswith("research") else "open"
         return cads.segment(volume, ctx, CADS_TASKS[model], variant, bool(ctx.params["cads_postprocess"]),
                             step or DEFAULT_STEP)
+    if model in LIVER_TASKS:
+        return liver.segment(volume, ctx, LIVER_TASKS[model], step or DEFAULT_STEP)
     raise ValueError("Unknown model %r" % model)
 
 
@@ -63,6 +71,8 @@ def weights_for(model, params):
         return ["TotalSegmentator 3 mm"]
     if model in (MONAI_3, MONAI_15):
         return ["MONAI whole body " + ("1.5 mm" if model == MONAI_15 else "3 mm")]
+    if model in LIVER_TASKS:  # the liver of TotalSegmentator gives the crop
+        return ["TotalSegmentator 3 mm", "Liver %d %s" % (LIVER_TASKS[model], LIVER_GROUPS[LIVER_TASKS[model]])]
     variant = "research" if params["cads_weights"].startswith("research") else "open"
     task = CADS_TASKS[model]
     tasks = [553, task] if task in (557, 558) and bool(params["cads_postprocess"]) else [task]
@@ -91,8 +101,11 @@ def ensure_weights(model, ctx):
 class Weights:
     """One downloadable set of weights: where it lives, whether an environment variable replaces it, how to get it."""
 
-    def __init__(self, label, family, part, download, need, file, fetch, override=None, convert_at=1.0):
+    def __init__(self, label, family, part, download, need, file, fetch, override=None, convert_at=1.0, region="body",
+                 names=()):
         self.label, self.family, self.part, self.download, self.need = label, family, part, download, need
+        # The anatomical group of the window that lists it, and the structures it segments (what the search reads).
+        self.region, self.names = region, names
         self.file, self.fetch, self.override = file, fetch, override
         # The progress value at which the download ends and the conversion starts (None: no progress reported).
         self.convert_at = convert_at
@@ -128,31 +141,61 @@ FAMILIES = {
     "cads_research": (rp.tr("CADS · research weights"),
                       rp.tr("The same nine groups under the research licence: academic and non-commercial use only."),
                       "CC BY-NC-SA 4.0", "https://github.com/murong-xu/CADS"),
+    "liver": (rp.tr("TotalSegmentator · liver"),
+              rp.tr("Three nnU-Net networks of TotalSegmentator run inside the liver found by TotalSegmentator 3 mm "
+                    "(which they also need): Couinaud segments, vessels and tumour, lesions. Trained on small "
+                    "datasets: less robust than the main model."),
+              "Apache-2.0", "https://github.com/wasserth/TotalSegmentator"),
 }
+
+
+# The window's anatomical groups, in order. Every set of weights is listed under one of them only: control names must
+# be unique in a window.
+REGIONS = {
+    "body": rp.tr("Whole body"),
+    "liver": rp.tr("Liver"),
+    "abdomen": rp.tr("Abdomen and core organs"),
+    "heart": rp.tr("Heart and vessels"),
+    "bones": rp.tr("Spine and bones"),
+    "muscles": rp.tr("Muscles"),
+    "head": rp.tr("Head and neck"),
+    "rt": rp.tr("Radiotherapy risk organs"),
+}
+CADS_REGIONS = {551: "abdomen", 552: "bones", 553: "heart", 554: "muscles", 555: "bones", 556: "rt", 557: "head",
+                558: "head", 559: "body"}
 
 
 def catalog():
     out = [
         Weights("TotalSegmentator 3 mm", "totalseg", rp.tr("3 mm · 117 structures"), "65 MB", 200 * MB,
-                totalseg.onnx_file, totalseg.model_path, "RADSPIDER_TOTALSEG_ONNX", convert_at=0.04),
+                totalseg.onnx_file, totalseg.model_path, "RADSPIDER_TOTALSEG_ONNX", convert_at=0.04,
+                names=totalseg.NAMES),
     ]
     for highres, mm in ((False, "3 mm"), (True, "1.5 mm")):
         # shortcut: hf_hub_download reports no progress, so MONAI shows no percentage; read the .incomplete size if
         # users ask for one.
         out.append(Weights("MONAI whole body " + mm, "monai", rp.tr("{mm} · 104 structures", mm=mm), "71 MB", 80 * MB,
                            lambda h=highres: monai.weights_file(h), lambda progress, h=highres: monai.weights_path(h),
-                           "RADSPIDER_MONAI_WHOLEBODY_WEIGHTS", convert_at=None))
+                           "RADSPIDER_MONAI_WHOLEBODY_WEIGHTS", convert_at=None, names=monai.NAMES))
     for variant in cads.VARIANTS:
         for task, group in CADS_GROUPS.items():
             out.append(Weights("CADS %d %s · %s" % (task, group, variant), "cads_" + variant,
                                rp.tr("{task} {group} ({n} structures)", task=task, group=group, n=len(cads.NAMES[task])),
                                "410 MB", 1200 * MB, lambda v=variant, t=task: cads.task_file(v, t),
-                               lambda progress, v=variant, t=task: cads.ensure_task(v, t, progress), convert_at=0.8))
+                               lambda progress, v=variant, t=task: cads.ensure_task(v, t, progress), convert_at=0.8,
+                               region=CADS_REGIONS[task], names=cads.NAMES[task]))
+    for task, group in LIVER_GROUPS.items():
+        out.append(Weights("Liver %d %s" % (task, group), "liver",
+                           rp.trn(len(liver.TASKS[task][5]), "{task} {group} ({n} structure)", "{task} {group} ({n} structures)",
+                                  task=task, group=group),
+                           "118 MB", 800 * MB, lambda t=task: liver.task_file(t),
+                           lambda progress, t=task: liver.ensure_task(t, progress), convert_at=0.8,
+                           region="liver", names=liver.TASKS[task][5]))
     return out
 
 
 def cache_dirs():
-    return [totalseg.cache_dir(), monai.cache_dir(), cads.cache_dir()]
+    return [totalseg.cache_dir(), monai.cache_dir(), cads.cache_dir(), liver.cache_dir()]
 
 
 def leftovers():
@@ -201,6 +244,13 @@ def delete(w):
 
 
 # ---- the window ---------------------------------------------------------------------------------------------------
+
+
+def matches(w, query):
+    """The structures of ``w`` whose name holds ``query`` (case, spaces and underscores ignored), shortened to four."""
+    key = query.lower().replace(" ", "_")
+    found = [n.replace("_", " ") for n in w.names if key in n.lower()]
+    return ", ".join(found[:4]) + (" +%d" % (len(found) - 4) if len(found) > 4 else "")
 
 
 def free_space(path):
@@ -311,18 +361,36 @@ def models(volume, ctx):
     blocks = [rp.Row([rp.Label(summary), rp.Button("refresh", rp.tr("Refresh"), icon="arrow-clockwise")])]
     if note is not None:
         blocks.append(rp.Label(note))
-    for family, (title, description, licence, url) in FAMILIES.items():
-        inner = [
-            rp.Label(description),
-            rp.Row([rp.Label(rp.tr("Licence: {licence}", licence=licence), weak=True),
+    query = str(ctx.controls.get("find", "")).strip()
+    blocks.append(rp.TextField("find", rp.tr("Find a structure"), query, max_length=60,
+                               help=rp.tr("Part of a structure name, in English: liver, kidney, vertebrae_L1, aorta…")))
+
+    def row(w, detail=None):
+        title, _, licence, _ = FAMILIES[w.family]
+        text, button = status(w, states[w.label], confirm == str(w.index))
+        return rp.Row([rp.Label(w.part), rp.Label(title, weak=True), rp.Label(detail or licence, weak=True),
+                       rp.Label(text, weak=True), *([button] if button else [])])
+
+    if query:
+        hits = [(w, matches(w, query)) for w in weights]
+        hits = [(w, found) for w, found in hits if found]
+        inner = [row(w, found) for w, found in hits]
+        blocks.append(rp.Section(rp.trn(len(hits), "{n} model segments “{q}”", "{n} models segment “{q}”",
+                                        q=query),
+                                 inner or [rp.Label(rp.tr("No model segments a structure with that name. Names are "
+                                                          "in English, as the models give them."), weak=True)]))
+    else:
+        for region, title in REGIONS.items():
+            inner = [row(w) for w in weights if w.region == region]
+            ready = sum(1 for w in weights if w.region == region and (w.size() or w.external()))
+            inner.insert(0, rp.Label(rp.tr("{r} of {n} ready", r=ready, n=len(inner)), weak=True))
+            blocks.append(rp.Section(title, inner, open=region in ("body", "liver")))
+    blocks.append(rp.Section(rp.tr("Models and licences"), [
+        b for family, (title, description, licence, url) in FAMILIES.items() for b in (
+            rp.Row([rp.Label(title), rp.Label(rp.tr("Licence: {licence}", licence=licence), weak=True),
                     rp.Button("web_" + family, rp.tr("Website"), icon="globe", help=url)]),
-            rp.Separator(),
-        ]
-        for w in weights:
-            if w.family == family:
-                text, button = status(w, states[w.label], confirm == str(w.index))
-                inner.append(rp.Row([rp.Label(w.part), rp.Label(text, weak=True), *([button] if button else [])]))
-        blocks.append(rp.Section(title, inner, open=family != "cads_research"))
+            rp.Label(description, weak=True))
+    ], open=False))
     blocks.append(rp.Section(rp.tr("Storage"), [
         rp.Label(rp.tr("Cache: {dirs}", dirs="  ·  ".join(cache_dirs())), weak=True),
         rp.Row([rp.Label(rp.tr("Leftovers are counted when no download runs") if running else
