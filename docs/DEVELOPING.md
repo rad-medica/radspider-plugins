@@ -18,7 +18,7 @@
 ## New plugin checklist
 
 1. `cp -r org.radspider.examples org.radspider.<name>` and edit. Folder name = `id`.
-2. `plugin.toml`: `id`, `name`, `version = "1.0.0"`, `api` (lowest that has what you use), `description`, `requirements` if any.
+2. `plugin.toml`: `id`, `name`, `version = "1.0.0"`, `api = 12` (all plugins target the current host API; older radspider builds are not supported), `description`, `requirements` if any.
 3. Declare every entry with `name`, `label`, `description` and `params` (each with a `default`; bounds when they mean something).
 4. Register the same names in the module with `@rp.<kind>("name")`.
 5. `requirements.txt`: lower-bound every package (`numpy>=1.26`). Heavy one-time dependencies get a comment saying so. No URLs, options or paths; the one exception is a package with no usable PyPI release, as `name @ git+https://github.com/<owner>/<repo>@<40-hex commit>` with a comment saying why (`SECURITY.md`).
@@ -47,4 +47,19 @@ python tools/marketplace.py update
 Every change to a file inside a plugin folder needs a higher `version` and a regenerated `marketplace/index.json` (`python tools/marketplace.py update`). `marketplace.py check --base` enforces it ([MARKETPLACE.md](MARKETPLACE.md)). Docs-only changes under `docs/` do not.
 
 - `version` in `plugin.toml` is semver per plugin. Behaviour change that alters results → minor; breaking param or entry rename → major; fix → patch.
-- Raising `api` is a compatibility break for older radspider builds: say so in `CHANGELOG.md`.
+- Raising `api` is a compatibility break for older radspider builds: major bump, say so in `CHANGELOG.md`. When the host gains a new API, every plugin moves to it together.
+
+## Window UI (API 12)
+
+Use the widgets, not hand-built look-alikes (reference: radspider `docs/PLUGINS.md` → *API 12 blocks and controls*; every one in `org.radspider.testkit` `widgets_demo`).
+
+| Hand-built | Widget |
+|---|---|
+| Status or result text | `rp.Note(text, tone)` |
+| 2–4 numbers in a table | `rp.Value` tiles in `rp.Grid` |
+| "Nothing yet" / no match label | `rp.Empty(text, hint, action)` |
+| Checkbox that is an on/off setting | `rp.Switch` (findings and data stay `Checkbox`) |
+| State word beside a row | `rp.Pill(text, tone)`; `rp.Progress` while it runs |
+| Main action | `rp.Button(..., primary=True)`, one per window |
+
+Tones are theme roles (`info`, `ok`, `warn`, `error`, `accent`, `muted`), never colours. A disabled control needs `.disabled(reason)`. `rp.Segmented`: 2–5 options ≤ 24 characters. `rp.Spacer` only inside a row.
