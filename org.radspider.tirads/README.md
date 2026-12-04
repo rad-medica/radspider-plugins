@@ -5,8 +5,7 @@ Plugin id: `org.radspider.tirads`
 TL;DR: a structured thyroid ultrasound report built on a neck schematic: drag on a lobe to draw a nodule, inside a
 lymph node level to draw a node, then describe the selected mark below. Nodules are scored with ACR TI-RADS (points,
 TR level, FNA or follow-up by size), nodes classed with ETA 2013 (normal, indeterminate, suspicious) and,
-optionally, the clinical TNM and stage of a differentiated thyroid carcinoma follow (AJCC 8th edition). `api = 8`
-(the sketch control: radspider with plugin API 8), standard library only. One tool, `report`, icon `clipboard-text`.
+optionally, the clinical TNM and stage of a differentiated thyroid carcinoma follow (AJCC 8th edition). `api = 13`, standard library only. One tool, `report`, icon `clipboard-text`.
 
 | Part | Applied |
 |---|---|
@@ -24,6 +23,14 @@ optionally, the clinical TNM and stage of a differentiated thyroid carcinoma fol
 | AJCC 8th edition, differentiated thyroid cancer | T, N and stage groups checked against Perrier et al., CA Cancer J Clin 2018 (PMC5766386) |
 | ETA 2013 lymph node guideline (Leenhardt) | Full text not available; criteria from the author's knowledge |
 
+## API 13 (3.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | none beyond `image.read`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |
+
 ## Limits
 
 - **Not a medical device.** A reporting aid: the reader checks and owns every line. The rules were written from the
@@ -33,7 +40,7 @@ optionally, the clinical TNM and stage of a differentiated thyroid carcinoma fol
 - At most 16 marks (nodules and nodes together). Mark size on the schematic is not a measurement: diameters are typed
   in. Moving a mark from the thyroid into a level (or back) turns it into the other kind; its old descriptors are
   dropped at the next edit.
-- Needs radspider with plugin API 8; an older viewer refuses the plugin (`api 8 is not supported`).
+- Needs radspider with plugin API 13; an older viewer refuses the plugin (`api 13 is not supported`).
 - Each change starts Python again (about 0.1-0.3 s).
 - Report: a two-column table (item, finding) in the language on screen; *Copy table* puts it on the clipboard as
   tab-separated lines. English and Spanish (`lang/es.toml`).

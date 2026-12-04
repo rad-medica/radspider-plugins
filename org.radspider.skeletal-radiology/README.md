@@ -18,6 +18,14 @@ only: not clinically evaluated.**
 | *Bone morphometry* `bone_morphometry` | tool | Principal shaft axis, bone length, outer periosteal diameter $D$, inner medullary diameter $d$, combined cortical thickness $CCT = D - d$, Barnett-Nordin cortical index (%), corticomedullary ratio and cortical area |
 | *Foot and hand* `foot_hand` | tool | View-selectable goniometry: Foot AP (HVA, 1–2 IMA), Foot Lateral (Böhler, Gissane, calcaneal pitch) and Hand/Wrist AP (2nd metacarpal index MCI, radial inclination) |
 
+## API 13 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `marks.read`, `marks.write`, `segments.read`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |
+
 ## Shared rules
 
 | Topic | Rule |

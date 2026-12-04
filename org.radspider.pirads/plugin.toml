@@ -1,8 +1,9 @@
 # PI-RADS structured prostate MRI report: lesion scores to the PI-RADS v2.1 category, volume and PSA density.
 id = "org.radspider.pirads"
 name = "PI-RADS report"
-version = "2.0.0"
-api = 8                        # 8: sketch (lesions drawn on a sector map); 6: input = "image", windows
+version = "3.0.0"
+api = 13
+scopes = []
 icon = "clipboard-text"
 description = "Structured prostate MRI report: prostate volume and PSA density, lesions drawn on an axial sector map with size and T2W, DWI and DCE scores, the PI-RADS v2.1 category of each (computed), local staging and the overall category. Not a medical device."
 module = "pirads"

@@ -8,6 +8,14 @@ TL;DR: click-prompted segmentation with two models. **SAM ViT-B** (2D, ONNX) rep
 exclude / negative click, for both. Requirements are those of both: `onnxruntime` and `torch`, so installing the plugin
 installs torch even if only the 2D entries are used.
 
+## API 13 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `marks.read`, `marks.write`, `segments.read`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |
+
 ## SAM on slices (`prompt`, `propagate`, `bidirectional`)
 
 | Entry | Does | OHIF equivalent |

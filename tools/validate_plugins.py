@@ -3,26 +3,25 @@
 
 Checks, per ``org.radspider.*`` folder:
 
-* ``plugin.toml`` parses, folder name equals ``id``, ``version`` is semver, ``api`` is 1-11 (the levels the host speaks);
-* the module (``module`` key, default ``plugin``) exists and compiles; or, for a native plugin (``command`` key,
-  api >= 4), the command name is valid, there is no ``module`` or ``requirements``, an executable
-  ``[bin/<os>-<arch>/]<command>[.exe]`` exists, and ``src/**/*.rs`` registers the entries with
-  ``.<kind>("name", …)``;
+* ``plugin.toml`` parses, folder name equals ``id``, ``version`` is semver, ``api`` is 13 (the only one radspider
+  runs);
+* ``scopes`` is present (``[]`` = ``image.read`` only) and lists known scope names once each; ``app = true`` is not
+  used (``app.read`` is a scope);
+* the module (``module`` key, default ``plugin``) exists and compiles; or, for a native plugin (``command`` key), the
+  command name is valid, there is no ``module`` or ``requirements``, an executable ``[bin/<os>-<arch>/]<command>[.exe]``
+  exists, and ``src/**/*.rs`` registers the entries with ``.<kind>("name", …)``;
 * ``requirements`` points at an existing file, and every line is a plain pip requirement (a name, extras, version
   specifiers, an environment marker): no options (``-r``, ``-e``, ``--index-url``, ``--extra-index-url``,
   ``--find-links``), no URLs or direct references, no local paths;
-* every ``[[synth_node]]`` / ``[[segmentation]]`` / ``[[tool]]`` / ``[[controller]]`` has a unique ``name`` and a
-  ``label``, and the module registers exactly the same names with ``@rp.<kind>("name")``; ``[[controller]]`` needs
-  ``api >= 10``;
+* every ``[[synth_node]]`` / ``[[segmentation]]`` / ``[[tool]]`` / ``[[panel]]`` / ``[[controller]]`` has a unique
+  ``name`` and a ``label``, and the module registers exactly the same names with ``@rp.<kind>("name")``;
+* a ``[[panel]]`` takes no ``window``, ``params``, ``inputs``, ``second_volume`` or ``input``;
+* a ``[[theme]]`` has a unique ``name`` and a ``.toml`` ``file`` inside the folder; ``settings`` fields have a unique
+  ``name`` and a known ``kind`` (radspider checks their values);
 * parameter ``name`` is unique per entry and ``min <= default <= max`` when bounds are given;
-* ``second_volume`` is only used with ``api >= 3``;
-* ``input`` (tools only) is ``"volume"`` or ``"image"`` and needs ``api >= 6``; ``"image"`` takes no
-  ``second_volume``, ``inputs`` or ``stack``;
-* ``window.os`` (a tool's windows are system windows) and ``window.os_switch = false`` (the user may not switch
-  panel / system window) only with ``api >= 11``;
-* ``app = true`` (the app's windows, devices, tools and shortcuts) only on a tool or controller, with ``api >= 11``;
-* ``icon`` (plugin and entries) and ``window`` (tools) only with ``api >= 6``; a PNG ``icon`` is a file inside the
-  plugin folder;
+* ``input`` (tools only) is ``"volume"`` or ``"image"``; ``"image"`` takes no ``second_volume``, ``inputs`` or
+  ``stack``;
+* a PNG ``icon`` (plugin and entries) is a file inside the plugin folder;
 * the plugin has its own ``README.md`` in its folder and is listed in the README table.
 
 Exit status 0 when clean, 1 otherwise. Usage: ``python tools/validate_plugins.py [repo_root]``.
@@ -36,7 +35,14 @@ import sys
 import tomllib
 from pathlib import Path
 
-KINDS = {"synth_node": "synth_node", "segmentation": "segmentation", "tool": "tool", "controller": "controller"}
+API = 13  # the only plugin API radspider runs
+KINDS = ("synth_node", "segmentation", "tool", "panel", "controller")
+SCOPES = {  # radspider src/grants.rs
+    "app.read", "image.read", "image.write", "view.read", "view.write", "session.read", "session.write",
+    "marks.read", "marks.write", "segments.read", "segments.write", "reports.read", "reports.write",
+    "identity.read", "export.write", "network.write", "settings.read",
+}
+SETTING_KINDS = {"switch", "number", "slider", "choice", "segmented", "text", "color", "color_map", "file", "secret"}
 SEMVER = re.compile(  # semver.org 2.0.0; same rules as tools/marketplace.py
     r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
     r"(?:-(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?"
@@ -52,7 +58,7 @@ PINNED_GIT = re.compile(
     r"^[A-Za-z0-9][A-Za-z0-9._-]*\s*@\s*git\+https://github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+@[0-9a-f]{40}\Z"
 )
 COMMAND = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\Z")  # radspider's rule for `command`
-NATIVE_ENTRY = re.compile(r'\.(synth_node|segmentation|tool|controller)\(\s*"([^"]+)"')
+NATIVE_ENTRY = re.compile(r'\.(synth_node|segmentation|tool|panel|controller)\(\s*"([^"]+)"')
 LOCAL_PATH = re.compile(r"^(?:\.{1,2}[/\\]|[/\\~]|[A-Za-z]:[/\\])")
 
 
@@ -75,12 +81,10 @@ def registered_entries(module: Path, errors: list[str]) -> dict[str, set[str]]:
     return found
 
 
-def native_entries(plugin: Path, command: object, api: object, manifest: dict, errors: list[str]) -> dict[str, set[str]]:
+def native_entries(plugin: Path, command: object, manifest: dict, errors: list[str]) -> dict[str, set[str]]:
     """A native plugin (``command``): the executable and the entries its Rust source registers with
     ``.<kind>("name", …)`` on ``rp::Plugin``."""
     found: dict[str, set[str]] = {k: set() for k in KINDS}
-    if not (isinstance(api, int) and api >= 4):
-        errors.append(f"{plugin.name}: command needs api >= 4")
     if not isinstance(command, str) or not COMMAND.match(command):
         errors.append(f"{plugin.name}: command {command!r} must match [A-Za-z0-9][A-Za-z0-9._-]*, at most 64 characters")
         return found
@@ -167,14 +171,14 @@ def check_plugin(root: Path, plugin: Path, readme: str) -> list[str]:
             errors.append(f"{plugin.name}: missing {key!r}")
     if "version" in manifest and not SEMVER.match(str(manifest["version"])):
         errors.append(f"{plugin.name}: version {manifest['version']!r} is not semver")
-    api = manifest.get("api")
-    if api not in range(1, 12):
-        errors.append(f"{plugin.name}: api must be 1 to 11, got {api!r}")
-    check_icon(plugin, plugin.name, manifest, api, errors)
+    if "api" in manifest and manifest["api"] != API:
+        errors.append(f"{plugin.name}: api must be {API}, got {manifest['api']!r}")
+    check_scopes(plugin.name, manifest, errors)
+    check_icon(plugin, plugin.name, manifest, errors)
 
     module = plugin / f"{manifest.get('module', 'plugin')}.py"
     if "command" in manifest:
-        registered = native_entries(plugin, manifest["command"], api, manifest, errors)
+        registered = native_entries(plugin, manifest["command"], manifest, errors)
     elif not module.is_file():
         errors.append(f"{plugin.name}: module {module.name} missing")
         registered = {k: set() for k in KINDS}
@@ -196,27 +200,22 @@ def check_plugin(root: Path, plugin: Path, readme: str) -> list[str]:
             declared[kind].add(name)
             if not entry.get("label"):
                 errors.append(f"{where}: no label")
-            if kind == "controller" and not (isinstance(api, int) and api >= 10):
-                errors.append(f"{where}: controller needs api >= 10")
-            if entry.get("app") and (kind not in ("tool", "controller") or not (isinstance(api, int) and api >= 11)):
-                errors.append(f"{where}: app is for tools and controllers of api >= 11")
-            if entry.get("second_volume") and isinstance(api, int) and api < 3:
-                errors.append(f"{where}: second_volume needs api >= 3")
-            check_icon(plugin, where, entry, api, errors)
-            if "window" in entry and not (isinstance(api, int) and api >= 6):
-                errors.append(f"{where}: window needs api >= 6")
-            window, api_11 = entry.get("window"), isinstance(api, int) and api >= 11
-            if isinstance(window, dict) and window.get("os") and not api_11:
-                errors.append(f"{where}: window.os needs api >= 11")
-            if isinstance(window, dict) and window.get("os_switch") is False and not api_11:
-                errors.append(f"{where}: window.os_switch needs api >= 11")
-            check_input(where, kind, entry, api, errors)
+            if "app" in entry:
+                errors.append(f'{where}: use scopes = ["app.read"] instead of app')
+            if kind == "panel":
+                for key in ("window", "params", "inputs", "second_volume", "input"):
+                    if key in entry:
+                        errors.append(f"{where}: a panel takes no {key}")
+            check_icon(plugin, where, entry, errors)
+            check_input(where, kind, entry, errors)
             check_params(where, entry, errors)
         for name in sorted(declared[kind] - registered[kind]):
             errors.append(f"{plugin.name}: {kind} {name!r} is in plugin.toml but not registered in the module")
         for name in sorted(registered[kind] - declared[kind]):
             errors.append(f"{plugin.name}: {kind} {name!r} is registered in the module but not in plugin.toml")
-    if not any(declared.values()):
+    check_themes(plugin, manifest, errors)
+    check_settings(plugin.name, manifest, errors)
+    if not any(declared.values()) and not manifest.get("theme"):
         errors.append(f"{plugin.name}: declares no entries")
 
     if f"`{plugin.name}`" not in readme:
@@ -226,15 +225,49 @@ def check_plugin(root: Path, plugin: Path, readme: str) -> list[str]:
     return errors
 
 
-def check_input(where: str, kind: str, entry: dict, api: object, errors: list[str]) -> None:
-    """``input`` (radspider's manifest rules): a tool only, ``"volume"`` or ``"image"``, api 6; ``"image"`` runs on the
+def check_scopes(where: str, manifest: dict, errors: list[str]) -> None:
+    """Without the key radspider hands a plugin everything of the old APIs, so it is required here."""
+    scopes = manifest.get("scopes")
+    if not isinstance(scopes, list):
+        errors.append(f"{where}: scopes must be a list ([] for image.read only)")
+        return
+    for scope in scopes:
+        if scope not in SCOPES:
+            errors.append(f"{where}: unknown scope {scope!r}")
+        elif scopes.count(scope) > 1:
+            errors.append(f"{where}: scope {scope!r} listed twice")
+
+
+def check_themes(plugin: Path, manifest: dict, errors: list[str]) -> None:
+    seen: set[str] = set()
+    for theme in manifest.get("theme", []):
+        name, file = theme.get("name"), theme.get("file")
+        if not name or name in seen:
+            errors.append(f"{plugin.name}: theme name {name!r} is missing or repeated")
+        seen.add(name)
+        path = (plugin / str(file)).resolve()
+        if not str(file).endswith(".toml") or not path.is_relative_to(plugin.resolve()) or not path.is_file():
+            errors.append(f"{plugin.name}: theme {name!r}: file {file!r} is not a .toml file inside the plugin folder")
+
+
+def check_settings(where: str, manifest: dict, errors: list[str]) -> None:
+    seen: set[str] = set()
+    for field in manifest.get("settings", []):
+        name, kind = field.get("name"), field.get("kind")
+        if not name or name in seen:
+            errors.append(f"{where}: setting name {name!r} is missing or repeated")
+        seen.add(name)
+        if kind not in SETTING_KINDS:
+            errors.append(f"{where}: setting {name!r}: unknown kind {kind!r}")
+
+
+def check_input(where: str, kind: str, entry: dict, errors: list[str]) -> None:
+    """``input`` (radspider's manifest rules): a tool only, ``"volume"`` or ``"image"``; ``"image"`` runs on the
     one image on screen, so it takes no ``second_volume``, ``inputs`` or ``stack``."""
     if "input" not in entry:
         return
     if kind != "tool":
         errors.append(f"{where}: input: only a tool takes an image")
-    if not (isinstance(api, int) and api >= 6):
-        errors.append(f"{where}: input needs api >= 6")
     value = entry["input"]
     if value not in ("volume", "image") or not isinstance(value, str):
         errors.append(f'{where}: input must be "volume" or "image", got {value!r}')
@@ -244,14 +277,12 @@ def check_input(where: str, kind: str, entry: dict, api: object, errors: list[st
                 errors.append(f'{where}: input = "image" takes no {key}')
 
 
-def check_icon(plugin: Path, where: str, table: dict, api: object, errors: list[str]) -> None:
-    """``icon`` needs api 6; a PNG one must be a file inside the plugin folder (radspider checks the rest: a known
+def check_icon(plugin: Path, where: str, table: dict, errors: list[str]) -> None:
+    """A PNG ``icon`` must be a file inside the plugin folder (radspider checks the rest: a known
     Phosphor name, size, alpha)."""
     icon = table.get("icon")
     if icon is None:
         return
-    if not (isinstance(api, int) and api >= 6):
-        errors.append(f"{where}: icon needs api >= 6")
     if not isinstance(icon, str) or not icon:
         errors.append(f"{where}: icon must be a non-empty string")
     elif icon.lower().endswith(".png"):

@@ -5,8 +5,7 @@ Plugin id: `org.radspider.pirads`
 TL;DR: a structured prostate MRI report built in a window: prostate dimensions to volume (ellipsoid) and PSA
 density; lesions drawn on an axial sector map (base, midgland, apex), their side, level and sector taken from where
 they sit, then size and T2W / DWI / DCE scores for the selected one; the PI-RADS v2.1 category of each computed from
-those scores, extraprostatic extension, seminal vesicles, pelvic nodes and bone, and the overall category. `api = 8`
-(the sketch control: radspider with plugin API 8), standard library only. One tool, `report`, icon `clipboard-text`.
+those scores, extraprostatic extension, seminal vesicles, pelvic nodes and bone, and the overall category. `api = 13`, standard library only. One tool, `report`, icon `clipboard-text`.
 
 | Rule | Applied |
 |---|---|
@@ -23,6 +22,14 @@ those scores, extraprostatic extension, seminal vesicles, pelvic nodes and bone,
 | Turkbey et al., PI-RADS v2.1, Eur Urol 2019 | Not in PMC; rules taken from the review *PI-RADS v2.1: what has changed and how to report*, SA J Radiol 2021 (PMC8252188), whose table 6 misprints T2W 3 / DWI ≤ 4 as 4 (its text says 3; the plugin uses 3) |
 | Inadequate DWI | The reviews read give no rule for it, so the plugin computes none |
 
+## API 13 (3.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | none beyond `image.read`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |
+
 ## Limits
 
 - **Not a medical device.** A reporting aid: the reader checks and owns every line. The rules were written from the
@@ -31,7 +38,7 @@ those scores, extraprostatic extension, seminal vesicles, pelvic nodes and bone,
   must run on something (`input = "image"`; not on an MPR, slab or MIP plane).
 - At most 12 lesions. Mark size on the map is not a measurement: the diameter is typed in. The map is a schematic of
   three axial sections, not the patient's anatomy; "bilateral" cannot be drawn (draw one lesion per side).
-- Needs radspider with plugin API 8; an older viewer refuses the plugin (`api 8 is not supported`).
+- Needs radspider with plugin API 13; an older viewer refuses the plugin (`api 13 is not supported`).
 - Each change starts Python again (about 0.1-0.3 s).
 - Report: a two-column table (item, finding) in the language on screen; *Copy table* puts it on the clipboard as
   tab-separated lines. English and Spanish (`lang/es.toml`).

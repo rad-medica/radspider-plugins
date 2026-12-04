@@ -10,6 +10,14 @@ TL;DR: one plugin exercising every plugin feature, so a radspider change can be 
 | Segmentations (4) | `bands` (progress per slice), `largest_island`, `outside_segments` (reads existing segments), `nothing` (empty result) |
 | Tools (9) | `summary`, `report` (chart, picture, ROIs, segment), `histogram` (`button = false`), `slow` (cancel), `fail` (error path), `study` (reads and edits ROIs and segments), `explorer` (interactive window), `windows_demo` (API 6: several windows), `image_info` (API 6: runs on the one image on screen) |
 
+## API 13 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `image.write`, `marks.read`, `marks.write`, `segments.read`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |
+
 ## API 6 (1.2.0)
 
 | Feature | Where |

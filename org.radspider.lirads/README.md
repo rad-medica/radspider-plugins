@@ -6,8 +6,7 @@ TL;DR: a structured liver CT/MRI report for patients at high risk for HCC built 
 the liver to draw an observation (its segment comes from where it sits), then describe the selected one: size and
 either a category the reader takes before the diagnostic table (LR-NC, LR-TIV, LR-1, LR-2, LR-M) or the LI-RADS
 v2018 diagnostic table (nonrim APHE, size, nonperipheral washout, enhancing capsule, threshold growth) adjusted by
-ancillary features, with the management of each category. `api = 8` (the sketch control: radspider with plugin
-API 8), standard library only. One tool, `report`, icon `clipboard-text`.
+ancillary features, with the management of each category. `api = 13`, standard library only. One tool, `report`, icon `clipboard-text`.
 
 | Rule | Applied |
 |---|---|
@@ -24,6 +23,14 @@ API 8), standard library only. One tool, `report`, icon `clipboard-text`.
 | ACR LI-RADS CT/MRI v2018 core | The ACR document was not reachable. Algorithm order, ancillary-feature rules and LR-NC management from the review in J Hepatocell Carcinoma 2019 (PMC6368120); **the table cells and the other management lines are from the author's knowledge of v2018**, not re-read against the document |
 | Newer versions | Only the treatment response algorithm was updated (v2024); no newer diagnostic core was found in PubMed (November 2026) |
 
+## API 13 (3.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | none beyond `image.read`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |
+
 ## Limits
 
 - **Not a medical device.** A reporting aid: the reader checks and owns every line. The rules were written from the
@@ -32,7 +39,7 @@ API 8), standard library only. One tool, `report`, icon `clipboard-text`.
   must run on something (`input = "image"`; not on an MPR, slab or MIP plane).
 - At most 9 observations (mark labels fit the host's 8 characters). Mark size on the schematic is not a
   measurement: the diameter is typed in. The schematic is a diagram, not the patient's anatomy.
-- Needs radspider with plugin API 8; an older viewer refuses the plugin (`api 8 is not supported`).
+- Needs radspider with plugin API 13; an older viewer refuses the plugin (`api 13 is not supported`).
 - Each change starts Python again (about 0.1-0.3 s).
 - Report: a two-column table (item, finding) in the language on screen; *Copy table* puts it on the clipboard as
   tab-separated lines. English and Spanish (`lang/es.toml`).

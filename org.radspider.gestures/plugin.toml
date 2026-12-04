@@ -1,9 +1,10 @@
-# Native plugin (Rust, api 10): a controller that drives the viewer with hand poses seen by the webcam. Build with
+# Native plugin (Rust): a controller that drives the viewer with hand poses seen by the webcam. Build with
 # `cargo build --release --locked` and copy target/release/gestures[.exe] to bin/<os>-<arch>/ (see README.md).
 id = "org.radspider.gestures"
 name = "Gestures"
-version = "1.0.0"
-api = 10                       # 10: [[controller]]
+version = "2.0.0"
+api = 13
+scopes = ["view.read", "view.write"]
 description = "Hands-free: scroll, window, pan, zoom and change series with hand poses in front of the webcam."
 icon = "hand-palm"
 command = "gestures"

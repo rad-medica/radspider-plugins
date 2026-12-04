@@ -1,8 +1,9 @@
 # Tractography: diffusion tensor fit and deterministic streamlines from a DWI series (numpy). See README.md.
 id = "org.radspider.tractography"
 name = "Tractography"
-version = "1.0.0"
-api = 7                        # 7: Result(fibers=...) draws the streamlines in 3D
+version = "2.0.0"
+api = 13
+scopes = ["image.write", "segments.read", "view.write"]
 icon = "flow-arrow"
 description = "Diffusion tensor fit of a DWI series and deterministic streamline tractography, drawn in the 3D view; FA map as a new series."
 requirements = "requirements.txt"

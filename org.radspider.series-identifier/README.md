@@ -21,3 +21,11 @@ a diagnostic device.
 | Speed | Rules: instant. Model: milliseconds after the first download (305 KB, single-threaded session) |
 | Licence | Plugin code as the repository. dcm-classifier: Apache-2.0, copyright 2024 Michal Brzus and Hans J. Johnson, attribution in the plugin's `NOTICE`. Requirements: `onnxruntime`, `numpy` |
 | Verified | Unit tests: 70 in `tools/test_series_identifier.py` (rules per modality on tag dicts, vendor-shaped headers for the final-review fixes, plane and oblique, the 28-vector with every default quirk, model absent / offline / hash-mismatch / oversized-download, own-temp-file and concurrent-store paths without network, the window layer with a fake SDK including the ultrasound colour measurement, Spanish catalog completeness); the whole `tools` suite is 89 tests, 2 skipped without numpy / onnxruntime. Model and numpy colour path: the same 70 run in a scratch venv with onnxruntime 1.32, numpy and the pinned ONNX, none skipped; the reference vector gives `t1w` 0.9129343. **Not run**: parity of our 28-vector and class against the reference `dcm-classifier` package; the real ONNX download-and-predict path through `seriesid.py`; the radspider GUI (install, CT, PET, MR, CR/DX, MG, US, offline vs model, Spanish) is run later and this row is filled in then |
+
+## API 13 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | none beyond `image.read`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |

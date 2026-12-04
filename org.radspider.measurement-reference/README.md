@@ -4,7 +4,7 @@ Plugin id: `org.radspider.measurement-reference`
 
 TL;DR: a searchable guide of radiological measurements in a window of the system (movable to another monitor). Each entry says what is measured,
 how to draw it, the reference values, the source, and shows one picture. Entries are Markdown files: 71 are shipped,
-and the user adds or replaces them in a folder of their own. `api = 11` (needs radspider with plugin API 11), Pillow. One tool, `guide`, icon `ruler`.
+and the user adds or replaces them in a folder of their own. `api = 13`, Pillow. One tool, `guide`, icon `ruler`.
 
 | Topic | |
 |---|---|
@@ -13,6 +13,14 @@ and the user adds or replaces them in a folder of their own. `api = 11` (needs r
 | Pick | *Measurement (n)* lists the matches. A new search shows its first match; a pick stays until the next search |
 | Window | `window.reuse`: a second click on the ribbon button goes to the open window. Sections (*How to measure*, *Values*, *Source*) collapse |
 | Languages | English only: entries, labels and search keywords (many entries carry Spanish keywords). No `lang/` catalog |
+
+## API 13 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | none beyond `image.read`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |
 
 ## Entries are files
 

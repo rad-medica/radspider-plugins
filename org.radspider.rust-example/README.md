@@ -2,7 +2,7 @@
 
 Plugin id: `org.radspider.rust-example`
 
-TL;DR: `org.radspider.examples` written in Rust: a **native** plugin (`command` in `plugin.toml`, api ≥ 4). radspider
+TL;DR: `org.radspider.examples` written in Rust: a **native** plugin (`command` in `plugin.toml`, api 13). radspider
 runs the executable directly, so there is no Python, venv or `requirements.txt`. Start here for a native plugin; the
 SDK and the protocol are in radspider's `docs/PLUGINS.md` → *Native plugins (Rust)*.
 
@@ -18,6 +18,14 @@ SDK and the protocol are in radspider's `docs/PLUGINS.md` → *Native plugins (R
 | `Cargo.toml`, `Cargo.lock`, `src/main.rs` | The executable. SDK: `radspider-plugin`, by path from a radspider checkout beside this repository (`../radspider`) |
 | `bin/<os>-<arch>/rust-example[.exe]` | The executables radspider picks from (`windows-x86_64`, `linux-x86_64`, `macos-aarch64`). Committed, so the marketplace package is reproducible |
 | `lang/es.toml`, `lang/template.toml`, `tr-ids.txt` | Spanish catalog; template made by `radspider-check --plugin-template <plugin dir> --ids tr-ids.txt` (Rust source is not scanned: `tr-ids.txt` lists the run-time ids of `src/main.rs`) |
+
+## API 13 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `image.write`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |
 
 ## Build
 

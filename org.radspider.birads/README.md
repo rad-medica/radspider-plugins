@@ -6,7 +6,7 @@ TL;DR: a structured breast imaging report built on a schematic of both breasts: 
 finding, then describe the selected mark below with the BI-RADS lexicon and the reader's category. Exam (mammography,
 ultrasound, both, MRI), indication, breast composition (or ultrasound tissue composition, or MRI fibroglandular
 tissue and background enhancement) above; the overall assessment with its management and likelihood of malignancy
-below. `api = 8` (the sketch control: radspider with plugin API 8), standard library only. One tool, `report`, icon
+below. `api = 13`, standard library only. One tool, `report`, icon
 `clipboard-text`.
 
 | Part | |
@@ -24,6 +24,14 @@ below. `api = 8` (the sketch control: radspider with plugin API 8), standard lib
 | ACR BI-RADS Atlas, 5th edition (2013) | Lexicon, categories, hierarchy, management: from the author's knowledge of the Atlas, not re-read against it |
 | ACR BI-RADS v2025 Manual (released 1 December 2025) | **Not applied.** Public summaries mention new descriptors, contrast-enhanced mammography, method of detection and a wider category 6 (after neoadjuvant therapy); the manual itself was not available. The report says 5th edition |
 
+## API 13 (3.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | none beyond `image.read`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |
+
 ## Limits
 
 - **Not a medical device.** A reporting aid: the reader checks and owns every line. The rules were written from the
@@ -32,7 +40,7 @@ below. `api = 8` (the sketch control: radspider with plugin API 8), standard lib
   must run on something (`input = "image"`; not on an MPR, slab or MIP plane).
 - At most 16 findings (marks). Mark size on the schematic is not a measurement. No axillary tail or "central"
   region: they are not on the schematic (type them in the notes).
-- Needs radspider with plugin API 8; an older viewer refuses the plugin (`api 8 is not supported`).
+- Needs radspider with plugin API 13; an older viewer refuses the plugin (`api 13 is not supported`).
 - Each change starts Python again (about 0.1-0.3 s).
 - Report: a two-column table (item, finding) in the language on screen; *Copy table* puts it on the clipboard as
   tab-separated lines. English and Spanish (`lang/es.toml`).

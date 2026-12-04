@@ -164,90 +164,81 @@ class IndexExtras(unittest.TestCase):
             self.assertEqual(p.get("first_run_download"), extra.get(p["id"]))
 
 
-class InputKey(unittest.TestCase):
-    """``input`` follows radspider's manifest rules: a tool only, ``"volume"`` or ``"image"``, api 6; ``"image"``
-    excludes ``second_volume``, ``inputs`` and ``stack``."""
+def check(manifest: str, kind: str = "tool", files: dict[str, str] | None = None) -> list[str]:
+    """The validator's errors for a one-entry Python plugin whose manifest ends with ``manifest``."""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        plugin = root / "org.radspider.t"
+        plugin.mkdir()
+        (plugin / "plugin.toml").write_text(
+            'id = "org.radspider.t"\nname = "T"\nversion = "1.0.0"\ndescription = "d"\n' + manifest, encoding="utf-8"
+        )
+        (plugin / "plugin.py").write_text(
+            f"import radspider_plugin as rp\n\n\n@rp.{kind}('e')\ndef e(v, c):\n    pass\n", encoding="utf-8"
+        )
+        (plugin / "README.md").write_text("t\n", encoding="utf-8")
+        for name, text in (files or {}).items():
+            (plugin / name).write_text(text, encoding="utf-8")
+        return validate_plugins.check_plugin(root, plugin, "`org.radspider.t`\n")
 
-    def errors(self, entry: str, api: int = 6, kind: str = "tool") -> list[str]:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            plugin = root / "org.radspider.t"
-            plugin.mkdir()
-            (plugin / "plugin.toml").write_text(
-                f'id = "org.radspider.t"\nname = "T"\nversion = "1.0.0"\napi = {api}\ndescription = "d"\n'
-                f'[[{kind}]]\nname = "e"\nlabel = "E"\n{entry}\n',
-                encoding="utf-8",
-            )
-            (plugin / "plugin.py").write_text(
-                f"import radspider_plugin as rp\n\n\n@rp.{kind}('e')\ndef e(v, c):\n    pass\n", encoding="utf-8"
-            )
-            (plugin / "README.md").write_text("t\n", encoding="utf-8")
-            return validate_plugins.check_plugin(root, plugin, "`org.radspider.t`\n")
 
-    def test_volume_and_image_are_accepted_on_a_tool(self):
-        self.assertEqual(self.errors('input = "image"'), [])
-        self.assertEqual(self.errors('input = "volume"'), [])
-        self.assertEqual(self.errors(""), [])
+def entry(extra: str = "", kind: str = "tool", top: str = "api = 13\nscopes = []") -> str:
+    return f'{top}\n[[{kind}]]\nname = "e"\nlabel = "E"\n{extra}\n'
 
-    def test_only_a_tool_takes_input(self):
+
+class ManifestRules(unittest.TestCase):
+    def assert_error(self, errors: list[str], text: str) -> None:
+        self.assertTrue(any(text in e for e in errors), (text, errors))
+
+    def test_only_api_13(self):
+        self.assertEqual(check(entry()), [])
+        for api in (6, 12, 14):
+            self.assert_error(check(entry(top=f"api = {api}\nscopes = []")), "api must be 13")
+
+    def test_scopes_are_required_known_and_unique(self):
+        self.assert_error(check(entry(top="api = 13")), "scopes must be a list")
+        self.assertEqual(check(entry(top='api = 13\nscopes = ["marks.read", "app.read"]')), [])
+        self.assert_error(check(entry(top='api = 13\nscopes = ["marks.erase"]')), "unknown scope")
+        self.assert_error(check(entry(top='api = 13\nscopes = ["marks.read", "marks.read"]')), "listed twice")
+
+    def test_app_is_a_scope(self):
+        self.assert_error(check(entry("app = true")), "app.read")
+
+    def test_panel(self):
+        self.assertEqual(check(entry(kind="panel"), kind="panel"), [])
+        for key in ("window = { os = true }", 'input = "image"', "second_volume = true", "params = []"):
+            self.assert_error(check(entry(key, kind="panel"), kind="panel"), f"a panel takes no {key.split()[0]}")
+
+    def test_theme_file_must_exist(self):
+        manifest = entry() + '[[theme]]\nname = "ocean"\nfile = "ocean.toml"\n'
+        self.assertEqual(check(manifest, files={"ocean.toml": 'id = "ocean"\n'}), [])
+        self.assert_error(check(manifest), "not a .toml file inside")
+
+    def test_settings(self):
+        good = 'api = 13\nscopes = []\nsettings = [{ name = "a", kind = "switch" }]'
+        self.assertEqual(check(entry(top=good)), [])
+        self.assert_error(check(entry(top=good.replace("switch", "toggle"))), "unknown kind")
+
+    def test_input(self):
+        self.assertEqual(check(entry('input = "image"')), [])
         for kind in ("segmentation", "synth_node"):
-            errors = self.errors('input = "image"', kind=kind)
-            self.assertTrue(any("input" in e and "tool" in e for e in errors), (kind, errors))
-
-    def test_value_must_be_volume_or_image(self):
-        for value in ('"movie"', "true", '""'):
-            errors = self.errors(f"input = {value}")
-            self.assertTrue(any("input" in e and "volume" in e for e in errors), (value, errors))
-
-    def test_image_excludes_second_volume_inputs_and_stack(self):
+            self.assert_error(check(entry('input = "image"', kind), kind=kind), "only a tool")
+        self.assert_error(check(entry('input = "movie"')), "volume")
         for extra in ("second_volume = true", 'inputs = [{ name = "mask" }]', "stack = true"):
-            errors = self.errors(f'input = "image"\n{extra}')
-            self.assertTrue(any("input" in e and extra.split()[0] in e for e in errors), (extra, errors))
-        self.assertEqual(self.errors('input = "volume"\nstack = true'), [])
-
-    def test_input_needs_api_6(self):
-        for value in ('"image"', '"volume"'):
-            errors = self.errors(f"input = {value}", api=5)
-            self.assertTrue(any("input needs api >= 6" in e for e in errors), (value, errors))
-
-    def test_api_is_1_to_11(self):
-        for api in (6, 7, 8, 9, 10, 11):
-            self.assertEqual(self.errors("", api=api), [], api)
-        for api in (0, 12):
-            self.assertTrue(any("api must be 1 to 11" in e for e in self.errors("", api=api)), api)
-
-    def test_os_window_needs_api_11(self):
-        self.assertEqual(self.errors("window = { os = true }", api=11), [])
-        errors = self.errors("window = { os = true }", api=10)
-        self.assertTrue(any("window.os needs api >= 11" in e for e in errors), errors)
-
-    def test_app_needs_api_11(self):
-        self.assertEqual(self.errors("app = true", api=11), [])
-        errors = self.errors("app = true", api=10)
-        self.assertTrue(any("app is for tools and controllers of api >= 11" in e for e in errors), errors)
-
-    def test_os_switch_lock_needs_api_11(self):
-        self.assertEqual(self.errors("window = { os = true, os_switch = false }", api=11), [])
-        self.assertEqual(self.errors("window = { os_switch = true }", api=10), [])
-        errors = self.errors("window = { os_switch = false }", api=10)
-        self.assertTrue(any("window.os_switch needs api >= 11" in e for e in errors), errors)
-
-    def test_controller_needs_api_10(self):
-        self.assertEqual(self.errors("", api=10, kind="controller"), [])
-        self.assertTrue(any("controller needs api >= 10" in e for e in self.errors("", api=9, kind="controller")))
+            self.assert_error(check(entry(f'input = "image"\n{extra}')), extra.split()[0])
 
 
 class NativePlugin(unittest.TestCase):
     """A plugin with ``command``: Rust registrations, an executable, no module or requirements."""
 
-    def errors(self, extra: str = "", api: int = 6, exe: str | None = "bin/windows-x86_64/demo.exe",
+    def errors(self, extra: str = "", exe: str | None = "bin/windows-x86_64/demo.exe",
                source: str = '.tool("e", e)') -> list[str]:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             plugin = root / "org.radspider.t"
             (plugin / "src").mkdir(parents=True)
             (plugin / "plugin.toml").write_text(
-                f'id = "org.radspider.t"\nname = "T"\nversion = "1.0.0"\napi = {api}\ndescription = "d"\n'
+                'id = "org.radspider.t"\nname = "T"\nversion = "1.0.0"\napi = 13\nscopes = []\ndescription = "d"\n'
                 f'command = "demo"\n{extra}\n[[tool]]\nname = "e"\nlabel = "E"\n',
                 encoding="utf-8",
             )
@@ -270,14 +261,14 @@ class NativePlugin(unittest.TestCase):
         self.assertTrue(any("'e' is in plugin.toml but not registered" in e for e in errors), errors)
         self.assertTrue(any("'other' is registered in the module but not in plugin.toml" in e for e in errors), errors)
 
-    def test_needs_api_4_and_no_python_keys(self):
-        self.assertTrue(any("command needs api >= 4" in e for e in self.errors(api=3)))
+    def test_takes_no_python_keys(self):
         self.assertTrue(any("takes no 'requirements'" in e for e in self.errors('requirements = "r.txt"')))
 
     def test_command_name_rule(self):
         self.assertTrue(validate_plugins.COMMAND.match("rust-example"))
         self.assertFalse(validate_plugins.COMMAND.match("../evil"))
         self.assertFalse(validate_plugins.COMMAND.match("a" * 65))
+
 
 if __name__ == "__main__":
     unittest.main()

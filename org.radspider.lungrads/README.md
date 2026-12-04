@@ -5,8 +5,7 @@ Plugin id: `org.radspider.lungrads`
 TL;DR: a structured lung cancer screening CT report built on a frontal lung schematic: drag on a lobe to draw a
 nodule or atypical cyst, then describe the selected mark below (type, behaviour since the prior exam, mean diameters
 to one decimal). Each gets its Lung-RADS v2022 category computed from them (assigned by the reader where the rules
-give none), with the 4X and S modifiers, category 0, and the exam category with its management. `api = 8` (the
-sketch control: radspider with plugin API 8), standard library only. One tool, `report`, icon `clipboard-text`.
+give none), with the 4X and S modifiers, category 0, and the exam category with its management. `api = 13`, standard library only. One tool, `report`, icon `clipboard-text`.
 
 | Finding | Category |
 |---|---|
@@ -26,6 +25,14 @@ sketch control: radspider with plugin API 8), standard library only. One tool, `
 |---|---|
 | ACR Lung-RADS v2022 | The ACR document was not reachable. Airway, cyst, slow-growth, growth (> 1.5 mm in 12 months) and category-0 rows from the review by Kim et al., J Korean Soc Radiol 2023 (PMC9935959); **the solid, part-solid and non-solid size rows, the stepped rows and the management wording are from the author's knowledge of v2022**, not re-read against the document |
 
+## API 13 (3.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | none beyond `image.read`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |
+
 ## Limits
 
 - **Not a medical device.** A reporting aid: the reader checks and owns every line. The rules were written from the
@@ -34,7 +41,7 @@ sketch control: radspider with plugin API 8), standard library only. One tool, `
   must run on something (`input = "image"`; not on an MPR, slab or MIP plane).
 - At most 16 marks. Mark size on the schematic is not a measurement: diameters are typed in. The lobe follows the
   mark on the schematic, not the CT: check it.
-- Needs radspider with plugin API 8; an older viewer refuses the plugin (`api 8 is not supported`).
+- Needs radspider with plugin API 13; an older viewer refuses the plugin (`api 13 is not supported`).
 - Each change starts Python again (about 0.1-0.3 s).
 - Report: a two-column table (item, finding) in the language on screen; *Copy table* puts it on the clipboard as
   tab-separated lines. English and Spanish (`lang/es.toml`).

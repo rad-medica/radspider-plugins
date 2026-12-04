@@ -1,8 +1,9 @@
 # BI-RADS structured breast report: lexicon descriptors per finding, the reader's categories, the overall assessment.
 id = "org.radspider.birads"
 name = "BI-RADS report"
-version = "2.0.0"
-api = 8                        # 8: sketch (findings drawn on the breasts); 6: input = "image", windows
+version = "3.0.0"
+api = 13
+scopes = []
 icon = "clipboard-text"
 description = "Structured breast imaging report with the BI-RADS lexicon (mammography, ultrasound, MRI): breast composition, findings drawn on a schematic of both breasts (breast and clock position from the drawing), the reader's assessment categories, the overall assessment with its management. Not a medical device."
 module = "birads"

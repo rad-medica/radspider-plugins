@@ -16,3 +16,11 @@ a `requirements.txt`.
 | Requirements | `numpy>=1.26` |
 | API | `api = 6`. Icons (Phosphor): plugin and *zscore* `function`, *largest_above* `cube`, *percentiles* `percent`. Spanish catalog `lang/es.toml` |
 | Verified | Covered end to end by radspider's `tests/plugins.rs` with `RADSPIDER_PLUGIN_PIP=1` (pip installs numpy). This page was written without rerunning it |
+
+## API 13 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `image.write`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |

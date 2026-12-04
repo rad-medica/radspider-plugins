@@ -20,6 +20,14 @@ Horos / OsiriX plugin collection; the Python is written from that behaviour, not
 Eight ribbon buttons is too many: the four without one (`button = false`) need parameters or are rare, and run from
 *Plugin tools…*.
 
+## API 13 (4.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `marks.read`, `marks.write`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |
+
 ## Shared rules
 
 | Topic | Rule |

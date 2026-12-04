@@ -16,6 +16,14 @@ the active series is the first / fixed one, the result is a new series on its gr
 | *Cardiac Tagging MRI* `merge_tag_grids` | two-volume tool | Product of two tagged series, slice maxima equalised | Cardiac Tagging MRI |
 | *PetSpectFusion* `rigid_register` | two-volume tool | 6-parameter rigid registration by mutual information, multi-resolution | PetSpectFusion |
 
+## API 13 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `image.write`, `marks.read`, `segments.read`, `view.write`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |
+
 ## API 7 (1.2.0)
 
 | Item | |

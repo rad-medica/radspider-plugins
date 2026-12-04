@@ -2,9 +2,9 @@
 
 Plugin id: `org.radspider.voice`
 
-TL;DR: a **controller** (api 10, Python): hold **F9**, say a command (*siguiente cinco*, *ventana pulmón*, *más
+TL;DR: a **controller** (api 13, Python): hold **F9**, say a command (*siguiente cinco*, *ventana pulmón*, *más
 ancho*), release. Vosk recognises it offline against a fixed grammar; nothing is recorded or sent. Spanish and English.
-A *Voice models* window downloads the two models. Needs radspider with plugin API 10.
+A *Voice models* window downloads the two models. Needs radspider with plugin API 13.
 
 | Path | What |
 |---|---|
@@ -13,6 +13,14 @@ A *Voice models* window downloads the two models. Needs radspider with plugin AP
 | `voice_core.py` | Phrase tables → grammar and commands, model download; `--replay`. No SDK |
 | `phrases/es.toml`, `phrases/en.toml` | Phrase tables (not `lang/`: that folder is the host's translation catalogs) |
 | `tests/*.wav` | Synthetic speech fixtures (SVOX Pico TTS, 16 kHz mono) |
+
+## API 13 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `view.read`, `view.write`, `marks.write`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |
 
 ## Pipeline
 

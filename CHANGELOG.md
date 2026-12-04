@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Plugin version
 
 ## [Unreleased]
 
+### Changed (breaking)
+- Every plugin moves to radspider plugin API 13 (needs radspider with plugin API 13; older viewers refuse them) and lists its permissions in `scopes`, the minimum it uses. New major versions: `auto-segmentation`, `examples`, `gestures`, `lung-ct-analyzer`, `measurement-reference`, `numpy-demo`, `radiomics`, `rust-example`, `sam`, `series-identifier`, `skeletal-radiology`, `testkit`, `tractography`, `voice`, `volume-tools` 2.0.0; `birads`, `lirads`, `lungrads`, `pirads`, `tirads` 3.0.0; `roi-tools` 4.0.0.
+- `tools/validate_plugins.py`: only api 13; `scopes` required and checked; `[[panel]]`, `[[theme]]` and `settings`; `app = true` refused (`app.read` is a scope).
+
 ### Removed
 - GitHub Actions (`ci`, `native-plugins`, `radspider-integration`, `release`) and Dependabot: checks run locally, native executables are built and releases created by hand (`docs/MARKETPLACE.md` "Release").
 

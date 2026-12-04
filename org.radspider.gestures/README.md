@@ -2,9 +2,9 @@
 
 Plugin id: `org.radspider.gestures`
 
-TL;DR: a **controller** (api 10, native Rust): hold an open hand still in front of the webcam for 1 s, then scroll,
+TL;DR: a **controller** (api 13, native Rust): hold an open hand still in front of the webcam for 1 s, then scroll,
 window, pan, zoom and change series with hand poses. Frames stay in memory on this computer; the viewer only gets
-commands and a 21-point skeleton (normalised points, never pixels). Needs radspider with plugin API 10.
+commands and a 21-point skeleton (normalised points, never pixels). Needs radspider with plugin API 13.
 
 | Path | What |
 |---|---|
@@ -15,6 +15,14 @@ commands and a 21-point skeleton (normalised points, never pixels). Needs radspi
 | `tests/replay.jsonl`, `tests/make_replay.py` | Recorded landmark fixture made from synthetic poses (no person, no camera) and its generator |
 | `bin/<os>-<arch>/gestures[.exe]` | The executables radspider picks from |
 | `THIRD-PARTY-NOTICES.txt`, `about.toml`, `notices.hbs` | Licences of the crates inside the executable, and the `cargo about` setup that writes them |
+
+## API 13 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `view.read`, `view.write`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |
 
 ## Pipeline
 

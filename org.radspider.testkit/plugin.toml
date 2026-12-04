@@ -3,8 +3,9 @@
 # Install: Settings → Modules → Install folder… → this folder.
 id = "org.radspider.testkit"
 name = "Test kit"
-version = "1.3.1"
-api = 6                        # 6: icons, translations (lang/), several windows per tool run, image tools
+version = "2.0.0"
+api = 13
+scopes = ["image.write", "marks.read", "marks.write", "segments.read", "segments.write"]
 description = "Exercises every plugin feature: three kinds, parameters, units, progress, messages, errors, cancel, reading and editing ROIs and segments, an interactive window, icons, translations, several windows per run."
 icon = "flask"                 # a Phosphor icon: the entries without an icon of their own take it
 author = "radspider"

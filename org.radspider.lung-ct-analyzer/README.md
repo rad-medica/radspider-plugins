@@ -46,6 +46,14 @@ A limit belongs to the class above it (`lower <= HU < upper`). Source of the def
 | Licence | Plugin: own code. Upstream LungCTAnalyzer: **Apache-2.0** (`LICENSE` in its repository); used here for behaviour, names and default limits only, no source copied. numpy, scipy: BSD-3-Clause, from pip |
 | Verified | **Synthetic volumes only, entries called through the SDK's request handler (`radspider_plugin._handle`) in a plain Python 3.13 venv (numpy 2.5.4, scipy 1.18.1) outside the viewer. Not run in radspider, not on real CT, not compared with 3D Slicer's output.** Phantom: 160 × 120 × 80 voxels of 1 × 1 × 2 mm, body ellipsoid at 40 HU, two ellipsoid lungs at −850 HU (111 049 and 89 913 voxels) with box patches at −980, −600, −200 and +50 HU of known voxel counts, a −1000 HU trachea cylinder (6 895 voxels) joined to both lungs by a bar. *analyze* with segments `Right lung` / `left lung mask`: voxel count of each of the 10 labels equals the known counts, every table cell (ml, %, AF-Q) of the three rows equals the hand-computed value to the rounding, bars equal the counts, decoy segments `Emphysema right` and `Healthy lungs` ignored. Re-runs with controls: moved limit, emphysema as affected, segments only on first run and button, limits forced into rising order. Lobe segments with TotalSegmentator names, one lung only, one `Lungs` segment split in two. *lungs* without closing and smoothing: trachea = the cylinder exactly, lungs = all other enclosed air, each ellipsoid wholly on its side, nothing outside the body; same result with slices reversed, columns mirrored, no placement; lungs joined by a thin bridge still split; a volume without air raises the "No lungs found" error. *lungs* with defaults: Dice 0.995 and 0.995 against the ellipsoids, the −200 and +50 HU patches filled. *analyze* without segments: table equals the HU classes inside those masks, total within 3 % of the phantom. Every entry refuses `SUVbw` and no unit |
 
+## API 13 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `segments.read`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |
+
 ## API 6 (1.1.0)
 
 | Item | |

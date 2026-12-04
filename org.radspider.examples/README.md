@@ -15,3 +15,11 @@ TL;DR: one entry of each kind, standard library only, no `requirements.txt`. The
 |---|---|
 | API | `api = 6`. Icons (Phosphor): plugin `book-open`, *window_clip* `scissors`, *threshold* `sliders-horizontal`, *stats* `chart-bar`. Spanish catalog `lang/es.toml` |
 | Verified | Covered end to end by radspider's `tests/plugins.rs` (needs a `../radspider-plugins` checkout and a Python ≥ 3.10). This page was written without rerunning it |
+
+## API 13 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `image.write`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |

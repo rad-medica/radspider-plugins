@@ -1,9 +1,10 @@
-# Python plugin (api 10): a controller that turns spoken commands into viewer commands, offline (Vosk), and the window
+# Python plugin: a controller that turns spoken commands into viewer commands, offline (Vosk), and the window
 # that downloads its two models.
 id = "org.radspider.voice"
 name = "Voice"
-version = "1.0.0"
-api = 10                       # 10: [[controller]]
+version = "2.0.0"
+api = 13
+scopes = ["view.read", "view.write", "marks.write"]
 description = "Hands-free: say viewer commands (push to talk, offline). Spanish and English."
 icon = "microphone"
 requirements = "requirements.txt"
