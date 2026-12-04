@@ -72,10 +72,15 @@ commands and a 21-point skeleton (normalised points, never pixels). Needs radspi
 cargo build --release --locked
 ```
 
-Copy `target/release/gestures[.exe]` to `bin/<os>-<arch>/` (built by hand: there is no CI). Linux: `--target
-x86_64-unknown-linux-musl` (static). Windows from Linux: `--target x86_64-pc-windows-gnu` with mingw-w64. macOS: on a
-Mac, `--target aarch64-apple-darwin`. The SDK comes from a radspider checkout beside this repository (`../radspider`)
-and must have controllers (radspider branch `plugin-api-10` until it is merged).
+Copy `target/release/gestures[.exe]` to `bin/<os>-<arch>/` (built by hand: there is no CI). The SDK comes from a
+radspider checkout beside this repository (`../radspider`) that speaks API 13.
+
+| Target | How the shipped executable was built |
+|---|---|
+| Windows x86_64 | MSVC with `RUSTFLAGS="-C target-feature=+crt-static"` (no Visual C++ runtime needed) |
+| Linux x86_64 | `--target x86_64-unknown-linux-musl` (static) on Ubuntu without a system compiler: `zig cc` 0.17.1 as C compiler and linker (`-C link-self-contained=no`), libclang 18.1.1 (PyPI wheel) for the camera bindings |
+| macOS | On a Mac, `--target aarch64-apple-darwin` (not shipped) |
+
 `THIRD-PARTY-NOTICES.txt`: `cargo about generate -c about.toml notices.hbs > THIRD-PARTY-NOTICES.txt` (radspider's
 accepted licences plus IJG; Windows, Linux musl and macOS targets).
 
@@ -87,7 +92,7 @@ prints the protocol 6 messages a landmark file gives (one JSON line each), with 
 
 | Item | |
 |---|---|
-| Size | Linux x86_64 static (musl, LTO, stripped): 23.6 MB; Windows x86_64 22.4 MB, most of it tract's operators. `opt-level = "s"` gave 14.8 MB but 1.7× slower inference, so it is not used |
+| Size | Linux x86_64 static (musl, LTO, stripped): 22.3 MB; Windows x86_64 21.5 MB, most of it tract's operators. `opt-level = "s"` gave 14.8 MB but 1.7× slower inference, so it is not used |
 | Speed | This build machine (4 vCPU, no GPU), one 640×480 frame with two hands: 74–79 ms with the detector, about 40 ms when both hands are followed (two landmark runs). Below 30 fps; the state machine uses real time stamps, so drags keep their speed |
 | Limits | One person. Poses are geometric rules on 2D landmarks: a hand edge-on to the camera reads badly. Lighting, gloves and distance are untested. No video replay (landmark files only). Camera choice is a number, not a name. English HUD texts only (no `lang/` catalog). On macOS the camera permission prompt is nokhwa's (`nokhwa_initialize`), not compiled or run here |
 
@@ -96,8 +101,8 @@ prints the protocol 6 messages a landmark file gives (one JSON line each), with 
 | Replay | `cargo test`: `replay_gives_the_expected_messages` runs `tests/replay.jsonl` (synthetic: none → open hand 1.5 s → index down → pinch right → open hand up → swipe right → V → two-hand spread → fist 1.5 s → none) and asserts `searching, engaging, armed, scroll start/+y/end, window start/+x/end, pan start/−y/end, next_series, open_mpr, zoom start/−y/end, paused`; with no `next_series` in the vocabulary the swipe sends `next_viewport`; HUD skeleton within 0–1, ≤ 64 points; map parser; One-Euro. 5 passed. `cargo clippy --all-targets`: clean |
 | Models | Real ONNX files downloaded through the code above (SHA-256 matched). Same photo (tfjs-models `hand-pose-detection/test_data/hands.jpg`, two open hands, one upside down, letterboxed to 640×480) through this port and through OpenCV Zoo's reference Python (`mp_palmdet.py`, `mp_handpose.py`, OpenCV DNN): both find 2 hands, confidence 0.99, wrist within 2 px (513.5, 91.6 vs 511.7, 92.5); this port classifies both as open; tracking from landmarks re-finds both |
 | Host | radspider `plugin-api-10` (`17b0e5b`), a temporary test (not committed) on its `tests/plugins.rs` helpers: `Registry::install` accepts the manifest; `Controller::start` runs the Linux executable: `hello`, three *Loading the hand models* statuses, then the camera error (no camera here) as an `error`, and the controller stays running |
-| Windows build | `bin/windows-x86_64/gestures.exe` cross-compiled here (`x86_64-pc-windows-gnu`, mingw-w64). Imports only Windows system DLLs (kernel32, Media Foundation, ole32, bcrypt, crypt32, ws2_32, msvcrt…); the GCC runtime is linked in statically (GPL-3.0 with the GCC Runtime Library Exception, which allows this). Not run on Windows |
-| Not run | A real camera, a real hand, the GUI (HUD, consent, Settings), the Windows executable on Windows, macOS (no executable: it must be built on a Mac) |
+| Windows build | `bin/windows-x86_64/gestures.exe` built on Windows 11 with MSVC, static CRT; no Visual C++ runtime DLL among its imports. Only `--replay` run |
+| Not run | A real camera, a real hand, the GUI (HUD, consent, Settings), the Windows executable with a camera or under the host, macOS (no executable: it must be built on a Mac) |
 
 ## API 12 (2.0.0)
 
@@ -112,4 +117,4 @@ prints the protocol 6 messages a landmark file gives (one JSON line each), with 
 |---|---|
 | API | `api = 13` (radspider runs no other) |
 | Scopes | `view.read`, `view.write`. `image.read` is always held; radspider asks the user for the rest |
-| Verified | Not rerun after the move to API 13 |
+| Verified | Both executables rebuilt against the SDK of radspider `ui-architecture` (`ba10aa7`); `--replay tests/replay.jsonl` prints the same 156 lines, byte for byte, as the executable it replaces (Windows and Linux). radspider's host accepts the manifest. The rows of "Verified" above were run with earlier executables and were not rerun: `cargo test`, models, speed, the controller under the host, a camera, the GUI |

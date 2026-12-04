@@ -73,4 +73,4 @@ A value the host did not give shows as `none`. The labels are marked texts with 
 | Theme `ocean` | `themes/ocean.toml`: the built-in Dark under another name, as the native test kit ships it |
 | Not granted | `outside_segments` and `study` name the missing scope; `report` leaves out what it may not add; `windows_demo` returns no series on a first run without `image.write` |
 | Not here | `rp.Viewport`; controllers |
-| Verified | Not rerun after the move to API 13 |
+| Verified | radspider `ui-architecture` (`ba10aa7`), `cargo test --test plugins` with `RADSPIDER_PLUGIN_PIP=1` on a local copy patched to grant each plugin the scopes of its manifest (unpatched, the tests grant only `image.read` and fail with `Not granted`): 28 of 28 pass, including the three testkit tests; a temporary test (not committed) ran the `dash` panel (first run, *Wider*: plugin state and the `sigma` write came back) and `widgets_demo` (first run, *Step*, *Fill*). The `ocean` theme, the other new settings controls and the GUI are not checked |

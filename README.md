@@ -18,7 +18,7 @@ Every plugin declares `api = 12`: it needs radspider with plugin API 12 (rad-med
 | Folder | API | Needs | What | Docs |
 |---|---|---|---|---|
 | `org.radspider.examples` | 13 | stdlib | One entry of each kind (node, segmentation, tool). Start here | [README](org.radspider.examples/README.md) |
-| `org.radspider.rust-example` | 13 | none (native) | The same three kinds in Rust: a native plugin, executables for Windows, Linux and macOS in `bin/` | [README](org.radspider.rust-example/README.md) |
+| `org.radspider.rust-example` | 13 | none (native) | The same three kinds in Rust: a native plugin, Windows x86_64 executable in `bin/` | [README](org.radspider.rust-example/README.md) |
 | `org.radspider.numpy-demo` | 13 | numpy | The same three kinds, vectorised | [README](org.radspider.numpy-demo/README.md) |
 | `org.radspider.testkit` | 13 | numpy | Every feature: 4 nodes, 4 segmentations, 10 tools, a panel, a theme, typed settings (params, units, progress, messages, empty result, error, cancel, charts, pictures, ROIs and segments in and out, an interactive window, icons, a Spanish catalog, several windows per run, an image tool) | [README](org.radspider.testkit/README.md) |
 | `org.radspider.sam` | 13 | onnxruntime, torch, medim | Click-prompted segmentation: SAM ViT-B ONNX on slices as OHIF 3.10 (click prompts, slice propagation, bidirectional measurement) and SAM-Med3D in 3D. Replaces `sam-slices` and `sam-med3d` | [README](org.radspider.sam/README.md) |

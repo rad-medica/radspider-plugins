@@ -25,12 +25,9 @@ SDK and the protocol are in radspider's `docs/PLUGINS.md` → *Native plugins (R
 cargo build --release --locked
 ```
 
-Copy `target/release/rust-example[.exe]` to `bin/<os>-<arch>/` (`std::env::consts::OS`-`ARCH`). The workflow
-`.github/workflows/native-plugins.yml` does this for the three systems: it runs on a push that changes `src/`,
-`Cargo.toml` or `Cargo.lock` (or by hand), builds Windows x86_64, Linux x86_64 (static, musl) and macOS aarch64,
-commits `bin/` with a patch bump of the plugin and the regenerated `marketplace/index.json` to the same branch, and on
-`main` dispatches Release for that version. It needs the repository secret `RADSPIDER_READ_TOKEN` (read access to
-radspider, for the SDK). `target/` is ignored by git and left out of the package.
+Copy `target/release/rust-example[.exe]` to `bin/<os>-<arch>/` (`std::env::consts::OS`-`ARCH`); built by hand, there is no
+CI. The SDK comes from a radspider checkout beside this repository (`../radspider`) that speaks API 13. Only
+`windows-x86_64` is shipped. `target/` is ignored by git and left out of the package.
 
 | Item | |
 |---|---|
@@ -52,4 +49,4 @@ radspider, for the SDK). `target/` is ignored by git and left out of the package
 |---|---|
 | API | `api = 13` (radspider runs no other) |
 | Scopes | `image.write`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
-| Verified | Not rerun after the move to API 13 |
+| Verified | `bin/windows-x86_64/rust-example.exe` rebuilt on Windows 11 (`cargo build --release`, MSVC) against the SDK of radspider `ui-architecture` (`ba10aa7`) and run through its plugin host (a temporary test, not committed, on a local copy patched to grant the manifest's scopes): `window_clip`, `threshold` and `stats` answer as before. Linux also compiles (musl, not shipped, not run). GUI not checked |

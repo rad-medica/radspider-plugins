@@ -26,8 +26,8 @@
       "package": {
         "file": "org.radspider.auto-segmentation-3.0.0.zip",
         "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.auto-segmentation-v3.0.0/org.radspider.auto-segmentation-3.0.0.zip",
-        "sha256": "1a5636a40434c165c33dee2c3f8c0c3981cfbafe078fd4594dbeaa3869fdf9a2",
-        "size": 138927
+        "sha256": "12f5031f6d1185167d009b0a393d5eeb36f096625accef8e4f70d0445d215f5a",
+        "size": 139023
       },
       "tag": "org.radspider.auto-segmentation-v3.0.0",
       "second_volume": false,
@@ -73,8 +73,8 @@
       "package": {
         "file": "org.radspider.examples-3.0.0.zip",
         "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.examples-v3.0.0/org.radspider.examples-3.0.0.zip",
-        "sha256": "bb31d7f81585cf46981c638a9bece95d3a5dd8b40b29577826079477d410e124",
-        "size": 6711
+        "sha256": "d3fbf132743c342bbebdabdac1f6b976c19cee5de68c9fad3292f8405a4fc6aa",
+        "size": 7005
       },
       "tag": "org.radspider.examples-v3.0.0",
       "second_volume": false,
@@ -96,8 +96,8 @@
       "package": {
         "file": "org.radspider.gestures-3.0.0.zip",
         "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.gestures-v3.0.0/org.radspider.gestures-3.0.0.zip",
-        "sha256": "b23c5ae70a99433f439f7e6fd31eb4f9241c297138c14f7196639f00ae2c923d",
-        "size": 46534107
+        "sha256": "d9e53511b34c71841b7ff847d690f1fddf3b17e1996ba6083124c5fc11497f38",
+        "size": 44369418
       },
       "tag": "org.radspider.gestures-v3.0.0",
       "second_volume": false,
@@ -219,8 +219,8 @@
       "package": {
         "file": "org.radspider.numpy-demo-3.0.0.zip",
         "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.numpy-demo-v3.0.0/org.radspider.numpy-demo-3.0.0.zip",
-        "sha256": "05899fca9c405a50287ecce314b8fdf8bf28b7a74e956c989068c2bc1728c093",
-        "size": 7177
+        "sha256": "2747db9ec330be56cb04fe4b17b8f0129816b67dd0bfcd62e8b15a6b0fbcba87",
+        "size": 7473
       },
       "tag": "org.radspider.numpy-demo-v3.0.0",
       "second_volume": false,
@@ -319,8 +319,8 @@
       "package": {
         "file": "org.radspider.rust-example-3.0.0.zip",
         "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.rust-example-v3.0.0/org.radspider.rust-example-3.0.0.zip",
-        "sha256": "fcc3c23a874cf9b89e35986c62ea8a0a2efc0cfb892ecb9b349f7fae3e6801fc",
-        "size": 500610
+        "sha256": "d3878058800c9d2a658886967c2d2a2729eba74af3caf0a9dc6ca7092db82b58",
+        "size": 703906
       },
       "tag": "org.radspider.rust-example-v3.0.0",
       "second_volume": false,
@@ -349,8 +349,8 @@
       "package": {
         "file": "org.radspider.sam-3.0.0.zip",
         "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.sam-v3.0.0/org.radspider.sam-3.0.0.zip",
-        "sha256": "10cb1f0b98d2720b9b85c3d7eae1aea438a070823443a21aa61e68928f4582c7",
-        "size": 38141
+        "sha256": "323b7a46ab9c4d2bbf6c9278680fc80baaa8330c4d8dff245039b3319f48eb32",
+        "size": 38237
       },
       "tag": "org.radspider.sam-v3.0.0",
       "second_volume": false,
@@ -428,8 +428,8 @@
       "package": {
         "file": "org.radspider.testkit-3.0.0.zip",
         "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.testkit-v3.0.0/org.radspider.testkit-3.0.0.zip",
-        "sha256": "93dc1fa8385843ad9b794cbd41dcf80d9747f7043f0cbd49d4c92edf8caa0f0e",
-        "size": 59115
+        "sha256": "b0f1cd449dc973e62233a56be0490593cceba6dc70015db3306113f1e4cb8aa6",
+        "size": 59625
       },
       "tag": "org.radspider.testkit-v3.0.0",
       "second_volume": false,

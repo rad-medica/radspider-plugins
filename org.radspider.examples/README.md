@@ -29,4 +29,4 @@ TL;DR: one entry of each kind, standard library only, no `requirements.txt`. The
 |---|---|
 | API | `api = 13` (radspider runs no other) |
 | Scopes | `image.write`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
-| Verified | Not rerun after the move to API 13 |
+| Verified | radspider `ui-architecture` (`ba10aa7`), `cargo test --test plugins` with `RADSPIDER_PLUGIN_PIP=1` on a local copy patched to grant each plugin the scopes of its manifest (unpatched, the tests grant only `image.read` and fail with `Not granted`): 28 of 28 pass, including `stdlib_example_plugin_runs_every_kind`. GUI not checked |

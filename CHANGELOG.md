@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Plugin version
 
 ### Changed (breaking)
 - Every plugin moves to radspider plugin API 13 (needs radspider with plugin API 13; older viewers refuse them) and lists its permissions in `scopes`, the minimum it uses. New major versions: `auto-segmentation`, `examples`, `gestures`, `lung-ct-analyzer`, `measurement-reference`, `numpy-demo`, `radiomics`, `rust-example`, `sam`, `series-identifier`, `skeletal-radiology`, `testkit`, `tractography`, `voice`, `volume-tools` 3.0.0; `birads`, `lirads`, `lungrads`, `pirads`, `tirads` 4.0.0; `roi-tools` 5.0.0.
+- `gestures` (Windows and Linux x86_64) and `rust-example` (Windows x86_64) executables rebuilt against the API 13 SDK; the Windows `gestures.exe` is now an MSVC build with a static CRT.
 - `org.radspider.testkit` 3.0.0 exercises API 13: a panel (`dash`) with typed settings, plugin state, `Split` / `Stack` / `Canvas` and the viewer's Segments widget, and a theme (`ocean`).
 - Docs: `docs/ARCHITECTURE.md`, `docs/DEVELOPING.md` and `AGENTS.md` describe API 13, scopes, typed settings and plugin state.
 - A scope the user has not granted is named in the error instead of read as "nothing there"; where a result still stands without a write (tables of `sam`, `lung-ct-analyzer`, `roi-tools`, `skeletal-radiology`, `tractography`, `volume-tools`) the plugin leaves that write out.

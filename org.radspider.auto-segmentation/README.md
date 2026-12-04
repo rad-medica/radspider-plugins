@@ -97,4 +97,4 @@ Three of TotalSegmentator's own liver models, run the way TotalSegmentator runs 
 |---|---|
 | API | `api = 13` (radspider runs no other) |
 | Scopes | `segments.write`. `image.read` is always held; radspider asks the user for the rest |
-| Verified | Not rerun after the move to API 13 |
+| Verified | radspider `ui-architecture` (`ba10aa7`): its `*_example_manifest_is_valid` test passes. Entries not rerun after the move to API 13 |
