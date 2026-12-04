@@ -158,8 +158,15 @@ def _table(columns, results):
     return [[rp.tr("Feature")] + columns] + [[k] + [_cell(r[k]) if k in r else "" for r in results] for k in keys]
 
 
+def _need(ctx, scope):
+    """What is not granted is absent from the call: say so instead of "there is none"."""
+    if scope not in ctx.granted:
+        raise ValueError("Not granted: %s. Allow it in this plugin's permissions (Settings → Modules)" % scope)
+
+
 @rp.tool("radiomics")
 def radiomics(volume, ctx):
+    _need(ctx, "segments.read")
     segments = ctx.segments or []
     if not segments:
         raise ValueError("No segments: segment a structure first")

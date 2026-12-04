@@ -87,12 +87,19 @@ def roi_mask(roi, ny, nx):
     return mask
 
 
+def _need(ctx, scope):
+    """What is not granted is absent from the call: say so instead of "there is none"."""
+    if scope not in ctx.granted:
+        raise ValueError("Not granted: %s. Allow it in this plugin's permissions (Settings → Modules)" % scope)
+
+
 def closed_rois(volume, ctx):
     nz = volume.dims[2]
     return [r for r in ctx.rois if r.kind in CLOSED and 0 <= r.slice < nz and len(r.points) >= (3 if r.kind == "polygon" else 2)]
 
 
 def segment_by_number(ctx, n):
+    _need(ctx, "segments.read")
     if ctx.segments is None:
         raise ValueError(
             "Segment %d asked for, but the series has no segmentation on this volume: open MPR on the series and "
@@ -165,6 +172,7 @@ def normalize(volume, ctx):
         inside = a[seg.mask()]
         where = rp.tr("segment {n} “{name}”", n=number, name=seg.name[:200])
     else:
+        _need(ctx, "marks.read")
         rois = closed_rois(volume, ctx)
         if not rois:
             raise ValueError(
@@ -327,6 +335,8 @@ def region_of(volume, ctx, choice):
         for s in visible[1:]:
             mask |= s.mask()
         return mask, rp.trn(len(visible), "{n} visible segment", "{n} visible segments")
+    if not {"marks.read", "segments.read"} <= set(ctx.granted):
+        return None, rp.tr("whole volume")  # it cannot claim there is nothing: it may not have been shown
     return None, rp.tr("whole volume (no closed measurement, no visible segment)")
 
 
@@ -726,7 +736,7 @@ def rigid_register(volume, ctx):
     return rp.Result(
         volume=out,
         volume_name=rp.tr("Registered (rigid)"),
-        transform=transform,
+        transform=transform if "view.write" in ctx.granted else None,
         table=table,
         message=rp.tr(
             "Rotation {rx}, {ry}, {rz}°; translation {tx}, {ty}, {tz} mm; mutual information {before} → {after}",

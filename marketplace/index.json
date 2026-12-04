@@ -26,8 +26,8 @@
       "package": {
         "file": "org.radspider.auto-segmentation-2.0.0.zip",
         "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.auto-segmentation-v2.0.0/org.radspider.auto-segmentation-2.0.0.zip",
-        "sha256": "c2ea76b5941d7934b8cb909867b7e0060ddd5307778db48405e3a85024d1bb77",
-        "size": 137882
+        "sha256": "bc264d9ee160f45d7faa19a5c88f8e16743755818251043c45026c84a725b8d3",
+        "size": 137824
       },
       "tag": "org.radspider.auto-segmentation-v2.0.0",
       "second_volume": false,
@@ -146,8 +146,8 @@
       "package": {
         "file": "org.radspider.lung-ct-analyzer-2.0.0.zip",
         "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.lung-ct-analyzer-v2.0.0/org.radspider.lung-ct-analyzer-2.0.0.zip",
-        "sha256": "fee651fea51908ac3506692ed5bf230b13658900c91610b24dfa42ce8d17e705",
-        "size": 64167
+        "sha256": "40b795e83e8829788c18c5f092294fa46f3bfb775c446d425755dc5f0859fc9c",
+        "size": 65217
       },
       "tag": "org.radspider.lung-ct-analyzer-v2.0.0",
       "second_volume": false,
@@ -270,8 +270,8 @@
       "package": {
         "file": "org.radspider.radiomics-2.0.0.zip",
         "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.radiomics-v2.0.0/org.radspider.radiomics-2.0.0.zip",
-        "sha256": "2074e63ceac12cd594828de4657294e93f0ab448cb8d9518cc5dfda8a6b48def",
-        "size": 26011
+        "sha256": "915a481956de3155d0b3f2350179e401580fc494bc4fd4a10904e59b2685bfc6",
+        "size": 26364
       },
       "tag": "org.radspider.radiomics-v2.0.0",
       "second_volume": false,
@@ -296,8 +296,8 @@
       "package": {
         "file": "org.radspider.roi-tools-4.0.0.zip",
         "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.roi-tools-v4.0.0/org.radspider.roi-tools-4.0.0.zip",
-        "sha256": "77fc400911bfec49e3aedf3b3c1af69c396ae2d7f779e0707f1afde0c3b94977",
-        "size": 66149
+        "sha256": "4da32e370f1004e34d01ecfeecde863d4905d3eaa804379f613e93242b644f1f",
+        "size": 66815
       },
       "tag": "org.radspider.roi-tools-v4.0.0",
       "second_volume": false,
@@ -349,8 +349,8 @@
       "package": {
         "file": "org.radspider.sam-2.0.0.zip",
         "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.sam-v2.0.0/org.radspider.sam-2.0.0.zip",
-        "sha256": "c513dc04b44f047bc9488a755bef09f0608aaeaa8b7bcd1d0602c21f89d7bf71",
-        "size": 37155
+        "sha256": "1e74a913504c90d8e5de8f3555b6d9354a3f59672743c3c347ec79a9e86a089e",
+        "size": 37828
       },
       "tag": "org.radspider.sam-v2.0.0",
       "second_volume": false,
@@ -403,8 +403,8 @@
       "package": {
         "file": "org.radspider.skeletal-radiology-2.0.0.zip",
         "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.skeletal-radiology-v2.0.0/org.radspider.skeletal-radiology-2.0.0.zip",
-        "sha256": "132b1baeb686930424b0b5f0229e03ce01c01599950572f3fb6721eeedf0b735",
-        "size": 135746
+        "sha256": "b9cb1189dfc990e0ddaa992c81ce2a397985c4317686e5430bb4aa98e3ab2636",
+        "size": 136107
       },
       "tag": "org.radspider.skeletal-radiology-v2.0.0",
       "second_volume": false,
@@ -476,8 +476,8 @@
       "package": {
         "file": "org.radspider.tractography-2.0.0.zip",
         "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.tractography-v2.0.0/org.radspider.tractography-2.0.0.zip",
-        "sha256": "0482c084fad4099f041ab974e18b505bccd214a171aa63e1eff092931b3d3013",
-        "size": 20210
+        "sha256": "20608b5191141c2dca02c959e95f2c09cd52b002fdbfca42d047b6e357b8bc2a",
+        "size": 20739
       },
       "tag": "org.radspider.tractography-v2.0.0",
       "second_volume": false,
@@ -529,8 +529,8 @@
       "package": {
         "file": "org.radspider.volume-tools-2.0.0.zip",
         "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.volume-tools-v2.0.0/org.radspider.volume-tools-2.0.0.zip",
-        "sha256": "5ecd3b5a0ea9310810571b0c16d8e8c2fc4046698b6380404bde47bdd513f4f7",
-        "size": 64988
+        "sha256": "57054f09378f6c8308f81474ee14227efedb0dc3d0e2e53f5f785de7bff978c2",
+        "size": 65725
       },
       "tag": "org.radspider.volume-tools-v2.0.0",
       "second_volume": true,

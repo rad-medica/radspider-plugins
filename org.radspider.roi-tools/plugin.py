@@ -26,6 +26,12 @@ CLOSED = ("polygon", "ellipse")
 # ------------------------------------------------------------------ geometry helpers
 
 
+def _need(ctx, scope):
+    """What is not granted is absent from the call: say so instead of "there is none"."""
+    if scope not in ctx.granted:
+        raise ValueError("Not granted: %s. Allow it in this plugin's permissions (Settings → Modules)" % scope)
+
+
 def _screen_slice(volume, ctx):
     k = ctx.slice
     if k is None:
@@ -160,6 +166,7 @@ def _length_is_zero(roi):
 
 @rp.tool("export_rois")
 def export_rois(volume, ctx):
+    _need(ctx, "marks.read")
     if not ctx.rois:
         raise ValueError("The series has no measurements: draw at least one, then export")
     a = volume.numpy()
@@ -211,6 +218,7 @@ def export_rois(volume, ctx):
 
 @rp.tool("rotate_roi")
 def rotate_roi(volume, ctx):
+    _need(ctx, "marks.read")
     k = _screen_slice(volume, ctx)
     angle = float(ctx.params["angle_deg"])
     here = [r for r in ctx.rois if r.slice == k and r.kind in ("polygon", "line")]
@@ -240,6 +248,7 @@ def rotate_roi(volume, ctx):
 
 @rp.tool("points_to_line")
 def points_to_line(volume, ctx):
+    _need(ctx, "marks.read")
     probes = sorted((r for r in ctx.rois if r.kind == "probe"), key=lambda r: r.slice)  # stable: keeps list order
     if len({r.slice for r in probes}) < 2:
         raise ValueError("Points to line needs probes on at least two different slices (found %d probes)" % len(probes))
@@ -273,6 +282,7 @@ def points_to_line(volume, ctx):
 
 @rp.tool("sphere_volumes")
 def sphere_volumes(volume, ctx):
+    _need(ctx, "marks.read")
     lines = [r for r in ctx.rois if r.kind == "line"]
     if ctx.slice is not None and sum(r.slice == ctx.slice for r in lines) >= 2:
         lines = [r for r in lines if r.slice == ctx.slice]
@@ -331,6 +341,7 @@ def _shape_names(shapes, rois, volume):
 
 @rp.tool("rois_to_labels")
 def rois_to_labels(volume, ctx):
+    _need(ctx, "marks.read")
     shapes = [r for r in ctx.rois if r.kind in CLOSED and 0 <= r.slice < volume.dims[2]]
     if not shapes:
         raise ValueError("No closed measurements in the series: draw polygons or ellipses around the structure first")
@@ -428,6 +439,7 @@ def _contours(polygons, volume):
 
 @rp.tool("sector_statistics")
 def sector_statistics(volume, ctx):
+    _need(ctx, "marks.read")
     k = _screen_slice(volume, ctx)
     sectors, layers = ctx.params["sectors"], ctx.params["layers"]
     reference = float(ctx.params["reference_deg"])
@@ -494,7 +506,7 @@ def sector_statistics(volume, ctx):
     ]
 
     rois = []
-    if ctx.params["outlines"]:
+    if ctx.params["outlines"] and "marks.write" in ctx.granted:
         arc = max(2, int(math.ceil(step / 5.0))) + 1
         for i in range(sectors):
             a = reference + np.linspace(i * step, (i + 1) * step, arc)
@@ -524,6 +536,7 @@ def sector_statistics(volume, ctx):
 
 @rp.tool("count_points")
 def count_points(volume, ctx):
+    _need(ctx, "marks.read")
     marks = [r for r in ctx.rois if r.kind in ("probe", "text")]
     if not marks:
         raise ValueError("Nothing to count: mark each item with a probe or a text note (the note's text is its type)")
@@ -591,6 +604,7 @@ def count_points(volume, ctx):
 
 @rp.tool("grow_from_seed")
 def grow_from_seed(volume, ctx):
+    _need(ctx, "marks.read")
     probes = [r for r in ctx.rois if r.kind == "probe"]
     if not probes:
         raise ValueError("No probe in the series: place one inside the structure to grow from")

@@ -51,8 +51,9 @@ def _active_slice(volume, ctx):
 
 
 def _should_stamp_rois(ctx):
-    """ROIs are added on the initial run and when the user clicks the Stamp ROIs button, not on every slider drag."""
-    return ctx.event in (None, "stamp")
+    """ROIs are added on the initial run and when the user clicks the Stamp ROIs button, not on every slider drag.
+    Without ``marks.write`` the first run only reports; the button still asks, and the host says what is missing."""
+    return ctx.event == "stamp" or (ctx.event is None and "marks.write" in ctx.granted)
 
 
 def _quantity_header():

@@ -14,6 +14,7 @@ installs torch even if only the 2D entries are used.
 |---|---|
 | API | `api = 13` (radspider runs no other) |
 | Scopes | `marks.read`, `marks.write`, `segments.read`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
+| Not granted | A missing read scope is named in the error. *bidirectional* without `marks.write` gives the table, no measurements |
 | Verified | Not rerun after the move to API 13 |
 
 ## SAM on slices (`prompt`, `propagate`, `bidirectional`)

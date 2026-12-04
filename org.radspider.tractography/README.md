@@ -39,6 +39,7 @@ Needs radspider with plugin API 13.
 |---|---|
 | API | `api = 13` (radspider runs no other) |
 | Scopes | `image.write`, `segments.read`, `view.write`. `image.read` is always held; radspider asks the user for the rest |
+| Not granted | Without `view.write` no fibres, without `image.write` no FA series; a seed segment needs `segments.read` |
 | Verified | Not rerun after the move to API 13 |
 
 ## Evidence

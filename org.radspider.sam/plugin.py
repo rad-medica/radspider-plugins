@@ -122,8 +122,15 @@ class Sam:
 # ---- entries ----------------------------------------------------------------------------------------------------
 
 
+def _need(ctx, scope):
+    """What is not granted is absent from the call: say so instead of "there is none"."""
+    if scope not in ctx.granted:
+        raise ValueError("Not granted: %s. Allow it in this plugin's permissions (Settings → Modules)" % scope)
+
+
 @rp.segmentation("prompt")
 def prompt(volume, ctx):
+    _need(ctx, "marks.read")
     a = volume.numpy()
     dims = volume.dims
     groups = prompts_by_slice(ctx.rois, dims)
@@ -148,6 +155,7 @@ def prompt(volume, ctx):
 
 @rp.segmentation("propagate")
 def propagate(volume, ctx):
+    _need(ctx, "segments.read")
     a = volume.numpy()
     segs = ctx.segments
     if not segs:
@@ -259,6 +267,7 @@ def bidirectional_axes(m, sx, sy):
 
 @rp.tool("bidirectional")
 def bidirectional(volume, ctx):
+    _need(ctx, "segments.read")
     if not ctx.segments:
         raise ValueError("No segments: open MPR on the series and make a segment first")
     sx, sy = volume.spacing[0], volume.spacing[1]
@@ -273,9 +282,12 @@ def bidirectional(volume, ctx):
         a, b, c, d, lmm, smm = bidirectional_axes(m[z], sx, sy)
         rois.append(rp.Roi("bidimensional", z, [(float(p[0]), float(p[1])) for p in (a, b, c, d)]))
         rows.append([s.name, z, round(float(lmm), 1), round(float(smm), 1)])
+    if "marks.write" not in ctx.granted:
+        rois = []  # the table still answers; the host would refuse the whole run for a measurement it may not add
     return rp.Result(table=rows, rois=rois, message=rp.trn(len(rois), "{n} measurement added", "{n} measurements added"))
 
 
 @rp.segmentation("segment_3d")
 def segment_3d(volume, ctx):
+    _need(ctx, "marks.read")
     return sam_med3d.segment(volume, ctx)

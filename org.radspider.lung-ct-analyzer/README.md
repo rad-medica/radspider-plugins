@@ -52,6 +52,7 @@ A limit belongs to the class above it (`lower <= HU < upper`). Source of the def
 |---|---|
 | API | `api = 13` (radspider runs no other) |
 | Scopes | `segments.read`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
+| Not granted | Without `segments.read` *analyze* thresholds its own lung masks and says why. Without `segments.write` the tools give tables only; *Add segments* is refused by radspider with the scope's name |
 | Verified | Not rerun after the move to API 13 |
 
 ## API 6 (1.1.0)

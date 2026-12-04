@@ -185,6 +185,6 @@ def volumes(volume, ctx):
     return rp.Result(
         table=table,
         plots=[plot],
-        labels=(labels, NAMES),
+        labels=(labels, NAMES) if "segments.write" in ctx.granted else None,
         message=message,
     )

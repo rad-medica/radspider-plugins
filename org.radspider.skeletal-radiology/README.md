@@ -24,6 +24,7 @@ only: not clinically evaluated.**
 |---|---|
 | API | `api = 13` (radspider runs no other) |
 | Scopes | `marks.read`, `marks.write`, `segments.read`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
+| Not granted | Without `marks.write` a first run only reports; *Stamp ROIs* is then refused by radspider with the scope's name. Without `marks.read` / `segments.read` the automatic detection runs |
 | Verified | Not rerun after the move to API 13 |
 
 ## Shared rules

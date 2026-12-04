@@ -22,6 +22,7 @@ the active series is the first / fixed one, the result is a new series on its gr
 |---|---|
 | API | `api = 13` (radspider runs no other) |
 | Scopes | `image.write`, `marks.read`, `segments.read`, `view.write`. `image.read` is always held; radspider asks the user for the rest |
+| Not granted | A segment or measurement it may not read is named in the error; the automatic region is then reported as *whole volume*. *PetSpectFusion* without `view.write` returns no transform |
 | Verified | Not rerun after the move to API 13 |
 
 ## API 7 (1.2.0)

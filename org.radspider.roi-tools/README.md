@@ -26,6 +26,7 @@ Eight ribbon buttons is too many: the four without one (`button = false`) need p
 |---|---|
 | API | `api = 13` (radspider runs no other) |
 | Scopes | `marks.read`, `marks.write`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
+| Not granted | Without `marks.read` each tool says so. *Sector statistics* without `marks.write` gives its table and chart, no outlines |
 | Verified | Not rerun after the move to API 13 |
 
 ## Shared rules

@@ -81,6 +81,12 @@ def lookup(arr, p):
     return arr[r[:, 2], r[:, 1], r[:, 0]]
 
 
+def _need(ctx, scope):
+    """What is not granted is absent from the call: say so instead of "there is none"."""
+    if scope not in ctx.granted:
+        raise ValueError("Not granted: %s. Allow it in this plugin's permissions (Settings → Modules)" % scope)
+
+
 @rp.tool("dti_tracts")
 def dti_tracts(volume, ctx):
     p = ctx.params
@@ -112,6 +118,7 @@ def dti_tracts(volume, ctx):
     nz, ny, nx = fa.shape
     seed_mask = np.nan_to_num(fa) >= p["seed_fa"]
     if p["segment"]:
+        _need(ctx, "segments.read")
         n = p["segment"]
         if not ctx.segments or n > len(ctx.segments):
             raise ValueError("Seed segment %d asked for, but the series has %d segments on this volume: segment a "
@@ -140,6 +147,8 @@ def dti_tracts(volume, ctx):
              ["Mean FA (brain mask)", round(float(np.nanmean(fa)), 3)]]
     if not keep.any():
         return rp.Result(table=table, message="No fibre reaches the minimum length: lower it or the stop FA")
-    vols = [rp.NewVolume(fa, "FA", unit="none")] if p["fa_series"] else []
-    return rp.Result(table=table, fibers=[rp.Fibers(patient.astype(np.float32), lengths, name="DTI", radius=0.3)], volumes=vols,
+    vols = [rp.NewVolume(fa, "FA", unit="none")] if p["fa_series"] and "image.write" in ctx.granted else []
+    fibres = ([rp.Fibers(patient.astype(np.float32), lengths, name="DTI", radius=0.3)]
+              if "view.write" in ctx.granted else [])
+    return rp.Result(table=table, fibers=fibres, volumes=vols,
                      message="%d fibres from %d seeds" % (int(keep.sum()), len(seeds)))

@@ -41,4 +41,5 @@ results that must match a pyradiomics / Slicer pipeline (same feature names, sam
 |---|---|
 | API | `api = 13` (radspider runs no other) |
 | Scopes | `segments.read`. `image.read` is always held; radspider asks the user for the rest |
+| Not granted | Without `segments.read` the tool says so |
 | Verified | Not rerun after the move to API 13 |

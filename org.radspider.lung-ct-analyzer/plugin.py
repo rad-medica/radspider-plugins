@@ -391,10 +391,16 @@ def analyze(volume, ctx):
         # The extension's own defaults for the threshold path (LungCTSegmenter.py).
         right, left, _ = _segment_lungs(volume, a, -400.0, 12.0, 2.0, True, ctx.progress)
         lobes = []
-        message = rp.tr(
-            "Lung masks: made by thresholding (the series has no segment named right / left lung or lobe). "
-            "Not clinically evaluated: do not base treatment decisions on these values."
-        )
+        if "segments.read" in ctx.granted:
+            message = rp.tr(
+                "Lung masks: made by thresholding (the series has no segment named right / left lung or lobe). "
+                "Not clinically evaluated: do not base treatment decisions on these values."
+            )
+        else:
+            message = rp.tr(
+                "Lung masks: made by thresholding (segments.read is not granted). "
+                "Not clinically evaluated: do not base treatment decisions on these values."
+            )
     if not right.any() and not left.any():
         raise ValueError("The lung segments are empty: segment the lungs first, or delete the empty segments.")
 
@@ -476,7 +482,7 @@ def analyze(volume, ctx):
         message=message,
     )
     # Segments are added on every run that returns them: only on the first run and on the button, not per slider move.
-    if ctx.event in (None, "segments"):
+    if ctx.event == "segments" or (ctx.event is None and "segments.write" in ctx.granted):
         result.labels = (labels, ["%s %s" % (c, side) for side in ("right", "left") for c in CLASSES])
     return result
 
