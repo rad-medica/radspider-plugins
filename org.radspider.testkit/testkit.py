@@ -10,6 +10,12 @@ import numpy as np
 import radspider_plugin as rp
 
 
+def _need(ctx, scope):
+    """What is not granted is absent from the call: say so instead of "there is none"."""
+    if scope not in ctx.granted:
+        raise ValueError("Not granted: %s. Allow it in this plugin's permissions (Settings → Modules)" % scope)
+
+
 # ------------------------------------------------------------------ series builder nodes
 
 
@@ -128,6 +134,7 @@ def largest_island(volume, ctx):
 @rp.segmentation("outside_segments")
 def outside_segments(volume, ctx):
     """Reads ctx.segments: every voxel with data that no existing segment holds."""
+    _need(ctx, "segments.read")
     a = volume.numpy()
     free = ~np.isnan(a)
     for s in ctx.segments or []:
@@ -239,6 +246,9 @@ def report(volume, ctx):
         labels = (vol, ["Test kit: bright region, slice %d" % (k + 1)])
         notes = "%d pixels in the largest bright region" % island.sum()
     table = [["Quantity", "Value"], ["Slice", k + 1], ["Threshold", t], ["Pixels ≥ threshold", int(bright.sum())]]
+    # What may not be written is left out: the host would refuse the whole answer, chart and table included.
+    rois = rois if "marks.write" in ctx.granted else []
+    labels = labels if "segments.write" in ctx.granted else None
     return rp.Result(table=table, plots=plots, images=[image], rois=rois, labels=labels, message="Slice report: " + notes)
 
 
@@ -275,6 +285,8 @@ def _grow_in_plane(mask):
 
 @rp.tool("study")
 def study(volume, ctx):
+    for scope in ("marks.read", "marks.write", "segments.read", "segments.write"):
+        _need(ctx, scope)
     rows = [["What", "Id", "Kind / name", "Slice / colour", "Points / voxels", "Text / locked"]]
     for r in ctx.rois:
         rows.append(["ROI", r.id, r.kind, r.slice, len(r.points), r.text])
@@ -423,9 +435,33 @@ def windows_demo(volume, ctx):
     else:
         log = rp.Window("log", rp.tr("Log"), [rp.Label(rp.tr("Opened by the first run"))])
     volumes = []
-    if ctx.event in (None, "apply"):
+    if ctx.event == "apply" or (ctx.event is None and "image.write" in ctx.granted):
         volumes.append(rp.NewVolume(np.zeros(len(volume), np.float32), rp.tr("Fit {n}", n=1)))
     return rp.Result(windows=[main, residuals, log], volumes=volumes)
+
+
+# ------------------------------------------------------------------ API 13: a panel
+
+
+@rp.panel("dash")
+def dash(volume, ctx):
+    """Typed settings (read, and written by *Wider*), the plugin's own state (a run counter), the scopes held, the
+    Split / Stack blocks, a Canvas and the viewer's Segments widget (it says itself when segments.read is missing)."""
+    runs = ctx.plugin_state.get("runs", 0) + 1
+    sigma = ctx.settings["sigma"]
+    write = None
+    if ctx.event == "wider":
+        sigma = min(sigma + 0.5, 4.0)  # the manifest's max: the host would clamp and say so
+        write = {"sigma": sigma}
+    bar = rp.Canvas(200, 24).rect(0, 4, 200, 16, stroke="muted").rect(0, 4, 50 * sigma, 16, fill="accent")
+    top = [
+        rp.Stack([rp.Value(rp.tr("Sigma"), sigma), rp.Value(rp.tr("Runs"), runs)], direction="row"),
+        bar,
+        rp.Label("%s | %s | %s" % (ctx.settings["mode"], ctx.settings["live"], ", ".join(ctx.granted)), weak=True),
+        rp.Button("wider", rp.tr("Wider")),
+    ]
+    main = rp.Window("main", blocks=[rp.Split(top, [rp.Widget("segments")], vertical=True, height=420)])
+    return rp.Result(windows=[main], settings=write, plugin_state={**ctx.plugin_state, "runs": runs})
 
 
 # ------------------------------------------------------------------ API 6: image tools

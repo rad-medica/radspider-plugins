@@ -5,6 +5,22 @@ name = "Español"
 
 [strings]
 
+# API 13: settings and the dashboard panel
+"A number the dashboard shows and widens" = "Un número que el panel muestra y amplía"
+"Sigma" = "Sigma"
+"Live update" = "Actualización en vivo"
+"Mode" = "Modo"
+"Advanced" = "Avanzado"
+"fast" = "rápido"
+"exact" = "exacto"
+"Tint" = "Tinte"
+"Colour map" = "Mapa de color"
+"Token" = "Credencial"
+"Dashboard" = "Cuadro de mando"
+"A dockable panel: the typed settings, the plugin's own state, the scopes held, a split with the viewer's Segments widget and a drawing." = "Un panel acoplable: los ajustes tipados, el estado propio del complemento, los permisos concedidos, una división con el widget Segmentos del visor y un dibujo."
+"Runs" = "Ejecuciones"
+"Wider" = "Ampliar"
+
 # plugin.toml
 "Test kit" = "Kit de prueba"
 "Exercises every plugin feature: three kinds, parameters, units, progress, messages, errors, cancel, reading and editing ROIs and segments, an interactive window, icons, translations, several windows per run." = "Prueba todas las funciones de los complementos: tres tipos, parámetros, unidades, progreso, mensajes, errores, cancelar, leer y editar ROI y segmentos, una ventana interactiva, iconos, traducciones, varias ventanas por ejecución."

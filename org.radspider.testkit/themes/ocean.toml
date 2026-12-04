@@ -1,0 +1,26 @@
+# Theme Ocean of the test kit: the built-in Dark under another name. A plugin theme (API 13, `[[theme]]`)
+# has a colour for every role, as the built-in ones (docs/PLUGINS.md, "Themes").
+id = "ocean"
+name = "Ocean"
+dark = true
+
+[colours]
+field = "#131416"           # inputs, selects, text areas, code
+app = "#16171a"             # panels: caption row, ribbon, status bar
+window = "#1b1c1f"          # dialogs and floating windows
+card = "#232529"            # cards inside a page
+raised = "#2a2c31"          # buttons and controls at rest
+hover = "#34373e"           # a control under the pointer
+ground = "#16171a"          # the window ground behind cards (Cards chrome)
+lift = "#1b1c1f"            # a card lifted off the ground (Cards chrome)
+tile = "#232529"            # a tile or the active tab on a card
+tab = "#232529"             # the active study tab in the caption row
+border_card = "#32353b"     # card and divider hairlines
+border_control = "#3a3d44"  # control outlines, window outline
+ink = "#dfe2e8"             # text
+ink_strong = "#ffffff"      # headings, hovered text
+ink_muted = "#9aa0ab"       # secondary text
+ok = "#78dc78"              # success (colour vision Off)
+warn = "#f0b43c"            # warning (colour vision Off)
+error = "#ff8080"           # error (colour vision Off)
+synthetic = "#f070ff"       # series made by the series builder

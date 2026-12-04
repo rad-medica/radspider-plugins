@@ -11,6 +11,28 @@ icon = "flask"                 # a Phosphor icon: the entries without an icon of
 author = "radspider"
 module = "testkit"            # a module name other than the default plugin.py
 requirements = "requirements.txt"
+# API 13: typed settings, a page of Settings → Plugins.
+settings = [
+  { name = "sigma", kind = "slider", label = "Sigma", min = 0.5, max = 4.0, step = 0.5, default = 1.0, help = "A number the dashboard shows and widens" },
+  { name = "live", kind = "switch", label = "Live update", default = true },
+  { name = "mode", kind = "segmented", label = "Mode", options = ["fast", "exact"], default = "fast", section = "Advanced" },
+  { name = "note", kind = "text", label = "Note", default = "", section = "Advanced" },
+  { name = "tint", kind = "color", label = "Tint", default = "#3a7bd5", section = "Advanced" },
+  { name = "map", kind = "color_map", label = "Colour map", default = "viridis", section = "Advanced" },
+  { name = "token", kind = "secret", label = "Token", section = "Advanced" },
+]
+
+# API 13: a panel the user docks, and a theme the user picks in Settings → Style → Theme.
+[[panel]]
+name = "dash"
+label = "Dashboard"
+description = "A dockable panel: the typed settings, the plugin's own state, the scopes held, a split with the viewer's Segments widget and a drawing."
+icon = "gauge"
+placement = "left"
+
+[[theme]]
+name = "ocean"
+file = "themes/ocean.toml"
 
 # ---- series builder nodes: volume in, volume out ---------------------------------------------------------------
 

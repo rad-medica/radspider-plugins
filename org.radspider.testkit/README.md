@@ -8,6 +8,8 @@ TL;DR: one plugin exercising every plugin feature, so a radspider change can be 
 |---|---|
 | Series builder nodes (4) | `scale_offset`, `normalize`, `smooth`, `checkerboard` |
 | Segmentations (4) | `bands` (progress per slice), `largest_island`, `outside_segments` (reads existing segments), `nothing` (empty result) |
+| Panel (1) | `dash` (API 13) |
+| Theme (1) | `ocean` (API 13) |
 | Tools (9) | `summary`, `report` (chart, picture, ROIs, segment), `histogram` (`button = false`), `slow` (cancel), `fail` (error path), `study` (reads and edits ROIs and segments), `explorer` (interactive window), `windows_demo` (API 6: several windows), `image_info` (API 6: runs on the one image on screen) |
 
 ## API 13 (2.0.0)
@@ -16,6 +18,11 @@ TL;DR: one plugin exercising every plugin feature, so a radspider change can be 
 |---|---|
 | API | `api = 13` (radspider runs no other) |
 | Scopes | `image.write`, `marks.read`, `marks.write`, `segments.read`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
+| Typed settings | `sigma` slider, `live` switch, `mode` segmented, `note` text, `tint` colour, `map` colour map, `token` secret |
+| Panel `dash` | `ctx.settings`, `Result(settings=)` (*Wider*), `ctx.plugin_state` (run counter), `ctx.granted`, `Split`, `Stack`, `Canvas`, `Value`, `rp.Widget("segments")` |
+| Theme `ocean` | `themes/ocean.toml`: the built-in Dark under another name, as the native test kit ships it |
+| Not granted | `outside_segments` and `study` name the missing scope; `report` leaves out what it may not add; `windows_demo` returns no series on a first run without `image.write` |
+| Not here | `rp.Viewport`; controllers |
 | Verified | Not rerun after the move to API 13 |
 
 ## API 6 (1.2.0)

@@ -428,8 +428,8 @@
       "package": {
         "file": "org.radspider.testkit-2.0.0.zip",
         "url": "https://github.com/rad-medica/radspider-plugins/releases/download/org.radspider.testkit-v2.0.0/org.radspider.testkit-2.0.0.zip",
-        "sha256": "b807ddd7e45360524fa1c384046d7cd84dbcffa011ccee87898a0ae64b1cdf58",
-        "size": 47089
+        "sha256": "d57cc6d6aa3de443618d233e3a0354abeac3df5d8054289927627f39f07a4bec",
+        "size": 53408
       },
       "tag": "org.radspider.testkit-v2.0.0",
       "second_volume": false,
