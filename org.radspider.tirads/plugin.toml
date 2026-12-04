@@ -1,7 +1,7 @@
 # TI-RADS structured thyroid report: ACR TI-RADS points per nodule, cervical lymph node map, optional clinical TNM.
 id = "org.radspider.tirads"
 name = "TI-RADS report"
-version = "3.0.0"
+version = "4.0.0"
 api = 13
 scopes = []
 icon = "clipboard-text"

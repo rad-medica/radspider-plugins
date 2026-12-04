@@ -24,14 +24,6 @@ window that lists, downloads (in the background, several at once) and deletes th
 | Verified (1.0.0) | Of 1.0.0 (the window was a table then; its rows are superseded by 1.1.0). Through radspider's host script (`_radspider_host.py`, protocol 5) outside the viewer: the `models` tool on its first run, *Download* of MONAI 3 mm (71.7 MB, really fetched from Hugging Face into the new cache), *Download* again (already there), *Delete* (file and Hugging Face notes removed), *Delete* of a missing file, *Clean up* of planted leftovers, an override variable (*Your file*, not deleted). The `segment` dispatch for all 12 models × 4 step values with the backends stubbed (model, resolution, step / overlap, variant, post-processing reach the right module). Validator, ruff, marketplace index. With the real weights and PyTorch 2 CPU, through the same host script on a **synthetic** CT phantom (96×96×60 voxels, 3×3×4 mm: air, soft-tissue ellipse, a dense rod): *Download* of TotalSegmentator from the window (fetched, SHA-256 checked, converted: 63.2 MB ONNX, 25 s), then `segment` with TotalSegmentator (9 s), MONAI 3 mm (12 s) and CADS 559 open with post-processing (download of 760 MB, conversion and run: 92 s); each returned a label map of the series' voxel count with its full name list (117, 104, 10). These runs show the plumbing works, not segmentation quality: the phantom has no anatomy. The quality rows below come from the replaced plugins and were not rerun. **Not run**: the viewer GUI (window layout, ribbon, Spanish on screen), MONAI 1.5 mm, CADS groups other than 559 and the research weights through this plugin, a real CT, a CUDA machine |
 | Licences | TotalSegmentator (liver tasks included) and MONAI: Apache-2.0. CADS weights: open CC BY-SA 4.0, research CC BY-NC-SA 4.0 (non-commercial); see the CADS licence row below. Not a medical device |
 
-## API 13 (2.0.0)
-
-| | |
-|---|---|
-| API | `api = 13` (radspider runs no other) |
-| Scopes | `segments.write`. `image.read` is always held; radspider asks the user for the rest |
-| Verified | Not rerun after the move to API 13 |
-
 ## TotalSegmentator
 
 | Item | |
@@ -92,3 +84,17 @@ Three of TotalSegmentator's own liver models, run the way TotalSegmentator runs 
 | Speed | CPU (PyTorch 2 CPU wheel), TotalSegmentator `example_ct.nii.gz` (122×101×112 at 3 mm): the liver step 7 s, then 570 57 s, 8 98 s, 591 110 s. First run adds the download (230 MB) and the conversion (7-15 s); the converted file is 118 MB |
 | Verified (1.2.0) | Outside the viewer, by calling `autoseg_liver` from Python with radspider's SDK module on the path (no host process), PyTorch CPU, on TotalSegmentator's `example_ct.nii.gz` (abdomen, 3 mm, no reference for these tasks). All three zips fetched from the releases, hash-checked, converted and reloaded with `weights_only=True`; `plugin.MODELS` equals the manifest's options and every label `weights_for` names for a liver model is in the catalog. **Against upstream TotalSegmentator** (pip package, `--task liver_segments / liver_vessels / liver_lesions --ml`, same CT, CPU): 570 Dice 0.91-0.97 per segment (5: 0.926, 6: 0.909, 7: 0.920, the rest 0.946-0.969); union of the 8 segments against this plugin's TotalSegmentator liver Dice 0.972, segments 2-3 on the patient's left, 5-8 on the right; 8: no vessel or tumour voxel, **upstream neither** (3 mm series: the task needs thin contrast CT), so the vessel output is unverified; 591: 4 voxels against upstream's 5, both likely false positives, Dice 0.667. **Not run**: the viewer GUI and the detached download worker for these sets, a thin-slice contrast CT, a CT with liver tumours or lesions, CUDA, a non-axial series |
 
+## API 12 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 6): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). *Segmentation models*: each row's state is a pill (ready ok, not downloaded muted), a progress bar while downloading or converting, or an error state card; the result of a button is a state card toned by what happened (info, ok, warn). |
+| Verified (2.0.0) | `status()` for running (40 %, converting), failed, not downloaded, ready and confirm, and `act()` for *Delete…*, wired with the real SDK of radspider `claude/happy-goldberg-sc4uae` (API 12), serialisable as JSON. The window was not opened in radspider and no model was run. GUI not checked |
+
+## API 13 (3.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `segments.write`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |

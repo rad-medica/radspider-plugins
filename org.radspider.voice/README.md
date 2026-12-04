@@ -14,14 +14,6 @@ A *Voice models* window downloads the two models. Needs radspider with plugin AP
 | `phrases/es.toml`, `phrases/en.toml` | Phrase tables (not `lang/`: that folder is the host's translation catalogs) |
 | `tests/*.wav` | Synthetic speech fixtures (SVOX Pico TTS, 16 kHz mono) |
 
-## API 13 (2.0.0)
-
-| | |
-|---|---|
-| API | `api = 13` (radspider runs no other) |
-| Scopes | `view.read`, `view.write`, `marks.write`. `image.read` is always held; radspider asks the user for the rest |
-| Verified | Not rerun after the move to API 13 |
-
 ## Pipeline
 
 | Step | |
@@ -90,3 +82,18 @@ prints one JSON line per utterance: the text and the command it maps to.
 | Models | Both zips downloaded from alphacephei.com, SHA-256 pinned from that download; `voice_core.download` run once more for `es-small` into an empty folder (38 progress calls, unpacked, `installed`), then `delete` |
 | Host | radspider `plugin-api-10` (`17b0e5b`), a temporary test (not committed) on its `tests/plugins.rs` helpers: `Registry::install` accepts the manifest (controller `voice`, tool `models`); `prepare` pip-installs the requirements into the plugin venv; `Controller::start`: `hello`, *Loading the model*, *Ready*, HUD *Hold F9 and speak*; a `talk` down then reports *Microphone unavailable (PortAudio library not found)* as an `error` (no audio device here) and the controller stays running |
 | Not run | A real microphone and voice, the GUI (F9 trigger, HUD, confirm card, *Voice models* window, consent), Windows and macOS |
+
+## API 12 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 10): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). *Voice models*: model state as a pill (*Ready* ok, *Not downloaded* muted) with the button pushed to the right edge (spacer); the result of a download or delete as a state card. |
+| Verified (2.0.0) | The *Voice models* window built with the real SDK of radspider `claude/happy-goldberg-sc4uae` (API 12) with a stand-in `voice_core` (one model ready, one not, after a delete), serialisable as JSON. Not run in radspider. GUI not checked |
+
+## API 13 (3.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `view.read`, `view.write`, `marks.write`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |

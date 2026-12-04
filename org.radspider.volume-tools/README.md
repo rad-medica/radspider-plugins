@@ -16,15 +16,6 @@ the active series is the first / fixed one, the result is a new series on its gr
 | *Cardiac Tagging MRI* `merge_tag_grids` | two-volume tool | Product of two tagged series, slice maxima equalised | Cardiac Tagging MRI |
 | *PetSpectFusion* `rigid_register` | two-volume tool | 6-parameter rigid registration by mutual information, multi-resolution | PetSpectFusion |
 
-## API 13 (2.0.0)
-
-| | |
-|---|---|
-| API | `api = 13` (radspider runs no other) |
-| Scopes | `image.write`, `marks.read`, `segments.read`, `view.write`. `image.read` is always held; radspider asks the user for the rest |
-| Not granted | A segment or measurement it may not read is named in the error; the automatic region is then reported as *whole volume*. *PetSpectFusion* without `view.write` returns no transform |
-| Verified | Not rerun after the move to API 13 |
-
 ## API 7 (1.2.0)
 
 | Item | |
@@ -114,3 +105,19 @@ series. All three need requirement **R12** (*volumes out, on any grid, from any 
 | Speed | Synthetic 512 × 512 × 300 ← 256 × 256 × 150 on a cloud Linux CPU: registration 27 s, ratio map with resampling 9 s |
 | Licence / origin | Own code, written from the observed behaviour of the plugins named above in the Horos / OsiriX plugin collection (GPL or all rights reserved): nothing translated or copied. numpy and scipy (BSD-3-Clause) from pip |
 | Verified | **Synthetic data only, outside the viewer**: a throw-away script driving the real SDK request path (`radspider_plugin._handle`: request, files, reply) with numpy 2.5.4, scipy 1.18.1, Python 3.13, Linux. **Not run in radspider, no real data, not on Windows.** *invert*: −x exact, NaN kept, round trip bit-identical. *normalize* + *scale*: polygon of 12 voxels, mean 2303.5 = hand value, factor 0.043412199, ROI mean after *scale* 99.999997; ellipse 13 voxels; segment 6 voxels; the two refusals. *delta_r2_map*: constants 200 → 100, TE 20 ms, × 1000: 34.65736 everywhere (= 50 ln 2); second series on a finer shifted grid: the 1700 covered voxels exactly, NaN outside; polygon, segment and threshold regions; other Frame of Reference refused on another grid, accepted on the identical one. *merge_tag_grids*: 2 × 2 × 2 against hand values. *rigid_register*: 14-Gaussian phantom, 96 × 96 × 64 at 1.5 × 1.5 × 2.5 mm against a moving copy on another grid (84 × 80 × 56, 2 × 2 × 3 mm) with inverted non-linear contrast, moved by (4, −3, 6)° and (7, −5, 6) mm: rotation error 0.013°, blob-centre error ≤ 0.021 mm, MI 0.473 → 1.250; with noise (σ 0.05): 0.18°, ≤ 0.24 mm; other Frame of Reference, (−5, 4, 8)° and (30, −22, 18) mm from centres of mass: 0.019°, ≤ 0.031 mm. Smooth synthetic 512 × 512 × 300: 0.08°, 0.03 mm. Noise-free phantoms flatter the figures: PET ↔ CT, MR ↔ CT and partial fields of view were not tried |
+
+## API 12 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 7): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). No code change. |
+| Verified (2.0.0) | `tools/validate_plugins.py` (manifest). Not rerun after the bump. GUI not checked |
+
+## API 13 (3.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `image.write`, `marks.read`, `segments.read`, `view.write`. `image.read` is always held; radspider asks the user for the rest |
+| Not granted | A segment or measurement it may not read is named in the error; the automatic region is then reported as *whole volume*. *PetSpectFusion* without `view.write` returns no transform |
+| Verified | Not rerun after the move to API 13 |

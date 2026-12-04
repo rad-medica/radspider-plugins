@@ -3,7 +3,7 @@
 # org.radspider.density-lung-segmentation). CT in Hounsfield units only. Not clinically evaluated. See README.md.
 id = "org.radspider.lung-ct-analyzer"
 name = "Lung CT analyzer"
-version = "2.0.0"
+version = "3.0.0"
 api = 13
 scopes = ["segments.read", "segments.write"]
 icon = "wind"

@@ -4,7 +4,7 @@ Plugin id: `org.radspider.roi-tools`
 
 TL;DR: eight tools that work on what the user drew (lines, probes, text notes, polygons, ellipses): they measure,
 export, edit the measurements, or turn them into segments. Each reproduces the behaviour of one plugin of the
-Horos / OsiriX plugin collection; the Python is written from that behaviour, not from its code. `api = 6` (3.0.0), numpy + scipy. Removed because radspider has them built in: `cobb_angle` (2.0.0; Cobb in the measurement toolbar, automatic Cobb in `spine` of `org.radspider.skeletal-radiology`) and `calcium_score` (3.0.0; *Calcium score* of the Analysis tab, which adds vessels per segment and CAC-DRS). Plugin icon `ruler`, one Phosphor icon per tool, Spanish catalog `lang/es.toml`.
+Horos / OsiriX plugin collection; the Python is written from that behaviour, not from its code. `api = 12` (4.0.0; 6 since 1.1.0), numpy + scipy. Removed because radspider has them built in: `cobb_angle` (2.0.0; Cobb in the measurement toolbar, automatic Cobb in `spine` of `org.radspider.skeletal-radiology`) and `calcium_score` (3.0.0; *Calcium score* of the Analysis tab, which adds vessels per segment and CAC-DRS). Plugin icon `ruler`, one Phosphor icon per tool, Spanish catalog `lang/es.toml`.
 
 | Tool (`name`) | Ribbon | Needs | Gives | After |
 |---|---|---|---|---|
@@ -19,15 +19,6 @@ Horos / OsiriX plugin collection; the Python is written from that behaviour, not
 
 Eight ribbon buttons is too many: the four without one (`button = false`) need parameters or are rare, and run from
 *Plugin tools…*.
-
-## API 13 (4.0.0)
-
-| | |
-|---|---|
-| API | `api = 13` (radspider runs no other) |
-| Scopes | `marks.read`, `marks.write`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
-| Not granted | Without `marks.read` each tool says so. *Sector statistics* without `marks.write` gives its table and chart, no outlines |
-| Verified | Not rerun after the move to API 13 |
 
 ## Shared rules
 
@@ -159,3 +150,19 @@ Eight ribbon buttons is too many: the four without one (`button = false`) need p
 | Spanish | `lang/es.toml`: every manifest text and every marked text (table headers and label cells, messages, progress, chart titles, axis labels, series names). `lang/template.toml`: `python -m radspider_plugin template org.radspider.roi-tools` (SDK on `PYTHONPATH`) |
 | Retyped parameters | `all_on_slice` and `outlines`: `bool` (were 0 / 1 numbers); `sectors`, `layers`: `integer`; `mode`: `choice` (was 0 / 1 / 2) |
 | Not translated | ROI text, segment names (study data) and the text of a raised error (an exception carries a plain string) |
+
+## API 12 (4.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 6): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). No code change. |
+| Verified (4.0.0) | `tools/validate_plugins.py` (manifest). Not rerun after the bump. GUI not checked |
+
+## API 13 (5.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `marks.read`, `marks.write`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
+| Not granted | Without `marks.read` each tool says so. *Sector statistics* without `marks.write` gives its table and chart, no outlines |
+| Verified | Not rerun after the move to API 13 |

@@ -8,15 +8,6 @@ TL;DR: click-prompted segmentation with two models. **SAM ViT-B** (2D, ONNX) rep
 exclude / negative click, for both. Requirements are those of both: `onnxruntime` and `torch`, so installing the plugin
 installs torch even if only the 2D entries are used.
 
-## API 13 (2.0.0)
-
-| | |
-|---|---|
-| API | `api = 13` (radspider runs no other) |
-| Scopes | `marks.read`, `marks.write`, `segments.read`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
-| Not granted | A missing read scope is named in the error. *bidirectional* without `marks.write` gives the table, no measurements |
-| Verified | Not rerun after the move to API 13 |
-
 ## SAM on slices (`prompt`, `propagate`, `bidirectional`)
 
 | Entry | Does | OHIF equivalent |
@@ -50,3 +41,19 @@ Put **Probe** measurements on the object (MPR open on the series), run *SAM-Med3
 | Speed | CPU ~6 s per object on a 120×110×90 volume (after model load); uses CUDA if the plugin's torch has it. Requirements: `torch` (default pip wheel: CUDA build on Linux, CPU on Windows/macOS), `medim`, `huggingface_hub` |
 | Weights licence | Check the checkpoint's terms on its Hugging Face page before shipping it inside a product |
 | Verified | Real turbo checkpoint, CPU, synthetic sphere (anisotropic 1.5 × 1.5 × 2 mm, off-centre click): Dice 0.97, centroid within 0.03 voxel. Not run on a real CT/MR, not run through the viewer GUI. Run as `org.radspider.sam-med3d` 1.1.0; not rerun after the merge (module moved unchanged) |
+
+## API 12 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 6): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). No code change. |
+| Verified (2.0.0) | `tools/validate_plugins.py` (manifest). Not rerun after the bump. GUI not checked |
+
+## API 13 (3.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `marks.read`, `marks.write`, `segments.read`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
+| Not granted | A missing read scope is named in the error. *bidirectional* without `marks.write` gives the table, no measurements |
+| Verified | Not rerun after the move to API 13 |

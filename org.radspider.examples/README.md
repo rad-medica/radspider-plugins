@@ -13,10 +13,17 @@ TL;DR: one entry of each kind, standard library only, no `requirements.txt`. The
 
 | Item | |
 |---|---|
-| API | `api = 6`. Icons (Phosphor): plugin `book-open`, *window_clip* `scissors`, *threshold* `sliders-horizontal`, *stats* `chart-bar`. Spanish catalog `lang/es.toml` |
+| API | `api = 12` (icons since 6). Icons (Phosphor): plugin `book-open`, *window_clip* `scissors`, *threshold* `sliders-horizontal`, *stats* `chart-bar`. Spanish catalog `lang/es.toml` |
 | Verified | Covered end to end by radspider's `tests/plugins.rs` (needs a `../radspider-plugins` checkout and a Python ≥ 3.10). This page was written without rerunning it |
 
-## API 13 (2.0.0)
+## API 12 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 6): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). No code change. |
+| Verified (2.0.0) | `tools/validate_plugins.py` (manifest). Not rerun after the bump. GUI not checked |
+
+## API 13 (3.0.0)
 
 | | |
 |---|---|

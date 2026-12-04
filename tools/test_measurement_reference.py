@@ -26,7 +26,8 @@ def _load():
     def kind(name):
         return type(name, (), {"__init__": lambda self, *a, **k: self.__dict__.update(a=a, k=k)})
 
-    for name in ("Label", "Table", "Image", "Section", "Row", "Separator", "TextField", "Choice", "Window", "Result"):
+    for name in ("Label", "Table", "Image", "Section", "Row", "Separator", "TextField", "Choice", "Window", "Result", "Note",
+                 "Empty"):
         setattr(rp, name, kind(name))
     rp.tool = lambda name: lambda f: f
     with mock.patch.dict(sys.modules, {"radspider_plugin": rp}):

@@ -190,7 +190,7 @@ def editor(data, mid):
             rp.Choice(n("ancillary"), rp.tr("Ancillary features"), ANCILLARY, str(pick(data, "ancillary", ANCILLARY))),
         ]
         if size <= 0:
-            blocks.append(rp.Label(rp.tr("Enter the size: the diagnostic table needs it."), weak=True))
+            blocks.append(rp.Note(rp.tr("Enter the size: the diagnostic table needs it."), "warn"))
     return blocks
 
 
@@ -276,7 +276,7 @@ def report(volume, ctx):
         rp.Label(rp.tr("Drag on the liver to draw an observation; click a mark to describe it."), weak=True),
     ]
     if outside:
-        blocks.append(rp.Label(rp.tr("A mark outside the liver is not reported: move it or delete it."), weak=True))
+        blocks.append(rp.Note(rp.tr("A mark outside the liver is not reported: move it or delete it."), "warn"))
     if selected is not None:
         head = [rp.Label(selected["title"] or rp.tr("Outside the schematic"))]
         if selected["title"] is not None:

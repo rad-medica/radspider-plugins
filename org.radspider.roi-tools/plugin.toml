@@ -3,7 +3,7 @@
 # Install: Settings → Modules → Install folder… → this folder.
 id = "org.radspider.roi-tools"
 name = "ROI tools"
-version = "4.0.0"
+version = "5.0.0"
 api = 13
 scopes = ["marks.read", "marks.write", "segments.write"]
 description = "Eight measurement tools: ROI export, ROI rotation, points to line, sphere volumes, ROIs to segments, sector statistics, point counting, region growing from a probe."

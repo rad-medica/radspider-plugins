@@ -1,7 +1,7 @@
 # LI-RADS structured liver CT/MRI report: observations through the LI-RADS v2018 diagnostic algorithm.
 id = "org.radspider.lirads"
 name = "LI-RADS report"
-version = "3.0.0"
+version = "4.0.0"
 api = 13
 scopes = []
 icon = "clipboard-text"

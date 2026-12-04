@@ -33,15 +33,6 @@ Needs radspider with plugin API 13.
 | Licence | Own code, numpy (BSD-3-Clause) |
 | Verified | Through the SDK request path only (`radspider_plugin._handle`, radspider SDK at commit 1e42319, numpy 2.5.3, Python 3.13.18, Linux): synthetic DWI, 48 × 40 × 24 voxels of 1.8 × 2.0 × 2.5 mm on an oblique grid (rotated 20° and 10°), one b = 0 and 30 random directions at b = 1000, noise σ = 10 on S0 = 1000, two 4 mm-radius tubes (λ = 1.7, 0.3, 0.3 µm²/ms) along patient x and (0, 0.6, 0.8) in isotropic 0.8 µm²/ms. FA 0.799 in both tubes (analytic 0.80), 0.022 outside; 95 seeds, 72 fibres ≥ 20 mm, all 72 run along their tube's axis (|cos| > 0.97) and stay within it (+2.5 mm); every step 1.000 mm; points add up to the lengths. Refusal checked with no gradient directions. **Not run in radspider** (host or GUI), not on real DWI, segment seeding not run, no comparison with another tractography package |
 
-## API 13 (2.0.0)
-
-| | |
-|---|---|
-| API | `api = 13` (radspider runs no other) |
-| Scopes | `image.write`, `segments.read`, `view.write`. `image.read` is always held; radspider asks the user for the rest |
-| Not granted | Without `view.write` no fibres, without `image.write` no FA series; a seed segment needs `segments.read` |
-| Verified | Not rerun after the move to API 13 |
-
 ## Evidence
 
 TL;DR: each step of the pipeline follows a published method. The defaults for thresholds and angles are common practice; no source below sets them. Every reference below was checked in PubMed (title, journal, volume, pages, DOI). Where only the abstract was read, the row says so.
@@ -66,3 +57,19 @@ TL;DR: each step of the pipeline follows a published method. The defaults for th
 | Defaults `seed_fa` 0.3, `stop_fa` 0.15, `max_angle` 45°, `step_mm` 1, length 20–250 mm | Common values in tractography software; none of the sources above was checked for them. Adjust them per study |
 | Brain mask at 10 % of the 99th percentile of S0 | Own heuristic, not validated |
 | FA value checked against an analytic value | Only on the synthetic phantom of the "Verified" row (0.799 against 0.80) |
+
+## API 12 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 7): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). No code change. |
+| Verified (2.0.0) | `tools/validate_plugins.py` (manifest). Not rerun after the bump. GUI not checked |
+
+## API 13 (3.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `image.write`, `segments.read`, `view.write`. `image.read` is always held; radspider asks the user for the rest |
+| Not granted | Without `view.write` no fibres, without `image.write` no FA series; a seed segment needs `segments.read` |
+| Verified | Not rerun after the move to API 13 |

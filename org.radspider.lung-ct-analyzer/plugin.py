@@ -467,7 +467,7 @@ def analyze(volume, ctx):
         for n, label, v in zip(LIMIT_PARAMS, limit_labels, limits)
     ]
     controls += [
-        rp.Checkbox(
+        rp.Switch(
             "count_bullae", rp.tr("Count emphysema as affected"), bullae, help=rp.tr("Off: emphysema counts as functional")
         ),
         rp.Button(

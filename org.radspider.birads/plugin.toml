@@ -1,7 +1,7 @@
 # BI-RADS structured breast report: lexicon descriptors per finding, the reader's categories, the overall assessment.
 id = "org.radspider.birads"
 name = "BI-RADS report"
-version = "3.0.0"
+version = "4.0.0"
 api = 13
 scopes = []
 icon = "clipboard-text"

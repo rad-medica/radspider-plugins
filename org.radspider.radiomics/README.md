@@ -35,7 +35,14 @@ results that must match a pyradiomics / Slicer pipeline (same feature names, sam
 | Licence | pyradiomics: BSD 3-Clause, "Copyright 2017 Harvard Medical School"; SlicerRadiomics: BSD 3-Clause, "Copyright 2018 Harvard Medical School" (both `LICENSE.txt` read from shallow clones of the repositories). No code of either is copied here: pyradiomics is a dependency, SlicerRadiomics only the model for the options. Licences of SimpleITK, PyWavelets and numpy were not read for this page |
 | Verified | **Not run in radspider, not on real data.** Run outside the viewer on Linux x86-64, Python 3.13.18, in a venv built from this `requirements.txt` (pyradiomics `3.1.0a2.post11+g67d1f26`, numpy 2.5.4, SimpleITK 2.5.7, PyWavelets 1.10.0), by feeding the SDK's own request handler (`radspider_plugin._handle`) a synthetic request: noisy ellipsoid in HU (60 ± 20 in −1000), 110 × 90 × 44 voxels of 0.9 × 1.1 × 2.5 mm on an oblique grid, three segments in two label layers (ellipsoid, an overlapping sphere, an empty one). Checked: no segments → "No segments: segment a structure first"; first run and a moved control return 18 controls and no table; Extract with all classes: ellipsoid VoxelVolume 95549.9 mm³ = voxel count × voxel volume, MeshVolume 95432.8 mm³, analytic 95504.4 mm³ (+0.05 % / −0.07 %); sphere −0.44 % / −0.90 %; first-order Mean, Minimum, Maximum, Median, Variance, Energy equal to numpy (Mean 59.981229); Major / Minor / Least axis 68.00 / 53.66 / 35.79 mm vs analytic 67.98 / 53.67 / 35.78; centre of mass in patient mm equal to `volume.to_patient` of the mask centroid (axis order, origin and direction); the empty segment gives an `extraction_Error` cell; LoG (2 and 4 mm) + wavelet + 2 mm resampling on a left-handed stack: 11 image types, 462 features; NaN slab: mask voxel count and Mean equal to numpy over the voxels with data. Not checked: values against a Slicer run on the same data, texture features against a reference, real DICOM geometry, the CSV export, Windows / macOS installs |
 
-## API 13 (2.0.0)
+## API 12 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 6): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). *Symmetrical GLCM* and *Wavelet features* are switches; *Extract* is the window's primary button. |
+| Verified (2.0.0) | `ruff check`, `tools/validate_plugins.py`. Not run: pyradiomics is not installed here. GUI not checked |
+
+## API 13 (3.0.0)
 
 | | |
 |---|---|

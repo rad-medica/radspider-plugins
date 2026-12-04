@@ -4,7 +4,7 @@
 # org.radspider.monai-wholebody and org.radspider.cads. See README.md.
 id = "org.radspider.auto-segmentation"
 name = "Automatic segmentation"
-version = "2.0.0"
+version = "3.0.0"
 api = 13
 scopes = ["segments.write"]
 description = "Automatic anatomical segmentation of CT with a choice of model (TotalSegmentator, MONAI whole body, CADS, TotalSegmentator liver tasks), and a window that manages the downloaded weights."

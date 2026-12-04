@@ -10,20 +10,7 @@ TL;DR: one plugin exercising every plugin feature, so a radspider change can be 
 | Segmentations (4) | `bands` (progress per slice), `largest_island`, `outside_segments` (reads existing segments), `nothing` (empty result) |
 | Panel (1) | `dash` (API 13) |
 | Theme (1) | `ocean` (API 13) |
-| Tools (9) | `summary`, `report` (chart, picture, ROIs, segment), `histogram` (`button = false`), `slow` (cancel), `fail` (error path), `study` (reads and edits ROIs and segments), `explorer` (interactive window), `windows_demo` (API 6: several windows), `image_info` (API 6: runs on the one image on screen) |
-
-## API 13 (2.0.0)
-
-| | |
-|---|---|
-| API | `api = 13` (radspider runs no other) |
-| Scopes | `image.write`, `marks.read`, `marks.write`, `segments.read`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
-| Typed settings | `sigma` slider, `live` switch, `mode` segmented, `note` text, `tint` colour, `map` colour map, `token` secret |
-| Panel `dash` | `ctx.settings`, `Result(settings=)` (*Wider*), `ctx.plugin_state` (run counter), `ctx.granted`, `Split`, `Stack`, `Canvas`, `Value`, `rp.Widget("segments")` |
-| Theme `ocean` | `themes/ocean.toml`: the built-in Dark under another name, as the native test kit ships it |
-| Not granted | `outside_segments` and `study` name the missing scope; `report` leaves out what it may not add; `windows_demo` returns no series on a first run without `image.write` |
-| Not here | `rp.Viewport`; controllers |
-| Verified | Not rerun after the move to API 13 |
+| Tools (10) | `summary`, `report` (chart, picture, ROIs, segment), `histogram` (`button = false`), `slow` (cancel), `fail` (error path), `study` (reads and edits ROIs and segments), `explorer` (interactive window), `windows_demo` (API 6: several windows), `image_info` (API 6: runs on the one image on screen), `widgets_demo` (API 12: every block and control in one window) |
 
 ## API 6 (1.2.0)
 
@@ -67,3 +54,23 @@ A value the host did not give shows as `none`. The labels are marked texts with 
 | Module | `testkit.py`, selected with `module = "testkit"` in the manifest |
 | Used by | radspider `tests/plugins.rs` (needs `RADSPIDER_PLUGIN_PIP=1` for numpy) |
 | Rule | Adding a plugin feature to radspider means adding an entry here that uses it |
+
+## API 12 (2.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 6): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). New tool `widgets_demo`: one window with every API 12 block and control (columns, grid, cards with actions, spacer, end-aligned row, stat tiles, pills in every role, progress known and unknown, notes, empty state with its action, switch, segmented, a primary button, disabled controls with their reason). |
+| Verified (2.0.0) | Built with the real SDK of radspider `claude/happy-goldberg-sc4uae` (API 12, b845de6) on a 10³ synthetic volume in four states (first run, *Step*, *Empty state* on, *Fill*): every block and control kind present, serialisable as JSON; `lang/es.toml` keys equal to `lang/template.toml`. Not run in radspider: its host could not be built here (a private git dependency was not reachable). GUI not checked |
+
+## API 13 (3.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | `image.write`, `marks.read`, `marks.write`, `segments.read`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
+| Typed settings | `sigma` slider, `live` switch, `mode` segmented, `note` text, `tint` colour, `map` colour map, `token` secret |
+| Panel `dash` | `ctx.settings`, `Result(settings=)` (*Wider*), `ctx.plugin_state` (run counter), `ctx.granted`, `Split`, `Stack`, `Canvas`, `Value`, `rp.Widget("segments")` |
+| Theme `ocean` | `themes/ocean.toml`: the built-in Dark under another name, as the native test kit ships it |
+| Not granted | `outside_segments` and `study` name the missing scope; `report` leaves out what it may not add; `windows_demo` returns no series on a first run without `image.write` |
+| Not here | `rp.Viewport`; controllers |
+| Verified | Not rerun after the move to API 13 |

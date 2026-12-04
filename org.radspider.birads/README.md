@@ -24,14 +24,6 @@ below. `api = 13`, standard library only. One tool, `report`, icon
 | ACR BI-RADS Atlas, 5th edition (2013) | Lexicon, categories, hierarchy, management: from the author's knowledge of the Atlas, not re-read against it |
 | ACR BI-RADS v2025 Manual (released 1 December 2025) | **Not applied.** Public summaries mention new descriptors, contrast-enhanced mammography, method of detection and a wider category 6 (after neoadjuvant therapy); the manual itself was not available. The report says 5th edition |
 
-## API 13 (3.0.0)
-
-| | |
-|---|---|
-| API | `api = 13` (radspider runs no other) |
-| Scopes | none beyond `image.read`. `image.read` is always held; radspider asks the user for the rest |
-| Verified | Not rerun after the move to API 13 |
-
 ## Limits
 
 - **Not a medical device.** A reporting aid: the reader checks and owns every line. The rules were written from the
@@ -51,3 +43,18 @@ below. `api = 13`, standard library only. One tool, `report`, icon
 |---|---|
 | Verified (2.0.0) | **Not run in the radspider GUI.** Run outside the viewer with Python 3.13: a scratch check (since moved into `tools/test_reports.py`) of `locate()` on a table of points (retroareolar, 12, 3, 9, 6 and 1 o'clock, between the breasts) and of the edit flow with a stand-in SDK (an edit of finding 1 survives selecting finding 2 before the run; labels `F1 4B`, `F2`, `?`, tones; the summary stays unassigned while a finding has no category, then follows the hierarchy); the window built with the real SDK of radspider main (API 8) for mammography and ultrasound (21 controls) and MRI (20), unique names, serialisable as JSON; `lang/es.toml` keys equal to the regenerated `lang/template.toml`; `ruff check`. **Not checked:** the look of the sketch, dragging in the GUI, plus everything listed as not checked for 1.0.0 Then `tools/test_reports.py` (26 tests: its hit-test and edit-flow tests included) and radspider's plugin host (main at 222ac45, a throwaway test in `tests/plugins.rs`, removed after): first open, then 4 marks (retroareolar, right 12:00, left 1:00, outside) each selected in turn: the host accepted the 20 shapes and the marks (`F1`-`F3` accent, `?` muted). The GUI was not run. |
 | Verified (1.0.0) | **Not run in radspider.** Run outside the viewer with Python 3.13: (1) `python -m unittest tools.test_reports` (16 tests): the scoring rules against the tables in this README (written from the sources below, so they prove the code matches this page, not the ACR documents) with a stand-in SDK; a first open shows no finding and a finding without a category leaves the summary unassigned; every form at its largest built with the real SDK of the radspider checkout (`assets/python/radspider_plugin.py`, `Window._wire`) and checked against the host's window limits (≤ 8 windows, ≤ 32 controls per window, ≤ 64 per instance, unique names); `lang/es.toml` ids and placeholders equal to `lang/template.toml` (made by `python -m radspider_plugin template`); (2) `tools/validate_plugins.py`, `ruff check`. **Not checked:** the radspider host accepting the reply, the look of the windows, *Copy table* pasted into a RIS, the Spanish wording by a native radiologist |
+
+## API 12 (3.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 8): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). *A mark outside the breasts is not reported* is now a warning state card. |
+| Verified (3.0.0) | `tools/test_reports.py`, its window-limit test with the real SDK of radspider `claude/happy-goldberg-sc4uae` (API 12). Not run in radspider. GUI not checked |
+
+## API 13 (4.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | none beyond `image.read`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |

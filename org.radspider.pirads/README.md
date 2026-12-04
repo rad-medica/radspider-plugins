@@ -22,14 +22,6 @@ those scores, extraprostatic extension, seminal vesicles, pelvic nodes and bone,
 | Turkbey et al., PI-RADS v2.1, Eur Urol 2019 | Not in PMC; rules taken from the review *PI-RADS v2.1: what has changed and how to report*, SA J Radiol 2021 (PMC8252188), whose table 6 misprints T2W 3 / DWI ≤ 4 as 4 (its text says 3; the plugin uses 3) |
 | Inadequate DWI | The reviews read give no rule for it, so the plugin computes none |
 
-## API 13 (3.0.0)
-
-| | |
-|---|---|
-| API | `api = 13` (radspider runs no other) |
-| Scopes | none beyond `image.read`. `image.read` is always held; radspider asks the user for the rest |
-| Verified | Not rerun after the move to API 13 |
-
 ## Limits
 
 - **Not a medical device.** A reporting aid: the reader checks and owns every line. The rules were written from the
@@ -49,3 +41,18 @@ those scores, extraprostatic extension, seminal vesicles, pelvic nodes and bone,
 |---|---|
 | Verified (2.0.0) | **Not run in the radspider GUI.** Run outside the viewer with Python 3.13, in a scratch script using the stand-in SDK of `tools/test_reports.py`: the existing rule tests; `locate` on nine points (AS, TZa, TZp, CZ, PZpm, PZpl, PZa, apex midline, outside); the edit flow (an edit of lesion 1 survives selecting lesion 2 before the run; PZ DWI 3 + DCE positive gives `L1 P4` warn; a central zone lesion is `P?` and leaves the overall not assigned until a manual category; a mark outside is `?` muted); the window built with the real SDK of radspider main (API 8), 16 controls, serialisable as JSON; `lang/es.toml` against the regenerated template; `ruff check`. **Not checked:** the look of the map, dragging in the GUI, plus everything listed as not checked for 1.0.0 Then `tools/test_reports.py` (26 tests: its hit-test and edit-flow tests included) and radspider's plugin host (main at 222ac45, a throwaway test in `tests/plugins.rs`, removed after): first open, then 5 marks (PZpl, CZ, TZp, AS, outside) each selected in turn: the host accepted the 32 shapes and the marks (`L1 P1` ok, `L2 P?` accent, `?` muted). The GUI was not run. |
 | Verified (1.0.0) | **Not run in radspider.** Run outside the viewer with Python 3.13: (1) `python -m unittest tools.test_reports` (16 tests): the scoring rules against the tables in this README (written from the sources below, so they prove the code matches this page, not the ACR documents) with a stand-in SDK; a first open shows no finding and a finding without a category leaves the summary unassigned; every form at its largest built with the real SDK of the radspider checkout (`assets/python/radspider_plugin.py`, `Window._wire`) and checked against the host's window limits (≤ 8 windows, ≤ 32 controls per window, ≤ 64 per instance, unique names); `lang/es.toml` ids and placeholders equal to `lang/template.toml` (made by `python -m radspider_plugin template`); (2) `tools/validate_plugins.py`, `ruff check`. **Not checked:** the radspider host accepting the reply, the look of the windows, *Copy table* pasted into a RIS, the Spanish wording by a native radiologist |
+
+## API 12 (3.0.0)
+
+| | |
+|---|---|
+| API | `api = 12` (was 8): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). *A mark outside the three sections is not reported* is now a warning state card. |
+| Verified (3.0.0) | `tools/test_reports.py`, its window-limit test with the real SDK of radspider `claude/happy-goldberg-sc4uae` (API 12). Not run in radspider. GUI not checked |
+
+## API 13 (4.0.0)
+
+| | |
+|---|---|
+| API | `api = 13` (radspider runs no other) |
+| Scopes | none beyond `image.read`. `image.read` is always held; radspider asks the user for the rest |
+| Verified | Not rerun after the move to API 13 |

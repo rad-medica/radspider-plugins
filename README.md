@@ -13,12 +13,14 @@ Proprietary, © 2026 Alberto Rojas Astorga, RadMedica E.I.R.L. All rights reserv
 
 ## Plugins
 
+Every plugin declares `api = 12`: it needs radspider with plugin API 12 (rad-medica/radspider#15); an older radspider refuses it.
+
 | Folder | API | Needs | What | Docs |
 |---|---|---|---|---|
 | `org.radspider.examples` | 13 | stdlib | One entry of each kind (node, segmentation, tool). Start here | [README](org.radspider.examples/README.md) |
 | `org.radspider.rust-example` | 13 | none (native) | The same three kinds in Rust: a native plugin, executables for Windows, Linux and macOS in `bin/` | [README](org.radspider.rust-example/README.md) |
 | `org.radspider.numpy-demo` | 13 | numpy | The same three kinds, vectorised | [README](org.radspider.numpy-demo/README.md) |
-| `org.radspider.testkit` | 13 | numpy | Every feature: 4 nodes, 4 segmentations, 9 tools, a panel, a theme, typed settings (params, units, progress, messages, empty result, error, cancel, charts, pictures, ROIs and segments in and out, an interactive window, icons, a Spanish catalog, several windows per run, an image tool) | [README](org.radspider.testkit/README.md) |
+| `org.radspider.testkit` | 13 | numpy | Every feature: 4 nodes, 4 segmentations, 10 tools, a panel, a theme, typed settings (params, units, progress, messages, empty result, error, cancel, charts, pictures, ROIs and segments in and out, an interactive window, icons, a Spanish catalog, several windows per run, an image tool) | [README](org.radspider.testkit/README.md) |
 | `org.radspider.sam` | 13 | onnxruntime, torch, medim | Click-prompted segmentation: SAM ViT-B ONNX on slices as OHIF 3.10 (click prompts, slice propagation, bidirectional measurement) and SAM-Med3D in 3D. Replaces `sam-slices` and `sam-med3d` | [README](org.radspider.sam/README.md) |
 | `org.radspider.auto-segmentation` | 13 | torch, monai, onnxruntime, numpy, scipy | Automatic CT segmentation with a choice of model: TotalSegmentator v2 3 mm (117 structures, ONNX Runtime), MONAI `wholeBody_ct_segmentation` (104, 3 or 1.5 mm), CADS (167 in nine groups, open weights by default), TotalSegmentator's liver tasks (Couinaud segments, vessels and tumour, lesions, inside the liver it finds); a window that downloads (in the background, several at once) and deletes the weights. Replaces `totalsegmentator`, `monai-wholebody` and `cads` | [README](org.radspider.auto-segmentation/README.md) |
 | `org.radspider.lung-ct-analyzer` | 13 | numpy, scipy | Lung CT analysis by HU range (emphysema, inflated, infiltrated, collapsed) per lung, a threshold lung segmentation, and five density classes of a Gaussian mixture with their volumes. After Slicer's LungCTAnalyzer and DensityLungSegmentation; replaces `density-lung-segmentation` | [README](org.radspider.lung-ct-analyzer/README.md) |
@@ -47,8 +49,8 @@ Each plugin has its own semver `version` in `plugin.toml`. `marketplace/index.js
 
 | Path | What |
 |---|---|
-| `org.radspider.*/` | The plugins. Installable as-is |
-| `org.radspider.*/README.md` | One page per plugin: entries, model, limits, licences, "Verified" rows |
+| `org.radspider.*/` | 12
+| `org.radspider.*/README.md` | 12
 | `docs/` | Architecture, development guide, marketplace |
 | `tools/validate_plugins.py` | Static checks of every manifest against its module (stdlib only) |
 | `tools/marketplace.py`, `marketplace/index.json`, `marketplace/extra.toml` | Package builder, the version index, and the index facts `plugin.toml` cannot carry (`first_run_download`) |

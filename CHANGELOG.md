@@ -5,11 +5,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Plugin version
 ## [Unreleased]
 
 ### Changed (breaking)
-- Every plugin moves to radspider plugin API 13 (needs radspider with plugin API 13; older viewers refuse them) and lists its permissions in `scopes`, the minimum it uses. New major versions: `auto-segmentation`, `examples`, `gestures`, `lung-ct-analyzer`, `measurement-reference`, `numpy-demo`, `radiomics`, `rust-example`, `sam`, `series-identifier`, `skeletal-radiology`, `testkit`, `tractography`, `voice`, `volume-tools` 2.0.0; `birads`, `lirads`, `lungrads`, `pirads`, `tirads` 3.0.0; `roi-tools` 4.0.0.
-- `org.radspider.testkit` 2.0.0 exercises API 13: a panel (`dash`) with typed settings, plugin state, `Split` / `Stack` / `Canvas` and the viewer's Segments widget, and a theme (`ocean`).
+- Every plugin moves to radspider plugin API 13 (needs radspider with plugin API 13; older viewers refuse them) and lists its permissions in `scopes`, the minimum it uses. New major versions: `auto-segmentation`, `examples`, `gestures`, `lung-ct-analyzer`, `measurement-reference`, `numpy-demo`, `radiomics`, `rust-example`, `sam`, `series-identifier`, `skeletal-radiology`, `testkit`, `tractography`, `voice`, `volume-tools` 3.0.0; `birads`, `lirads`, `lungrads`, `pirads`, `tirads` 4.0.0; `roi-tools` 5.0.0.
+- `org.radspider.testkit` 3.0.0 exercises API 13: a panel (`dash`) with typed settings, plugin state, `Split` / `Stack` / `Canvas` and the viewer's Segments widget, and a theme (`ocean`).
 - Docs: `docs/ARCHITECTURE.md`, `docs/DEVELOPING.md` and `AGENTS.md` describe API 13, scopes, typed settings and plugin state.
 - A scope the user has not granted is named in the error instead of read as "nothing there"; where a result still stands without a write (tables of `sam`, `lung-ct-analyzer`, `roi-tools`, `skeletal-radiology`, `tractography`, `volume-tools`) the plugin leaves that write out.
 - `tools/validate_plugins.py`: only api 13; `scopes` required and checked; `[[panel]]`, `[[theme]]` and `settings`; `app = true` refused (`app.read` is a scope).
+
+### Changed
+- Every plugin moves to plugin API 12 (`api = 12`, needs radspider with plugin API 12, rad-medica/radspider#15; an older radspider refuses them: compatibility break, major bump each): auto-segmentation 2.0.0, birads 3.0.0, examples 2.0.0, gestures 2.0.0, lirads 3.0.0, lung-ct-analyzer 2.0.0, lungrads 3.0.0, measurement-reference 2.0.0, numpy-demo 2.0.0, pirads 3.0.0, radiomics 2.0.0, roi-tools 4.0.0, rust-example 2.0.0, sam 2.0.0, series-identifier 2.0.0, skeletal-radiology 2.0.0, testkit 2.0.0, tirads 3.0.0, tractography 2.0.0, voice 2.0.0, volume-tools 2.0.0. Hand-built UI replaced by the API 12 widgets where it was the same thing: auto-segmentation *Segmentation models* (row state as pill / progress bar / error card, button results as state cards), voice *Voice models* (state pill, result card), measurement-reference (empty state for no match, warning card for a missing picture), birads / pirads / lirads / lungrads / tirads (the "mark outside … is not reported" warning, LI-RADS's "enter the size", as warning cards), radiomics (*Symmetrical GLCM*, *Wavelet features* as switches, *Extract* primary), lung-ct-analyzer (*Count emphysema as affected* switch), skeletal-radiology (*Override endplates with 2 drawn lines* switch). Rules and results unchanged. Native executables not rebuilt (no source change). Not run in radspider; see each README's API 12 section.
+- `tools/validate_plugins.py` accepts api 1 to 12.
+
+### Added
+- `org.radspider.testkit` 2.0.0: `widgets_demo`, one window with every API 12 block and control (columns, grid, card, spacer, end-aligned row, value, pill, progress, note, empty; switch, segmented, primary button, disabled with reason) to check the GUI by hand.
 
 ### Removed
 - GitHub Actions (`ci`, `native-plugins`, `radspider-integration`, `release`) and Dependabot: checks run locally, native executables are built and releases created by hand (`docs/MARKETPLACE.md` "Release").

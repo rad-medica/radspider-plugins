@@ -1,7 +1,7 @@
 # Example plugin with a requirement: numpy is installed into the plugin's own venv on first use.
 id = "org.radspider.numpy-demo"
 name = "NumPy demo"
-version = "2.0.0"
+version = "3.0.0"
 api = 13
 scopes = ["image.write", "segments.write"]
 description = "Vectorised entries with numpy."

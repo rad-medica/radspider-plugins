@@ -3,7 +3,7 @@
 # (see requirements.txt): the machine needs git and a C compiler.
 id = "org.radspider.radiomics"
 name = "Radiomics (pyradiomics)"
-version = "2.0.0"
+version = "3.0.0"
 api = 13
 scopes = ["segments.read"]
 icon = "chart-scatter"
