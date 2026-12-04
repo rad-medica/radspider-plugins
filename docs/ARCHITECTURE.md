@@ -5,7 +5,8 @@
 - What this repository relies on from radspider; radspider's `docs/PLUGINS.md` wins on disagreement.
 - One folder per plugin at the repository root; the folder name is the plugin id.
 - Each plugin gets its own venv and runs in a separate process through the host-provided `rp` SDK.
-- Entry kinds: `synth_node`, `segmentation`, `tool`, `controller` (api 10); manifest and module must declare the same names.
+- `api = 13`, the only one radspider runs. Entry kinds: `synth_node`, `segmentation`, `tool`, `panel`, `controller`, plus `theme` files; manifest and module must declare the same names.
+- A plugin gets only what its `scopes` ask for and the user grants.
 
 What this repository relies on from radspider. The authority is `docs/PLUGINS.md` in the radspider repository; if the two disagree, radspider wins and this file is the bug.
 
@@ -14,7 +15,7 @@ What this repository relies on from radspider. The authority is `docs/PLUGINS.md
 ```
 radspider-plugins/
 ├── org.radspider.<name>/      one folder per plugin; the folder name IS the plugin id
-│   ├── plugin.toml            manifest: id, name, version, api, entries, params
+│   ├── plugin.toml            manifest: id, name, version, api, scopes, settings, entries
 │   ├── plugin.py              module (or the file named by `module = "…"`)
 │   └── requirements.txt       optional; installed into the plugin's own venv
 ├── docs/                      this documentation
@@ -39,12 +40,26 @@ The plugin folders sit at the repository root because radspider's integration te
 | `[[synth_node]]` | `@rp.synth_node("name")` | `volume`, `ctx` | new voxel values (series builder node) |
 | `[[segmentation]]` | `@rp.segmentation("name")` | `volume`, `ctx` | `(labels, names)` |
 | `[[tool]]` | `@rp.tool("name")` | `volume`, `ctx` | `rp.Result(table=…, …)` |
+| `[[panel]]` | `@rp.panel("name")` | `volume`, `ctx` | `rp.Result(windows=[…])`: a dockable widget of the viewer |
+| `[[controller]]` | `@rp.controller("name")` | `ctl` | nothing: it runs from *Start* to *Stop* |
+| `[[theme]]` | none | — | a theme file (`name`, `file`) |
 
 - `ctx.params` holds the values of the manifest `params` (`name`, optional `label`, `default`, `min`, `max`).
 - `ctx.progress(fraction, message)` reports progress; cancel is cooperative.
 - `volume` exposes `values`, `dims`, `spacing`, `origin`, `row`, `col`, `normal`, `unit`, `numpy()`.
-- API level: 1 = the three kinds; 2 = + reading and editing ROIs and segments, interactive windows; 3 = + `second_volume` tools (`ctx.other`); 4 = native executables (`command`); 5 = the stack, tags, more series, series on any grid, typed parameters; 6 = icons, translations (`lang/<tag>.toml`, `rp.tr` / `rp.trc` / `rp.trn`), several windows per tool run (`rp.Window`, rows, sections, tabs), `window = { reuse, open }`, `input = "image"` on a tool (the one image on screen: radiographs, mammograms, ultrasound), `ctx.image`, `ctx.series`, `volume.rgb()`, and declared tags read from the functional groups of enhanced multi-frame images; 10 = `[[controller]]`, a process from *Start* to *Stop* that drives the viewer (commands, drags, the view, a HUD; protocol 6). radspider's `docs/PLUGINS.md` is the reference.
+- API level: `13`. radspider refuses any other; there is no "lowest level that has it" to choose.
 - The manifest and the module must declare the same entry names. `tools/validate_plugins.py` enforces it.
+
+## Permissions, settings, state
+
+| Thing | Rule |
+|---|---|
+| `scopes = [...]` | Always written, `[]` when `image.read` (always held) is enough. The minimum the code uses: `marks.*` ROIs and markups, `segments.*` segments and labels, `image.write` returned series and node output, `view.write` view requests, meshes, fibres and transforms, `view.read` a controller's context |
+| `ctx.granted` | What is not granted is **absent** from the call (`ctx.rois == []`, `ctx.segments is None`): check before saying "there is none" |
+| Writes | An answer that writes something not granted is refused whole: leave an optional write out, or let the refusal name the scope |
+| `ctx.settings` | The typed `settings = [...]` of the manifest, a page of Settings → Plugins |
+| `ctx.plugin_state` | A free JSON object per plugin (`Result(plugin_state=…)`) |
+| `ctx.state` | A JSON object per plugin and study |
 
 ## Conventions between plugins
 

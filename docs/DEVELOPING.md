@@ -11,14 +11,14 @@
 
 - `org.radspider.examples`: stdlib only, one entry of each kind, 40 lines. Copy it.
 - `org.radspider.numpy-demo`: the same with numpy and a `requirements.txt`.
-- `org.radspider.rust-example`: the same in Rust, a native plugin (`command`, api ≥ 4); its README says how the executables are built and committed.
-- `org.radspider.volume-tools`: two-volume tools (`ctx.other`, api ≥ 3); `rigid_register` is the registration one.
+- `org.radspider.rust-example`: the same in Rust, a native plugin (`command`); its README says how the executables are built and committed.
+- `org.radspider.volume-tools`: two-volume tools (`ctx.other`); `rigid_register` is the registration one.
 - `org.radspider.testkit`: every feature, as a reference for progress, cancel, charts, ROIs, windows.
 
 ## New plugin checklist
 
 1. `cp -r org.radspider.examples org.radspider.<name>` and edit. Folder name = `id`.
-2. `plugin.toml`: `id`, `name`, `version = "1.0.0"`, `api` (lowest that has what you use), `description`, `requirements` if any.
+2. `plugin.toml`: `id`, `name`, `version = "1.0.0"`, `api = 13`, `scopes` (the minimum the code uses, `[]` if only the image; [ARCHITECTURE.md](ARCHITECTURE.md)), `description`, `requirements` if any.
 3. Declare every entry with `name`, `label`, `description` and `params` (each with a `default`; bounds when they mean something).
 4. Register the same names in the module with `@rp.<kind>("name")`.
 5. `requirements.txt`: lower-bound every package (`numpy>=1.26`). Heavy one-time dependencies get a comment saying so. No URLs, options or paths; the one exception is a package with no usable PyPI release, as `name @ git+https://github.com/<owner>/<repo>@<40-hex commit>` with a comment saying why (`SECURITY.md`).
