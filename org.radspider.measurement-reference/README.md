@@ -4,7 +4,7 @@ Plugin id: `org.radspider.measurement-reference`
 
 TL;DR: a searchable guide of radiological measurements in a window of the system (movable to another monitor). Each entry says what is measured,
 how to draw it, the reference values, the source, and shows one picture. Entries are Markdown files: 71 are shipped,
-and the user adds or replaces them in a folder of their own. `api = 13`, Pillow. One tool, `guide`, icon `ruler`.
+and the user adds or replaces them in a folder of their own. Pillow. One tool, `guide`, icon `ruler`.
 
 | Topic | |
 |---|---|
@@ -69,17 +69,23 @@ Head and neck 2, Lower limb 2, Oncology 2, Pelvis 2, Bone density 1, Knee 1, Sho
 | Verified (1.1.0) | Run in radspider (plugin API 11 branch, release build, Windows 11, real CT): the guide opens in a system window of its own with the first entry and its picture, reopens where it was closed, and a second ribbon run brings the minimized window back. Search, picks and the other entries not re-run; no change outside `plugin.toml`. Second monitor not checked (one monitor). |
 | Verified (1.0.0) | **Not run in radspider.** Run outside the viewer with Python 3.13 and Pillow 12.3: (1) through the SDK's own host script (`_radspider_host.py` from radspider `assets/python`, one JSON request on stdin with a 2 × 2 image) three times — first run, a search (`bohler` → *Böhler angle*), a search without matches — each reply read back as JSON with the expected blocks, and the user folder created with its template; (2) `python -m unittest tools.test_measurement_reference` (6 tests, a stand-in for the SDK): every shipped entry has a title, a region, a picture that decodes and a stated picture licence; search order, case and accents; Markdown to tables and labels; a user file replaces a shipped one; the pick stays until a new search; (3) `tools/validate_plugins.py`, `ruff check`. **Not checked:** the radspider host accepting the reply (its Rust-side limits), how labels, tables and pictures look in the window, the ribbon button, `window.reuse`, Windows and macOS paths. Every picture was viewed once at reduced size; licences were read on each Commons file page by a research pass, not re-read afterwards. |
 
-## API 12 (2.0.0)
+## 2.0.0
 
 | | |
 |---|---|
-| API | `api = 12` (was 11): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). No match is an empty state (*No measurement matches*, hint *Try fewer words or region All.*); a missing picture is a warning state card. |
+| Change | No match is an empty state (*No measurement matches*, hint *Try fewer words or region All.*); a missing picture is a warning state card. |
 | Verified (2.0.0) | `tools/test_measurement_reference.py` (stand-in SDK). Not run in radspider. GUI not checked |
 
-## API 13 (3.0.0)
+## 3.0.0
 
 | | |
 |---|---|
-| API | `api = 13` (radspider runs no other) |
 | Scopes | none beyond `image.read`. `image.read` is always held; radspider asks the user for the rest |
 | Verified | Not rerun after the move to API 13 |
+
+## 4.0.0
+
+| | |
+|---|---|
+| Change | Plugin API reset to 1 (`api = 1`). No code change in what runs |
+| Verified | Not rerun after the reset to plugin API 1 |

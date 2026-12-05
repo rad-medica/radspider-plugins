@@ -3,15 +3,15 @@
 # Install: Settings → Modules → Install folder… → this folder.
 id = "org.radspider.testkit"
 name = "Test kit"
-version = "3.0.0"
-api = 13
+version = "4.0.0"
+api = 1
 scopes = ["image.write", "marks.read", "marks.write", "segments.read", "segments.write"]
-description = "Exercises every plugin feature: three kinds, parameters, units, progress, messages, errors, cancel, reading and editing ROIs and segments, an interactive window, icons, translations, several windows per run, every API 12 widget."
+description = "Exercises every plugin feature: three kinds, parameters, units, progress, messages, errors, cancel, reading and editing ROIs and segments, an interactive window, icons, translations, several windows per run, every widget."
 icon = "flask"                 # a Phosphor icon: the entries without an icon of their own take it
 author = "radspider"
 module = "testkit"            # a module name other than the default plugin.py
 requirements = "requirements.txt"
-# API 13: typed settings, a page of Settings → Plugins.
+# Typed settings, a page of Settings → Plugins.
 settings = [
   { name = "sigma", kind = "slider", label = "Sigma", min = 0.5, max = 4.0, step = 0.5, default = 1.0, help = "A number the dashboard shows and widens" },
   { name = "live", kind = "switch", label = "Live update", default = true },
@@ -22,7 +22,7 @@ settings = [
   { name = "token", kind = "secret", label = "Token", section = "Advanced" },
 ]
 
-# API 13: a panel the user docks, and a theme the user picks in Settings → Style → Theme.
+# A panel the user docks, and a theme the user picks in Settings → Style → Theme.
 [[panel]]
 name = "dash"
 label = "Dashboard"
@@ -154,7 +154,7 @@ params = [{ name = "gain", label = "Gain", default = 1.0, min = 0.0, max = 10.0 
 name = "widgets_demo"
 label = "Widgets demo"
 icon = "squares-four"
-description = "One window with every API 12 block and control: columns, grid, cards, spacer, end-aligned row, stat tiles, pills, progress, notes, empty state, switch, segmented control, a primary button and disabled controls with their reason."
+description = "One window with every block and control: columns, grid, cards, spacer, end-aligned row, stat tiles, pills, progress, notes, empty state, switch, segmented control, a primary button and disabled controls with their reason."
 
 [[tool]]
 name = "image_info"

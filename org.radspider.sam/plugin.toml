@@ -4,8 +4,8 @@
 # org.radspider.sam-med3d. See README.md.
 id = "org.radspider.sam"
 name = "SAM"
-version = "3.0.0"
-api = 13
+version = "4.0.0"
+api = 1
 scopes = ["marks.read", "marks.write", "segments.read", "segments.write"]
 icon = "magic-wand"
 description = "Click-prompted segmentation: SAM ViT-B (ONNX) on single slices with slice propagation, SAM-Med3D on a 3D window, and the bidirectional measurement of segments."

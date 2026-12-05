@@ -2,8 +2,8 @@
 # for every modality; on MR a second opinion from the dcm-classifier random forest (ONNX, downloaded on first use).
 id = "org.radspider.series-identifier"
 name = "Series identifier"
-version = "3.0.0"
-api = 13
+version = "4.0.0"
+api = 1
 scopes = []
 icon = "identification-card"
 description = "Says what the series on screen is, its plane or projection, and explains both. Rules over DICOM tags for every modality; dcm-classifier (Apache-2.0) as a second opinion on MR."

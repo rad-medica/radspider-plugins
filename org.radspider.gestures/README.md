@@ -2,9 +2,9 @@
 
 Plugin id: `org.radspider.gestures`
 
-TL;DR: a **controller** (api 13, native Rust): hold an open hand still in front of the webcam for 1 s, then scroll,
+TL;DR: a **controller** (native Rust): hold an open hand still in front of the webcam for 1 s, then scroll,
 window, pan, zoom and change series with hand poses. Frames stay in memory on this computer; the viewer only gets
-commands and a 21-point skeleton (normalised points, never pixels). Needs radspider with plugin API 13.
+commands and a 21-point skeleton (normalised points, never pixels).
 
 | Path | What |
 |---|---|
@@ -73,7 +73,7 @@ cargo build --release --locked
 ```
 
 Copy `target/release/gestures[.exe]` to `bin/<os>-<arch>/` (built by hand: there is no CI). The SDK comes from a
-radspider checkout beside this repository (`../radspider`) that speaks API 13.
+radspider checkout beside this repository (`../radspider`) that speaks plugin API 1.
 
 | Target | How the shipped executable was built |
 |---|---|
@@ -104,17 +104,22 @@ prints the protocol 6 messages a landmark file gives (one JSON line each), with 
 | Windows build | `bin/windows-x86_64/gestures.exe` built on Windows 11 with MSVC, static CRT; no Visual C++ runtime DLL among its imports. Only `--replay` run |
 | Not run | A real camera, a real hand, the GUI (HUD, consent, Settings), the Windows executable with a camera or under the host, macOS (no executable: it must be built on a Mac) |
 
-## API 12 (2.0.0)
+## 2.0.0
 
 | | |
 |---|---|
-| API | `api = 12` (was 10): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). No code change. |
 | Verified (2.0.0) | `tools/validate_plugins.py` (manifest). Not rerun after the bump; the executables in `bin/` are unchanged (the manifest is not built into them). GUI not checked |
 
-## API 13 (3.0.0)
+## 3.0.0
 
 | | |
 |---|---|
-| API | `api = 13` (radspider runs no other) |
 | Scopes | `view.read`, `view.write`. `image.read` is always held; radspider asks the user for the rest |
 | Verified | Both executables rebuilt against the SDK of radspider `ui-architecture` (`ba10aa7`); `--replay tests/replay.jsonl` prints the same 156 lines, byte for byte, as the executable it replaces (Windows and Linux). radspider's host accepts the manifest. The rows of "Verified" above were run with earlier executables and were not rerun: `cargo test`, models, speed, the controller under the host, a camera, the GUI |
+
+## 4.0.0
+
+| | |
+|---|---|
+| Change | Plugin API reset to 1 (`api = 1`). No code change in what runs |
+| Verified | Not rerun after the reset to plugin API 1 |

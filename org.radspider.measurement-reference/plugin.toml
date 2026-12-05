@@ -1,7 +1,7 @@
 id = "org.radspider.measurement-reference"
 name = "Measurement reference"
-version = "3.0.0"
-api = 13
+version = "4.0.0"
+api = 1
 scopes = []
 description = "A searchable guide of radiological measurements: how each is drawn, normal values, a reference picture. Entries are Markdown files you can edit or add."
 icon = "ruler"

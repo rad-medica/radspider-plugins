@@ -1,4 +1,4 @@
-# Theme Ocean of the test kit: the built-in Dark under another name. A plugin theme (API 13, `[[theme]]`)
+# Theme Ocean of the test kit: the built-in Dark under another name. A plugin theme (`[[theme]]`)
 # has a colour for every role, as the built-in ones (docs/PLUGINS.md, "Themes").
 id = "ocean"
 name = "Ocean"

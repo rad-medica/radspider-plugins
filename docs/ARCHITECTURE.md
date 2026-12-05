@@ -5,7 +5,7 @@
 - What this repository relies on from radspider; radspider's `docs/PLUGINS.md` wins on disagreement.
 - One folder per plugin at the repository root; the folder name is the plugin id.
 - Each plugin gets its own venv and runs in a separate process through the host-provided `rp` SDK.
-- `api = 13`, the only one radspider runs. Entry kinds: `synth_node`, `segmentation`, `tool`, `panel`, `controller`, plus `theme` files; manifest and module must declare the same names.
+- `api = 1`, the only one radspider runs. Entry kinds: `synth_node`, `segmentation`, `tool`, `panel`, `controller`, plus `theme` files; manifest and module must declare the same names.
 - A plugin gets only what its `scopes` ask for and the user grants.
 
 What this repository relies on from radspider. The authority is `docs/PLUGINS.md` in the radspider repository; if the two disagree, radspider wins and this file is the bug.
@@ -47,7 +47,7 @@ The plugin folders sit at the repository root because radspider's integration te
 - `ctx.params` holds the values of the manifest `params` (`name`, optional `label`, `default`, `min`, `max`).
 - `ctx.progress(fraction, message)` reports progress; cancel is cooperative.
 - `volume` exposes `values`, `dims`, `spacing`, `origin`, `row`, `col`, `normal`, `unit`, `numpy()`.
-- API level: `13`. radspider refuses any other; there is no "lowest level that has it" to choose.
+- API level: `1`. radspider refuses any other; there is no "lowest level that has it" to choose.
 - The manifest and the module must declare the same entry names. `tools/validate_plugins.py` enforces it.
 
 ## Permissions, settings, state

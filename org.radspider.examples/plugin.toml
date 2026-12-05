@@ -1,8 +1,8 @@
 # Example plugin: pure standard library, no requirements. Copy this folder to start your own.
 id = "org.radspider.examples"
 name = "Examples"
-version = "3.0.0"
-api = 13
+version = "4.0.0"
+api = 1
 scopes = ["image.write", "segments.write"]
 description = "One entry of each kind, standard library only."
 icon = "book-open"

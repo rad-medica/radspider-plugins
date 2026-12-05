@@ -1,5 +1,5 @@
 """TI-RADS structured thyroid report: the user draws nodules on the thyroid and lymph nodes in the neck levels of a
-schematic (api 8 sketch). Nodules are scored with ACR TI-RADS (Tessler et al., JACR 2017), lymph nodes classed with
+schematic (sketch). Nodules are scored with ACR TI-RADS (Tessler et al., JACR 2017), lymph nodes classed with
 ETA 2013, and an optional clinical TNM stage of differentiated thyroid carcinoma follows (AJCC 8th edition).
 
 The viewer holds the marks; each mark's descriptors live in its ``data``. The editor below the schematic shows the

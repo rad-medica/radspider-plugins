@@ -1,5 +1,5 @@
 """Lung-RADS structured lung cancer screening CT report: the user draws nodules or atypical cysts on a frontal lung
-schematic (api 8 sketch); each takes its lobe from where it sits and has its type, behaviour since the prior exam and
+schematic (sketch); each takes its lobe from where it sits and has its type, behaviour since the prior exam and
 mean diameters, the Lung-RADS v2022 category computed from them (or assigned by the reader where the rules give none),
 the 4X and S modifiers, category 0, and the management of the exam.
 

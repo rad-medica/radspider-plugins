@@ -728,7 +728,7 @@ def rigid_register(volume, ctx):
                 evaluations=evaluations, before="%.4f" % before, after="%.4f" % after,
             ),
         ])
-    # q = R (p - c) + c + t as a 4 x 4, fixed -> moving patient mm: radspider moves the fusion layer with it (api 7).
+    # q = R (p - c) + c + t as a 4 x 4, fixed -> moving patient mm: radspider moves the fusion layer with it.
     centre = np.asarray(found["centre"], dtype=np.float64)
     transform = np.eye(4)
     transform[:3, :3] = rotation

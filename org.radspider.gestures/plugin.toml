@@ -2,8 +2,8 @@
 # `cargo build --release --locked` and copy target/release/gestures[.exe] to bin/<os>-<arch>/ (see README.md).
 id = "org.radspider.gestures"
 name = "Gestures"
-version = "3.0.0"
-api = 13
+version = "4.0.0"
+api = 1
 scopes = ["view.read", "view.write"]
 description = "Hands-free: scroll, window, pan, zoom and change series with hand poses in front of the webcam."
 icon = "hand-palm"

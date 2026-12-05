@@ -18,7 +18,7 @@
 ## New plugin checklist
 
 1. `cp -r org.radspider.examples org.radspider.<name>` and edit. Folder name = `id`.
-2. `plugin.toml`: `id`, `name`, `version = "1.0.0"`, `api = 13`, `scopes` (the minimum the code uses, `[]` if only the image; [ARCHITECTURE.md](ARCHITECTURE.md)), `description`, `requirements` if any.
+2. `plugin.toml`: `id`, `name`, `version = "1.0.0"`, `api = 1`, `scopes` (the minimum the code uses, `[]` if only the image; [ARCHITECTURE.md](ARCHITECTURE.md)), `description`, `requirements` if any.
 3. Declare every entry with `name`, `label`, `description` and `params` (each with a `default`; bounds when they mean something).
 4. Register the same names in the module with `@rp.<kind>("name")`.
 5. `requirements.txt`: lower-bound every package (`numpy>=1.26`). Heavy one-time dependencies get a comment saying so. No URLs, options or paths; the one exception is a package with no usable PyPI release, as `name @ git+https://github.com/<owner>/<repo>@<40-hex commit>` with a comment saying why (`SECURITY.md`).
@@ -49,9 +49,9 @@ Every change to a file inside a plugin folder needs a higher `version` and a reg
 - `version` in `plugin.toml` is semver per plugin. Behaviour change that alters results → minor; breaking param or entry rename → major; fix → patch.
 - Raising `api` is a compatibility break for older radspider builds: major bump, say so in `CHANGELOG.md`. When the host gains a new API, every plugin moves to it together.
 
-## Window UI (API 12)
+## Window UI
 
-Use the widgets, not hand-built look-alikes (reference: radspider `docs/PLUGINS.md` → *API 12 blocks and controls*; every one in `org.radspider.testkit` `widgets_demo`).
+Use the widgets, not hand-built look-alikes (reference: radspider `docs/PLUGINS.md` → *Blocks and controls*; every one in `org.radspider.testkit` `widgets_demo`).
 
 | Hand-built | Widget |
 |---|---|

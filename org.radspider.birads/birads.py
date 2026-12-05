@@ -3,7 +3,7 @@ lexicon (mammography, ultrasound, MRI), the reader's assessment category per fin
 management and likelihood of malignancy. BI-RADS has no scoring algorithm: every category is the reader's choice; the
 plugin only applies the ACR hierarchy for the overall assessment and the standard wording.
 
-Findings are drawn on a schematic of both breasts (api 8 sketch); the breast, clock position and retroareolar site come
+Findings are drawn on a schematic of both breasts (sketch); the breast, clock position and retroareolar site come
 from where the mark sits. The viewer holds the marks; each mark's descriptors live in its ``data``, edited through
 controls named <key>_<mark id> that every run writes back into their mark. The report is a two-column table; *Copy
 table* puts it on the clipboard as tab-separated lines."""

@@ -22,7 +22,7 @@ installs torch even if only the 2D entries are used.
 | Differences from OHIF | (1) The slice keeps its aspect ratio and is zero-padded to 1024², as in Meta's pipeline (OHIF squashes it). (2) Input uses SAM's mean / std; feeding plain [0, 1] (what OHIF's `Tensor.fromImage` call appears to send) gave worse masks in the check below. (3) Propagation clips each new mask to the neighbour's mask grown by 6 mm: without it SAM flooded neighbouring organs |
 | Window | SAM sees an 8-bit picture, so *center* / *width* decide what it can separate. Result depends on them (check below: 0.43 with 40/400, 0.93 with 60/350) |
 | Params | *prompt*: *separate* is a checkbox (off) since 1.1.0 (was a number 0 / 1); *propagate*: *segment* (1 to 64) and *slices* (1 to 200) are whole numbers. *center* and *width* stay decimals |
-| API 6 | `api = 6`. Icons (Phosphor): plugin `magic-wand`, *prompt* `cursor-click`, *propagate* `stack-plus`, *bidirectional* `ruler`. Spanish catalog `lang/es.toml` (28 texts with SAM-Med3D's; `lang/template.toml` made with `python -m radspider_plugin template`, SDK on `PYTHONPATH`; regenerate it after changing texts). Error messages (`raise`) are not translated: the protocol has no marked error text |
+| Change | Icons (Phosphor): plugin `magic-wand`, *prompt* `cursor-click`, *propagate* `stack-plus`, *bidirectional* `ruler`. Spanish catalog `lang/es.toml` (28 texts with SAM-Med3D's; `lang/template.toml` made with `python -m radspider_plugin template`, SDK on `PYTHONPATH`; regenerate it after changing texts). Error messages (`raise`) are not translated: the protocol has no marked error text |
 | Limits | 2D only, no memory between slices. 1024² encode on CPU is seconds per slice (CUDA used when onnxruntime has it). Any modality, but the window params are in the series' unit |
 | Verified | Real CT (TotalSegmentator `example_ct.nii.gz`, 3 mm, 122×101 slices; MONAI whole-body liver as reference, not a manual mask). *prompt*: one click, Dice 0.93 (60/350) and 0.85 with an extra exclude click; 0.43 with window 40/400. *propagate*: liver from 3 slices, 6 slices each way, Dice 0.50 → 0.87 near the seed, 0.68-0.76 further away, and over-segments. *bidirectional*: checked on synthetic masks (anisotropic spacing) and on that liver (230 × 118 mm). Not run through the viewer GUI. 3 mm slices are about the worst case for SAM; thin-slice, high-resolution CT was not tried. Run as `org.radspider.sam-slices` 1.1.0; not rerun after the merge into `org.radspider.sam` (module moved unchanged) |
 
@@ -42,18 +42,23 @@ Put **Probe** measurements on the object (MPR open on the series), run *SAM-Med3
 | Weights licence | Check the checkpoint's terms on its Hugging Face page before shipping it inside a product |
 | Verified | Real turbo checkpoint, CPU, synthetic sphere (anisotropic 1.5 × 1.5 × 2 mm, off-centre click): Dice 0.97, centroid within 0.03 voxel. Not run on a real CT/MR, not run through the viewer GUI. Run as `org.radspider.sam-med3d` 1.1.0; not rerun after the merge (module moved unchanged) |
 
-## API 12 (2.0.0)
+## 2.0.0
 
 | | |
 |---|---|
-| API | `api = 12` (was 6): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). No code change. |
 | Verified (2.0.0) | `tools/validate_plugins.py` (manifest). Not rerun after the bump. GUI not checked |
 
-## API 13 (3.0.0)
+## 3.0.0
 
 | | |
 |---|---|
-| API | `api = 13` (radspider runs no other) |
 | Scopes | `marks.read`, `marks.write`, `segments.read`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
 | Not granted | A missing read scope is named in the error. *bidirectional* without `marks.write` gives the table, no measurements |
 | Verified | radspider `ui-architecture` (`ba10aa7`): its `*_example_manifest_is_valid` test passes. Entries not rerun after the move to API 13 |
+
+## 4.0.0
+
+| | |
+|---|---|
+| Change | Plugin API reset to 1 (`api = 1`). No code change in what runs |
+| Verified | Not rerun after the reset to plugin API 1 |

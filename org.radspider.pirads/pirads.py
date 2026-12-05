@@ -1,5 +1,5 @@
 """PI-RADS structured prostate MRI report: prostate volume (ellipsoid) and PSA density, lesions drawn on an axial
-sector map of base, midgland and apex (api 8 sketch) with their size and T2W / DWI / DCE scores, the PI-RADS v2.1
+sector map of base, midgland and apex (sketch) with their size and T2W / DWI / DCE scores, the PI-RADS v2.1
 assessment category computed per lesion (dominant sequence by zone), local staging findings and the overall category.
 
 The viewer holds the marks; each lesion's descriptors live in its mark's ``data``, and its side, level and sector come

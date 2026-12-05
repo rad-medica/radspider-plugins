@@ -46,11 +46,11 @@ A limit belongs to the class above it (`lower <= HU < upper`). Source of the def
 | Licence | Plugin: own code. Upstream LungCTAnalyzer: **Apache-2.0** (`LICENSE` in its repository); used here for behaviour, names and default limits only, no source copied. numpy, scipy: BSD-3-Clause, from pip |
 | Verified | **Synthetic volumes only, entries called through the SDK's request handler (`radspider_plugin._handle`) in a plain Python 3.13 venv (numpy 2.5.4, scipy 1.18.1) outside the viewer. Not run in radspider, not on real CT, not compared with 3D Slicer's output.** Phantom: 160 × 120 × 80 voxels of 1 × 1 × 2 mm, body ellipsoid at 40 HU, two ellipsoid lungs at −850 HU (111 049 and 89 913 voxels) with box patches at −980, −600, −200 and +50 HU of known voxel counts, a −1000 HU trachea cylinder (6 895 voxels) joined to both lungs by a bar. *analyze* with segments `Right lung` / `left lung mask`: voxel count of each of the 10 labels equals the known counts, every table cell (ml, %, AF-Q) of the three rows equals the hand-computed value to the rounding, bars equal the counts, decoy segments `Emphysema right` and `Healthy lungs` ignored. Re-runs with controls: moved limit, emphysema as affected, segments only on first run and button, limits forced into rising order. Lobe segments with TotalSegmentator names, one lung only, one `Lungs` segment split in two. *lungs* without closing and smoothing: trachea = the cylinder exactly, lungs = all other enclosed air, each ellipsoid wholly on its side, nothing outside the body; same result with slices reversed, columns mirrored, no placement; lungs joined by a thin bridge still split; a volume without air raises the "No lungs found" error. *lungs* with defaults: Dice 0.995 and 0.995 against the ellipsoids, the −200 and +50 HU patches filled. *analyze* without segments: table equals the HU classes inside those masks, total within 3 % of the phantom. Every entry refuses `SUVbw` and no unit |
 
-## API 6 (1.1.0)
+## 1.1.0
 
 | Item | |
 |---|---|
-| API | `api = 6` (was 2): icons, Spanish catalog. Algorithms and outputs are those of 1.0.0 |
+| Change | Icons, Spanish catalog. Algorithms and outputs are those of 1.0.0 |
 | Icons | Plugin and *lungs*: `wind`. *analyze*: `chart-bar` |
 | Parameters | `trachea` (0 / 1) is now a `bool` (default on). The limits and the two millimetre values stay numbers |
 | Translations | `lang/es.toml` (52 texts in 1.1.0; 79 with the density entries since 1.2.0): manifest, progress messages, table headers and row labels (*Total lungs*, *Right lung*, *Left lung*), chart titles, axis labels and series names, the window's controls, the result message. Not marked, on purpose: the names of the segments it creates and the names of the series' own segments (study data), error texts. `lang/template.toml`: `python -m radspider_plugin template org.radspider.lung-ct-analyzer` |
@@ -96,18 +96,24 @@ steps); upstream has no explicit thresholds for the classes.
 | Licence | Plugin: own code. Upstream DensityLungSegmentation: **Apache-2.0** (`LICENSE` and README in its repository; no `NOTICE` file). No upstream source is copied; the 15 mixture parameters are taken from its Apache-2.0 model file, credited here and in `lung_density.py`. numpy, scipy: BSD-3-Clause, from pip |
 | Verified | **Synthetic volumes only, entries called through the SDK's request handler (`radspider_plugin._handle`) in a plain Python 3.13 venv (numpy 2.5.4, scipy 1.18.1) outside the viewer. Not run in radspider, not on real CT, not compared with 3D Slicer's output.** Phantom: 260 × 200 × 100 voxels of 0.8 × 0.8 × 2 mm, body ellipsoid at 40 HU in −1000 HU air, two ellipsoid lungs at −850 HU (over 500 000 voxels each) with box patches at −980, −600, −300 and 0 HU and one isolated −300 HU voxel. *gmm* with defaults: inside the lungs the voxel count of classes 1, 3, 4, 5 equals the known patch counts (4000, 7500, 2561, 1152) and every patch voxel has its class; class 2 is all other lung voxels except 276 at the ellipsoids' tips that the opening removes (checked to be exactly such voxels); nothing outside the body is labelled; the closed mask adds 66 435 voxels of 40 HU tissue between the lungs, all class 5. *gmm_averaged*: the isolated voxel becomes class 2, patch cores keep their class. *volumes*: table cells, bars and segments equal those label volumes, mean HU of the patches as built. Small phantom (160 × 120 × 80): refused at 500 000 voxels with the hint, segmented at 20 000. Mixture classification compared with scikit-learn's `GaussianMixture.predict` (model rebuilt from the constants, not unpickled) on 216 000 values from −1000 to 3000 HU: identical; the variances agree with the `precisions_cholesky_` stored in the file. Every entry refuses `SUVbw` and no unit. Run as `org.radspider.density-lung-segmentation` 1.1.0; not rerun after the merge into this plugin (module moved unchanged but for the registrations) |
 
-## API 12 (2.0.0)
+## 2.0.0
 
 | | |
 |---|---|
-| API | `api = 12` (was 6): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). *Count emphysema as affected* is a switch. |
+| Change | *Count emphysema as affected* is a switch. |
 | Verified (2.0.0) | `ruff check`, `tools/validate_plugins.py`. Not rerun. GUI not checked |
 
-## API 13 (3.0.0)
+## 3.0.0
 
 | | |
 |---|---|
-| API | `api = 13` (radspider runs no other) |
 | Scopes | `segments.read`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
 | Not granted | Without `segments.read` *analyze* thresholds its own lung masks and says why. Without `segments.write` the tools give tables only; *Add segments* is refused by radspider with the scope's name |
 | Verified | Not rerun after the move to API 13 |
+
+## 4.0.0
+
+| | |
+|---|---|
+| Change | Plugin API reset to 1 (`api = 1`). No code change in what runs |
+| Verified | Not rerun after the reset to plugin API 1 |

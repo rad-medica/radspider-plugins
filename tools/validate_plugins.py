@@ -3,7 +3,7 @@
 
 Checks, per ``org.radspider.*`` folder:
 
-* ``plugin.toml`` parses, folder name equals ``id``, ``version`` is semver, ``api`` is 13 (the only one radspider
+* ``plugin.toml`` parses, folder name equals ``id``, ``version`` is semver, ``api`` is 1 (the only one radspider
   runs);
 * ``scopes`` is present (``[]`` = ``image.read`` only) and lists known scope names once each; ``app = true`` is not
   used (``app.read`` is a scope);
@@ -35,7 +35,7 @@ import sys
 import tomllib
 from pathlib import Path
 
-API = 13  # the only plugin API radspider runs
+API = 1  # the only plugin API radspider runs
 KINDS = ("synth_node", "segmentation", "tool", "panel", "controller")
 SCOPES = {  # radspider src/grants.rs
     "app.read", "image.read", "image.write", "view.read", "view.write", "session.read", "session.write",

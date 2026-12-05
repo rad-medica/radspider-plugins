@@ -375,7 +375,7 @@ def explorer(volume, ctx):
     )
 
 
-# ------------------------------------------------------------------ API 6: several windows, marked texts
+# ------------------------------------------------------------------ Several windows, marked texts
 
 
 @rp.tool("windows_demo")
@@ -440,7 +440,7 @@ def windows_demo(volume, ctx):
     return rp.Result(windows=[main, residuals, log], volumes=volumes)
 
 
-# ------------------------------------------------------------------ API 13: a panel
+# ------------------------------------------------------------------ A panel
 
 
 @rp.panel("dash")
@@ -464,7 +464,7 @@ def dash(volume, ctx):
     return rp.Result(windows=[main], settings=write, plugin_state={**ctx.plugin_state, "runs": runs})
 
 
-# ------------------------------------------------------------------ API 12: widgets
+# ------------------------------------------------------------------ Widgets
 
 
 _ROLES = ["info", "ok", "warn", "error", "accent", "muted"]
@@ -472,7 +472,7 @@ _ROLES = ["info", "ok", "warn", "error", "accent", "muted"]
 
 @rp.tool("widgets_demo")
 def widgets_demo(volume, ctx):
-    """One window with every API 12 block and control, to check them by eye: columns, a grid of stat tiles, cards
+    """One window with every block and control, to check them by eye: columns, a grid of stat tiles, cards
     (title, note, icon, actions), a row with a spacer and a row aligned to the end, pills and notes in every role,
     progress (known and unknown length), an empty state with its action, a switch, a segmented control, the
     window's one primary button and a disabled control with its reason. *Empty state* on shows only the empty state;
@@ -502,7 +502,7 @@ def widgets_demo(volume, ctx):
     ]
     fraction = min(step, 10) / 10.0
     blocks = [
-        rp.Row([rp.Label("Widgets demo"), rp.Pill("API 12", "accent"), rp.Spacer(), switch]),
+        rp.Row([rp.Label("Widgets demo"), rp.Pill("v1", "accent"), rp.Spacer(), switch]),
         rp.Grid(4, tiles),
         rp.Columns([
             (2, [rp.Card([
@@ -527,7 +527,7 @@ def widgets_demo(volume, ctx):
     return rp.Result(windows=[rp.Window("main", "Widgets demo", blocks, size=(640, 760), icon="squares-four")])
 
 
-# ------------------------------------------------------------------ API 6: image tools
+# ------------------------------------------------------------------ Image tools
 
 
 def _show(value):

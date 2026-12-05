@@ -1,4 +1,4 @@
-//! Gestures: a controller (api 10) that drives the viewer with hand poses seen by the webcam.
+//! Gestures: a controller that drives the viewer with hand poses seen by the webcam.
 //! `gestures --replay <landmarks.jsonl>` prints the messages a recorded landmark file gives, with no camera and no host.
 
 mod core;

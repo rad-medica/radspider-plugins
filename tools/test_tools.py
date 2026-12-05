@@ -182,7 +182,7 @@ def check(manifest: str, kind: str = "tool", files: dict[str, str] | None = None
         return validate_plugins.check_plugin(root, plugin, "`org.radspider.t`\n")
 
 
-def entry(extra: str = "", kind: str = "tool", top: str = "api = 13\nscopes = []") -> str:
+def entry(extra: str = "", kind: str = "tool", top: str = "api = 1\nscopes = []") -> str:
     return f'{top}\n[[{kind}]]\nname = "e"\nlabel = "E"\n{extra}\n'
 
 
@@ -190,16 +190,16 @@ class ManifestRules(unittest.TestCase):
     def assert_error(self, errors: list[str], text: str) -> None:
         self.assertTrue(any(text in e for e in errors), (text, errors))
 
-    def test_only_api_13(self):
+    def test_only_api_1(self):
         self.assertEqual(check(entry()), [])
         for api in (6, 12, 14):
-            self.assert_error(check(entry(top=f"api = {api}\nscopes = []")), "api must be 13")
+            self.assert_error(check(entry(top=f"api = {api}\nscopes = []")), "api must be 1")
 
     def test_scopes_are_required_known_and_unique(self):
-        self.assert_error(check(entry(top="api = 13")), "scopes must be a list")
-        self.assertEqual(check(entry(top='api = 13\nscopes = ["marks.read", "app.read"]')), [])
-        self.assert_error(check(entry(top='api = 13\nscopes = ["marks.erase"]')), "unknown scope")
-        self.assert_error(check(entry(top='api = 13\nscopes = ["marks.read", "marks.read"]')), "listed twice")
+        self.assert_error(check(entry(top="api = 1")), "scopes must be a list")
+        self.assertEqual(check(entry(top='api = 1\nscopes = ["marks.read", "app.read"]')), [])
+        self.assert_error(check(entry(top='api = 1\nscopes = ["marks.erase"]')), "unknown scope")
+        self.assert_error(check(entry(top='api = 1\nscopes = ["marks.read", "marks.read"]')), "listed twice")
 
     def test_app_is_a_scope(self):
         self.assert_error(check(entry("app = true")), "app.read")
@@ -215,7 +215,7 @@ class ManifestRules(unittest.TestCase):
         self.assert_error(check(manifest), "not a .toml file inside")
 
     def test_settings(self):
-        good = 'api = 13\nscopes = []\nsettings = [{ name = "a", kind = "switch" }]'
+        good = 'api = 1\nscopes = []\nsettings = [{ name = "a", kind = "switch" }]'
         self.assertEqual(check(entry(top=good)), [])
         self.assert_error(check(entry(top=good.replace("switch", "toggle"))), "unknown kind")
 
@@ -238,7 +238,7 @@ class NativePlugin(unittest.TestCase):
             plugin = root / "org.radspider.t"
             (plugin / "src").mkdir(parents=True)
             (plugin / "plugin.toml").write_text(
-                'id = "org.radspider.t"\nname = "T"\nversion = "1.0.0"\napi = 13\nscopes = []\ndescription = "d"\n'
+                'id = "org.radspider.t"\nname = "T"\nversion = "1.0.0"\napi = 1\nscopes = []\ndescription = "d"\n'
                 f'command = "demo"\n{extra}\n[[tool]]\nname = "e"\nlabel = "E"\n',
                 encoding="utf-8",
             )

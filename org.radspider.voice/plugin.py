@@ -1,4 +1,4 @@
-"""Voice: viewer commands spoken into the microphone, recognised offline by Vosk (api 10 controller), and the window
+"""Voice: viewer commands spoken into the microphone, recognised offline by Vosk (controller), and the window
 that downloads its two models."""
 
 import json

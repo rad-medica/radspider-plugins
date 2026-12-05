@@ -1,8 +1,8 @@
 # Lung-RADS structured lung cancer screening report: nodule and cyst categories of Lung-RADS v2022, modifiers.
 id = "org.radspider.lungrads"
 name = "Lung-RADS report"
-version = "4.0.0"
-api = 13
+version = "5.0.0"
+api = 1
 scopes = []
 icon = "clipboard-text"
 description = "Structured lung cancer screening CT report: nodules or atypical cysts drawn on a lung schematic (lobe from where they sit), with type, behaviour and mean diameters, the Lung-RADS v2022 category of each (computed, or assigned where the rules give none), 4X and S modifiers, category 0 and management. Not a medical device."

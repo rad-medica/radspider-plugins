@@ -6,7 +6,7 @@ TL;DR: automatic and hybrid interactive measurements on 2D skeletal radiographs 
 `numpy` and `scipy`: spine (Cobb angle, coronal/sagittal balance, vertebral wedging), full-leg alignment (HKA, MAD,
 mLDFA, MPTA, JLCA, limb lengths and discrepancy), AP hip/pelvis (Wiberg LCEA, Tönnis acetabular index, neck-shaft CCD
 angle, pelvic obliquity), diaphyseal cortical morphometry (Barnett-Nordin index, corticomedullary ratio) and extremity
-goniometry (Foot AP, Foot Lateral, Hand/Wrist AP), plus a 3D/2D bone silhouette segmentation. `api = 12` (2.0.0; 6 since 1.1.0): plugin icon `bone`, one icon per entry, Spanish catalog `lang/es.toml`. **Research use
+goniometry (Foot AP, Foot Lateral, Hand/Wrist AP), plus a 3D/2D bone silhouette segmentation. Plugin icon `bone`, one icon per entry, Spanish catalog `lang/es.toml`. **Research use
 only: not clinically evaluated.**
 
 | Entry | Kind | Does |
@@ -96,7 +96,7 @@ only: not clinically evaluated.**
 | Verified (1.1.0) | **1.1.0 (API 6), not run on real data and not run in the viewer.** Python 3.13 with numpy and scipy from another plugin's venv, the SDK from radspider `assets/python`: every entry ran on synthetic images or volumes and its reply was built with the SDK's own reply code (marked texts, controls, charts, pictures, ROIs, edits) without an exception; `lang/template.toml` regenerates byte-identical; `lang/es.toml` has exactly the template's keys; `python -I tools/validate_plugins.py`; `ruff check`; radspider `radspider-check --plugin-template` parsed the manifest. Measured numbers were not compared with 1.0.0 on real data; `tests/plugins.rs` does not load this plugin. |
 | Verified (1.2.0) | **1.2.0: progress reports only, measurements untouched.** The five tools report *Bone mask* (0.05), *Measuring* (0.35–0.4, once per side for `lower_limb` / `hip_pelvis`) and *Drawing the preview* (0.85; `foot_hand` draws while measuring, so it stops at *Measuring*), shown by radspider as the run's bar. Run outside the viewer with the SDK from radspider `assets/python` and numpy / scipy from another plugin's venv, on synthetic radiographs of 900 × 1600 to 1400 × 3000 px: every tool returned a `Result` and sent those steps in order; runs took 0.6–2.3 s. `lang/template.toml` regenerated (3 new messages), `lang/es.toml` has exactly its keys; validator, `ruff check`, `marketplace.py check`, tool tests green. **Not run in the viewer**, not on real radiographs |
 
-## API 6 (1.1.0)
+## 1.1.0
 
 | | |
 |---|---|
@@ -106,18 +106,24 @@ only: not clinically evaluated.**
 | Retyped parameters | `foot_hand.view_mode`: `choice` (was 0 auto, 1 foot AP, 2 foot lat, 3 hand AP). The others are measured quantities and stay `number` |
 | Not translated | The text of the stamped ROIs (study data) and of a raised error (an exception carries a plain string). In a message that names a limb alignment (*Lower limb*), the alignment word stays English |
 
-## API 12 (2.0.0)
+## 2.0.0
 
 | | |
 |---|---|
-| API | `api = 12` (was 6): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). *Override endplates with 2 drawn lines when present* is a switch. |
+| Change | *Override endplates with 2 drawn lines when present* is a switch. |
 | Verified (2.0.0) | `ruff check`, `tools/validate_plugins.py`. Not rerun. GUI not checked |
 
-## API 13 (3.0.0)
+## 3.0.0
 
 | | |
 |---|---|
-| API | `api = 13` (radspider runs no other) |
 | Scopes | `marks.read`, `marks.write`, `segments.read`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
 | Not granted | Without `marks.write` a first run only reports; *Stamp ROIs* is then refused by radspider with the scope's name. Without `marks.read` / `segments.read` the automatic detection runs |
 | Verified | Not rerun after the move to API 13 |
+
+## 4.0.0
+
+| | |
+|---|---|
+| Change | Plugin API reset to 1 (`api = 1`). No code change in what runs |
+| Verified | Not rerun after the reset to plugin API 1 |

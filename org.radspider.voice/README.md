@@ -2,9 +2,9 @@
 
 Plugin id: `org.radspider.voice`
 
-TL;DR: a **controller** (api 13, Python): hold **F9**, say a command (*siguiente cinco*, *ventana pulmón*, *más
+TL;DR: a **controller** (Python): hold **F9**, say a command (*siguiente cinco*, *ventana pulmón*, *más
 ancho*), release. Vosk recognises it offline against a fixed grammar; nothing is recorded or sent. Spanish and English.
-A *Voice models* window downloads the two models. Needs radspider with plugin API 13.
+A *Voice models* window downloads the two models.
 
 | Path | What |
 |---|---|
@@ -83,17 +83,23 @@ prints one JSON line per utterance: the text and the command it maps to.
 | Host | radspider `plugin-api-10` (`17b0e5b`), a temporary test (not committed) on its `tests/plugins.rs` helpers: `Registry::install` accepts the manifest (controller `voice`, tool `models`); `prepare` pip-installs the requirements into the plugin venv; `Controller::start`: `hello`, *Loading the model*, *Ready*, HUD *Hold F9 and speak*; a `talk` down then reports *Microphone unavailable (PortAudio library not found)* as an `error` (no audio device here) and the controller stays running |
 | Not run | A real microphone and voice, the GUI (F9 trigger, HUD, confirm card, *Voice models* window, consent), Windows and macOS |
 
-## API 12 (2.0.0)
+## 2.0.0
 
 | | |
 |---|---|
-| API | `api = 12` (was 10): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). *Voice models*: model state as a pill (*Ready* ok, *Not downloaded* muted) with the button pushed to the right edge (spacer); the result of a download or delete as a state card. |
+| Change | *Voice models*: model state as a pill (*Ready* ok, *Not downloaded* muted) with the button pushed to the right edge (spacer); the result of a download or delete as a state card. |
 | Verified (2.0.0) | The *Voice models* window built with the real SDK of radspider `claude/happy-goldberg-sc4uae` (API 12) with a stand-in `voice_core` (one model ready, one not, after a delete), serialisable as JSON. Not run in radspider. GUI not checked |
 
-## API 13 (3.0.0)
+## 3.0.0
 
 | | |
 |---|---|
-| API | `api = 13` (radspider runs no other) |
 | Scopes | `view.read`, `view.write`, `marks.write`. `image.read` is always held; radspider asks the user for the rest |
 | Verified | Not rerun after the move to API 13 |
+
+## 4.0.0
+
+| | |
+|---|---|
+| Change | Plugin API reset to 1 (`api = 1`). No code change in what runs |
+| Verified | Not rerun after the reset to plugin API 1 |

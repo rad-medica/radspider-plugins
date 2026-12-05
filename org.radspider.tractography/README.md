@@ -4,7 +4,7 @@ Plugin id: `org.radspider.tractography`
 
 TL;DR: one tool, *DTI tractography*, on a diffusion series: a diffusion tensor per voxel, deterministic streamlines
 drawn as fibres in the 3D view (coloured by direction: red x, green y, blue z), and an FA map as a new series.
-Needs radspider with plugin API 13.
+
 
 | Entry | Kind | Does |
 |---|---|---|
@@ -58,18 +58,23 @@ TL;DR: each step of the pipeline follows a published method. The defaults for th
 | Brain mask at 10 % of the 99th percentile of S0 | Own heuristic, not validated |
 | FA value checked against an analytic value | Only on the synthetic phantom of the "Verified" row (0.799 against 0.80) |
 
-## API 12 (2.0.0)
+## 2.0.0
 
 | | |
 |---|---|
-| API | `api = 12` (was 7): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). No code change. |
 | Verified (2.0.0) | `tools/validate_plugins.py` (manifest). Not rerun after the bump. GUI not checked |
 
-## API 13 (3.0.0)
+## 3.0.0
 
 | | |
 |---|---|
-| API | `api = 13` (radspider runs no other) |
 | Scopes | `image.write`, `segments.read`, `view.write`. `image.read` is always held; radspider asks the user for the rest |
 | Not granted | Without `view.write` no fibres, without `image.write` no FA series; a seed segment needs `segments.read` |
 | Verified | Not rerun after the move to API 13 |
+
+## 4.0.0
+
+| | |
+|---|---|
+| Change | Plugin API reset to 1 (`api = 1`). No code change in what runs |
+| Verified | Not rerun after the reset to plugin API 1 |

@@ -8,11 +8,11 @@ TL;DR: one plugin exercising every plugin feature, so a radspider change can be 
 |---|---|
 | Series builder nodes (4) | `scale_offset`, `normalize`, `smooth`, `checkerboard` |
 | Segmentations (4) | `bands` (progress per slice), `largest_island`, `outside_segments` (reads existing segments), `nothing` (empty result) |
-| Panel (1) | `dash` (API 13) |
-| Theme (1) | `ocean` (API 13) |
-| Tools (10) | `summary`, `report` (chart, picture, ROIs, segment), `histogram` (`button = false`), `slow` (cancel), `fail` (error path), `study` (reads and edits ROIs and segments), `explorer` (interactive window), `windows_demo` (API 6: several windows), `image_info` (API 6: runs on the one image on screen), `widgets_demo` (API 12: every block and control in one window) |
+| Panel (1) | `dash` |
+| Theme (1) | `ocean` |
+| Tools (10) | `summary`, `report` (chart, picture, ROIs, segment), `histogram` (`button = false`), `slow` (cancel), `fail` (error path), `study` (reads and edits ROIs and segments), `explorer` (interactive window), `windows_demo` (several windows), `image_info` (runs on the one image on screen), `widgets_demo` (every block and control in one window) |
 
-## API 6 (1.2.0)
+## 1.2.0
 
 | Feature | Where |
 |---|---|
@@ -55,18 +55,17 @@ A value the host did not give shows as `none`. The labels are marked texts with 
 | Used by | radspider `tests/plugins.rs` (needs `RADSPIDER_PLUGIN_PIP=1` for numpy) |
 | Rule | Adding a plugin feature to radspider means adding an entry here that uses it |
 
-## API 12 (2.0.0)
+## 2.0.0
 
 | | |
 |---|---|
-| API | `api = 12` (was 6): needs radspider with plugin API 12 (rad-medica/radspider#15); an older viewer refuses the plugin (`api 12 is not supported`). New tool `widgets_demo`: one window with every API 12 block and control (columns, grid, cards with actions, spacer, end-aligned row, stat tiles, pills in every role, progress known and unknown, notes, empty state with its action, switch, segmented, a primary button, disabled controls with their reason). |
+| Change | New tool `widgets_demo`: one window with every block and control (columns, grid, cards with actions, spacer, end-aligned row, stat tiles, pills in every role, progress known and unknown, notes, empty state with its action, switch, segmented, a primary button, disabled controls with their reason). |
 | Verified (2.0.0) | Built with the real SDK of radspider `claude/happy-goldberg-sc4uae` (API 12, b845de6) on a 10³ synthetic volume in four states (first run, *Step*, *Empty state* on, *Fill*): every block and control kind present, serialisable as JSON; `lang/es.toml` keys equal to `lang/template.toml`. Not run in radspider: its host could not be built here (a private git dependency was not reachable). GUI not checked |
 
-## API 13 (3.0.0)
+## 3.0.0
 
 | | |
 |---|---|
-| API | `api = 13` (radspider runs no other) |
 | Scopes | `image.write`, `marks.read`, `marks.write`, `segments.read`, `segments.write`. `image.read` is always held; radspider asks the user for the rest |
 | Typed settings | `sigma` slider, `live` switch, `mode` segmented, `note` text, `tint` colour, `map` colour map, `token` secret |
 | Panel `dash` | `ctx.settings`, `Result(settings=)` (*Wider*), `ctx.plugin_state` (run counter), `ctx.granted`, `Split`, `Stack`, `Canvas`, `Value`, `rp.Widget("segments")` |
@@ -74,3 +73,10 @@ A value the host did not give shows as `none`. The labels are marked texts with 
 | Not granted | `outside_segments` and `study` name the missing scope; `report` leaves out what it may not add; `windows_demo` returns no series on a first run without `image.write` |
 | Not here | `rp.Viewport`; controllers |
 | Verified | radspider `ui-architecture` (`ba10aa7`), `cargo test --test plugins` with `RADSPIDER_PLUGIN_PIP=1` on a local copy patched to grant each plugin the scopes of its manifest (unpatched, the tests grant only `image.read` and fail with `Not granted`): 28 of 28 pass, including the three testkit tests; a temporary test (not committed) ran the `dash` panel (first run, *Wider*: plugin state and the `sigma` write came back) and `widgets_demo` (first run, *Step*, *Fill*). The `ocean` theme, the other new settings controls and the GUI are not checked |
+
+## 4.0.0
+
+| | |
+|---|---|
+| Change | Plugin API reset to 1 (`api = 1`). No code change in what runs |
+| Verified | Not rerun after the reset to plugin API 1 |

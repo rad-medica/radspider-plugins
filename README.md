@@ -7,13 +7,11 @@ Proprietary, © 2026 Alberto Rojas Astorga, RadMedica E.I.R.L. All rights reserv
 
 - One folder per plugin, named exactly as its id: `plugin.toml` + a Python module (+ `requirements.txt`), or, for a native plugin, Rust source and its executables in `bin/<os>-<arch>/`.
 - Install one: copy its folder into `<config>/plugins/` (beside `settings.toml`) or in radspider Settings → Modules → *Install folder…* (or *Install .zip…* of the folder). radspider makes the venv and pip-installs `requirements.txt`.
-- How plugins work (manifest, SDK, protocol, API 13): `docs/PLUGINS.md` in the radspider repository. Summary of what this repo relies on: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-- Every plugin is `api = 13` and lists its permissions in `scopes`; radspider runs no older API.
+- How plugins work (manifest, SDK, protocol): `docs/PLUGINS.md` in the radspider repository. Summary of what this repo relies on: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- Every plugin is `api = 1` and lists its permissions in `scopes`; radspider runs no older API.
 - Plugin folders stay at the repository root on purpose: radspider's `tests/plugins.rs` resolves `../radspider-plugins/<id>`.
 
 ## Plugins
-
-Every plugin declares `api = 12`: it needs radspider with plugin API 12 (rad-medica/radspider#15); an older radspider refuses it.
 
 | Folder | API | Needs | What | Docs |
 |---|---|---|---|---|

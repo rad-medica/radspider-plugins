@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Plugin version
 ## [Unreleased]
 
 ### Changed (breaking)
+- The plugin API is reset to 1 (`api = 1`): radspider numbers no earlier levels and refuses any other value. Major bump of every plugin: `auto-segmentation` 4.0.0, `birads` 5.0.0, `examples` 4.0.0, `gestures` 4.0.0, `lirads` 5.0.0, `lung-ct-analyzer` 4.0.0, `lungrads` 5.0.0, `measurement-reference` 4.0.0, `numpy-demo` 4.0.0, `pirads` 5.0.0, `radiomics` 4.0.0, `roi-tools` 6.0.0, `rust-example` 4.0.0, `sam` 4.0.0, `series-identifier` 4.0.0, `skeletal-radiology` 4.0.0, `testkit` 4.0.0, `tirads` 5.0.0, `tractography` 4.0.0, `voice` 4.0.0, `volume-tools` 4.0.0. Native executables unchanged (wire protocols 5 and 6 stay). Not rerun in radspider.
+
+### Changed (breaking)
 - Every plugin moves to radspider plugin API 13 (needs radspider with plugin API 13; older viewers refuse them) and lists its permissions in `scopes`, the minimum it uses. New major versions: `auto-segmentation`, `examples`, `gestures`, `lung-ct-analyzer`, `measurement-reference`, `numpy-demo`, `radiomics`, `rust-example`, `sam`, `series-identifier`, `skeletal-radiology`, `testkit`, `tractography`, `voice`, `volume-tools` 3.0.0; `birads`, `lirads`, `lungrads`, `pirads`, `tirads` 4.0.0; `roi-tools` 5.0.0.
 - `gestures` (Windows and Linux x86_64) and `rust-example` (Windows x86_64) executables rebuilt against the API 13 SDK; the Windows `gestures.exe` is now an MSVC build with a static CRT.
 - `org.radspider.testkit` 3.0.0 exercises API 13: a panel (`dash`) with typed settings, plugin state, `Split` / `Stack` / `Canvas` and the viewer's Segments widget, and a theme (`ocean`).

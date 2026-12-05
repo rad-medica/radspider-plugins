@@ -1,5 +1,4 @@
-"""LI-RADS structured liver CT/MRI report: the user draws observations on a Couinaud schematic of the liver (api 8
-sketch) in patients at high risk for hepatocellular carcinoma. Each observation gets its segment from where it sits,
+"""LI-RADS structured liver CT/MRI report: the user draws observations on a Couinaud schematic of the liver (sketch) in patients at high risk for hepatocellular carcinoma. Each observation gets its segment from where it sits,
 its size and major features, the LI-RADS v2018 diagnostic category (computed from the diagnostic table, adjusted by
 ancillary features) or the category the reader assigns before the table (LR-NC, LR-1, LR-2, LR-M, LR-TIV), and the
 management of each category.
