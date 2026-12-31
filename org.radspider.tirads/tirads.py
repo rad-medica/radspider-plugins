@@ -66,6 +66,7 @@ LEVELS = {
     5: (rp.tr("TR5: highly suspicious"), 10, 5, rp.tr("Follow-up ultrasound every year for up to 5 years")),
 }
 
+TONES = {1: "ok", 2: "ok", 3: "accent", 4: "warn", 5: "error"}
 NODE_STATES = [rp.tr("Normal"), rp.tr("Indeterminate"), rp.tr("Suspicious")]
 NODE_LEVELS = [  # (key, label, short text, central: VI and VII give N1a, the lateral levels N1b, rect x y w h)
     ("r1", rp.tr("Right level I"), "I", False, (120, 14, 90, 40)),
@@ -292,7 +293,7 @@ def report(volume, ctx):
             m["data"] = {k: encode(c["%s_%d" % (k, m["id"])]) for k in keys if "%s_%d" % (k, m["id"]) in c}
 
     rows, nodes, worst, outside = [], [], {}, False
-    nodules = 0
+    nodules = top = 0
     for m in marks:
         kind, where = locate(m["x"], m["y"])
         data = m.setdefault("data", {})
@@ -301,7 +302,8 @@ def report(volume, ctx):
             m["form"], m["title"] = "circle", rp.tr("Nodule {n}", n=nodules)
             rows += [[m["title"], ""], [rp.tr("Location"), LOCATIONS[where]]]
             tr = nodule(data, rows)
-            m["label"], m["tone"] = "N%d TR%d" % (nodules, tr), "error" if tr == 5 else "warn" if tr == 4 else "accent"
+            top = max(top, tr)
+            m["label"], m["tone"] = "N%d TR%d" % (nodules, tr), TONES[tr]
             m["where"] = LOCATIONS[where]
         elif kind == "node":
             nodes.append((m, where))
@@ -368,11 +370,10 @@ def report(volume, ctx):
                                     "or delete it."), "warn"))
     if value["selected"] is not None:
         kind = locate(selected["x"], selected["y"])[0]
-        head = [rp.Label(selected["title"] or rp.tr("Outside the schematic")), rp.Button("delete", rp.tr("Delete"),
-                                                                                         icon="trash")]
-        if selected["where"] is not None:
-            head.insert(1, rp.Label(selected["where"], weak=True))
-        blocks += [rp.Separator(), rp.Row(head)] + (editor(kind, selected["data"], selected["id"]) if kind else [])
+        blocks.append(rp.Card(editor(kind, selected["data"], selected["id"]) if kind else [],
+                              title=selected["title"] or rp.tr("Outside the schematic"), note=selected["where"] or "",
+                              icon="circle" if kind == "nodule" else "square" if kind else "question",
+                              actions=[rp.Button("delete", rp.tr("Delete"), icon="trash")]))
     blocks += [
         rp.Section(rp.tr("Cervical lymph node classes"), [rp.Label(rp.tr(
             "Suspicious: microcalcifications, cystic change, peripheral or diffuse increased vascularity, or "
@@ -380,9 +381,8 @@ def report(volume, ctx):
             "(ETA 2013)."), weak=True)], open=False),
         rp.Section(rp.tr("Staging"), staging),
         rp.TextField("comment", rp.tr("Comment"), comment, max_length=500),
-        rp.Separator(),
-        rp.Label(rp.tr("Report")),
-        rp.Table(rows),
+        rp.Card(([rp.Value(rp.tr("ACR TI-RADS"), LEVELS[top][0], tone=TONES[top])] if top else []) + [rp.Table(rows)],
+                title=rp.tr("Report"), icon="clipboard-text"),
         rp.Label(
             rp.tr(
                 "ACR TI-RADS (Tessler et al., JACR 2017); lymph nodes: ETA 2013; TNM: AJCC 8th "

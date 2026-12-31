@@ -404,15 +404,16 @@ def report(volume, ctx):
     if outside:
         blocks.append(rp.Note(rp.tr("A mark outside the breasts is not reported: move it or delete it."), "warn"))
     if selected is not None:
-        title = selected["title"] or rp.tr("Outside the schematic")
-        blocks += [rp.Separator(), rp.Row([rp.Label(title), rp.Button("delete", rp.tr("Delete"), icon="trash")])]
-        blocks += editor
+        blocks.append(rp.Card(editor, title=selected["title"] or rp.tr("Outside the schematic"),
+                              icon="circle" if selected["title"] else "question",
+                              actions=[rp.Button("delete", rp.tr("Delete"), icon="trash")]))
     blocks += [
         rp.Separator(),
         rp.Choice("overall", rp.tr("Overall assessment"), options, str(final)),
         f.text("comment", rp.tr("Comment")),
-        rp.Label(rp.tr("Report")),
-        rp.Table(rows),
+        rp.Card(([] if code is None else [rp.Value(rp.tr("Overall assessment"), CATEGORIES[code][0],
+                                                   tone=TONES.get(code, "error"))]) + [rp.Table(rows)],
+                title=rp.tr("Report"), icon="clipboard-text"),
         rp.Label(
             rp.tr(
                 "Categories are the reader's choice; the overall assessment follows the ACR hierarchy "

@@ -1154,7 +1154,7 @@ def _fake_rp():
         return wrap
 
     rp.tr, rp.tool = tr, tool
-    for kind in ("Label", "Table", "Row", "Section", "Button", "Window", "Result"):
+    for kind in ("Label", "Note", "Pill", "Spacer", "Table", "Row", "Section", "Button", "Window", "Result"):
         setattr(rp, kind, lambda *a, _k=kind, **kw: _Block(_k, *a, **kw))
     return rp
 
@@ -1273,7 +1273,7 @@ class LayerTests(unittest.TestCase):
         self.assertEqual(self.model_cell(blocks), "tracew · unreliable: no standard b-value")
         detail = [b for b in blocks if b.kind == "Section" and b.args[0] == "Model detail"][0].args[1]
         self.assertNotIn("Probability", [str(c) for b in detail if b.kind == "Table" for c in b.args[0][0]])
-        self.assertTrue(any(b.kind == "Label" and b.kwargs.get("weak") for b in detail))
+        self.assertTrue(any(b.kind == "Note" and b.args[1] == "warn" for b in detail))
         dwi_b = dict(_MR_DWI, **{"0018,9087": 1000.0})
         blocks, _ = self.call(dwi_b, dict(mr, b_values=[0.0, 1000.0]), *AXIAL,
                               mock.Mock(return_value=[("t2w", 0.7)]))

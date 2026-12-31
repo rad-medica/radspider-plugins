@@ -32,3 +32,5 @@ name = "Español"
 "Done" = "Hecho"
 "pyradiomics {version}: {features} features × {n} segment, classes {classes}. Failed: {failed}" = { one = "pyradiomics {version}: {features} características × {n} segmento, clases {classes}. Con fallo: {failed}", other = "pyradiomics {version}: {features} características × {n} segmentos, clases {classes}. Con fallo: {failed}" }
 "pyradiomics {version}: {features} features × {n} segment, classes {classes}." = { one = "pyradiomics {version}: {features} características × {n} segmento, clases {classes}.", other = "pyradiomics {version}: {features} características × {n} segmentos, clases {classes}." }
+"Feature classes" = "Clases de características"
+"Options" = "Opciones"

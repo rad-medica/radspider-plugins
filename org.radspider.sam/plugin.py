@@ -34,6 +34,11 @@ POINTS = 5  # random points of the neighbour's mask, as OHIF's numRandomPoints
 # ---- image and prompts ------------------------------------------------------------------------------------------
 
 
+def _main(message, table, plots=(), tone="ok"):
+    """The answer's window: the result as a note, then the charts and the table."""
+    return [rp.Window("main", None, [rp.Note(message, tone), *plots, rp.Table(table)])]
+
+
 def resize_bilinear(img, h, w):
     """img (H, W, C) float -> (h, w, C), half-pixel centres, numpy only."""
     H, W = img.shape[:2]
@@ -284,7 +289,7 @@ def bidirectional(volume, ctx):
         rows.append([s.name, z, round(float(lmm), 1), round(float(smm), 1)])
     if "marks.write" not in ctx.granted:
         rois = []  # the table still answers; the host would refuse the whole run for a measurement it may not add
-    return rp.Result(table=rows, rois=rois, message=rp.trn(len(rois), "{n} measurement added", "{n} measurements added"))
+    return rp.Result(windows=_main(rp.trn(len(rois), "{n} measurement added", "{n} measurements added"), rows), rois=rois)
 
 
 @rp.segmentation("segment_3d")

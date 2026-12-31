@@ -4,6 +4,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Plugin version
 
 ## [Unreleased]
 
+### Changed
+- Window UI pass with the host widgets (`docs/DEVELOPING.md` → *Window UI*); entries, control names, parameters and results unchanged. Minor bump: `birads`, `lirads`, `lungrads`, `pirads`, `tirads` 5.1.0; `auto-segmentation`, `lung-ct-analyzer`, `radiomics`, `sam`, `series-identifier`, `skeletal-radiology`, `tractography`, `volume-tools` 4.1.0; `roi-tools` 6.1.0.
+  - RADS reports: the selected mark is a card (title, place, *Delete* in its header); the report table sits in a *Report* card headed by a stat tile with the overall category in its tone (PI-RADS adds prostate volume and PSA density tiles). TI-RADS marks of TR1–2 turn green like the tile. LI-RADS *high risk* is a switch.
+  - `radiomics`: feature classes in a card (*All classes* / *No classes* in its header, two columns), options in a section, *Extract* last; the status is a note.
+  - `lung-ct-analyzer`, `skeletal-radiology`: the result is a note at the top, table, charts and picture (skeletal: picture first) in tabs, the sliders in an *Adjust* section, instead of one long column. `lung-ct-analyzer` *volumes*: note, chart and table in one window.
+  - `roi-tools`, `volume-tools`, `sam`, `tractography`: the message is a note (*Done:*, or *Warning:* when tractography finds no fibre) above the charts and the table.
+  - `series-identifier`: modality and region as pills, *Refresh* on the right; the model's b-value remarks are notes. `auto-segmentation`: buttons and states aligned on the right, an empty search says so as an empty state.
+
 ### Changed (breaking)
 - The plugin API is reset to 1 (`api = 1`): radspider numbers no earlier levels and refuses any other value. Major bump of every plugin: `auto-segmentation` 4.0.0, `birads` 5.0.0, `examples` 4.0.0, `gestures` 4.0.0, `lirads` 5.0.0, `lung-ct-analyzer` 4.0.0, `lungrads` 5.0.0, `measurement-reference` 4.0.0, `numpy-demo` 4.0.0, `pirads` 5.0.0, `radiomics` 4.0.0, `roi-tools` 6.0.0, `rust-example` 4.0.0, `sam` 4.0.0, `series-identifier` 4.0.0, `skeletal-radiology` 4.0.0, `testkit` 4.0.0, `tirads` 5.0.0, `tractography` 4.0.0, `voice` 4.0.0, `volume-tools` 4.0.0. Native executables unchanged (wire protocols 5 and 6 stay). Not rerun in radspider.
 

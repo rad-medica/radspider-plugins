@@ -4,7 +4,7 @@
 # org.radspider.sam-med3d. See README.md.
 id = "org.radspider.sam"
 name = "SAM"
-version = "4.0.0"
+version = "4.1.0"
 api = 1
 scopes = ["marks.read", "marks.write", "segments.read", "segments.write"]
 icon = "magic-wand"

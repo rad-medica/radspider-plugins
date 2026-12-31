@@ -1,7 +1,7 @@
 # PI-RADS structured prostate MRI report: lesion scores to the PI-RADS v2.1 category, volume and PSA density.
 id = "org.radspider.pirads"
 name = "PI-RADS report"
-version = "5.0.0"
+version = "5.1.0"
 api = 1
 scopes = []
 icon = "clipboard-text"

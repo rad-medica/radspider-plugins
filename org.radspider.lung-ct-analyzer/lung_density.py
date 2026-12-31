@@ -183,8 +183,6 @@ def volumes(volume, ctx):
             "of the mediastinum (class 5). Not clinically evaluated."
         )
     return rp.Result(
-        table=table,
-        plots=[plot],
+        windows=[rp.Window("main", None, [rp.Note(message, "info"), plot, rp.Table(table)])],
         labels=(labels, NAMES) if "segments.write" in ctx.granted else None,
-        message=message,
     )

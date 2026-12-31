@@ -1,7 +1,7 @@
 # Volume tools: voxel arithmetic, two-series maps and a rigid registration (numpy + scipy). See README.md.
 id = "org.radspider.volume-tools"
 name = "Volume tools"
-version = "4.0.0"
+version = "4.1.0"
 api = 1
 scopes = ["image.write", "marks.read", "segments.read", "view.write"]
 icon = "cube"

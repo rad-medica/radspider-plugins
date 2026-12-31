@@ -109,7 +109,8 @@ class TiRadsTests(unittest.TestCase):
         captured = {}
         rp = _stand_in()
         stub = types.SimpleNamespace
-        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Note", "Row", "Section", "Separator", "Button"):
+        for kind in ("Choice", "Number", "Checkbox", "Switch", "TextField", "Label", "Note", "Row", "Section", "Separator",
+                     "Button", "Card", "Value", "Grid"):
             setattr(rp, kind, lambda *a, **k: stub())
         rp.Sketch = lambda *a, value=None, **k: captured.setdefault("value", value)
         rp.Table = lambda rows, csv=True: captured.setdefault("rows", [[str(c) for c in r] for r in rows])
@@ -176,7 +177,8 @@ class PiRadsTests(unittest.TestCase):
         captured = {}
         rp = _stand_in()
         stub = types.SimpleNamespace
-        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Note", "Row", "Section", "Separator", "Button"):
+        for kind in ("Choice", "Number", "Checkbox", "Switch", "TextField", "Label", "Note", "Row", "Section", "Separator",
+                     "Button", "Card", "Value", "Grid"):
             setattr(rp, kind, lambda *a, **k: stub())
         rp.Sketch = lambda *a, value=None, **k: captured.setdefault("value", value)
         rp.Table = lambda rows, csv=True: captured.setdefault("rows", [[str(c) for c in r] for r in rows])
@@ -239,7 +241,8 @@ class LiRadsTests(unittest.TestCase):
         captured = {}
         rp = _stand_in()
         stub = types.SimpleNamespace
-        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Note", "Row", "Section", "Separator", "Button"):
+        for kind in ("Choice", "Number", "Checkbox", "Switch", "TextField", "Label", "Note", "Row", "Section", "Separator",
+                     "Button", "Card", "Value", "Grid"):
             setattr(rp, kind, lambda *a, **k: stub())
         rp.Sketch = lambda *a, value=None, **k: captured.setdefault("value", value)
         rp.Table = lambda rows, csv=True: captured.setdefault("rows", [[str(c) for c in r] for r in rows])
@@ -312,7 +315,8 @@ class LungRadsTests(unittest.TestCase):
         captured = {}
         rp = _stand_in()
         stub = types.SimpleNamespace
-        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Note", "Row", "Section", "Separator", "Button"):
+        for kind in ("Choice", "Number", "Checkbox", "Switch", "TextField", "Label", "Note", "Row", "Section", "Separator",
+                     "Button", "Card", "Value", "Grid"):
             setattr(rp, kind, lambda *a, **k: stub())
         rp.Sketch = lambda *a, value=None, **k: captured.setdefault("value", value)
         rp.Table = lambda rows, csv=True: captured.setdefault("rows", [[str(c) for c in r] for r in rows])
@@ -346,15 +350,16 @@ class SummaryTests(unittest.TestCase):
 
         def window(id, title=None, blocks=(), size=None, icon=None, keep=False, reopen=False):
             captured.setdefault("windows", []).append(id)
-            for b in blocks:
+            for b in [c for b in blocks for c in (b.blocks if getattr(b, "kind", None) == "card" else [b])]:
                 if isinstance(b, stub) and b.kind == "table":
                     captured["rows"] = [[str(c) for c in r] for r in b.rows]
             return stub()
 
         rp = _stand_in()
-        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Note", "Row", "Section", "Separator", "Sketch",
-                     "Button"):
+        for kind in ("Choice", "Number", "Checkbox", "Switch", "TextField", "Label", "Note", "Row", "Section", "Separator",
+                     "Sketch", "Button", "Value", "Grid"):
             setattr(rp, kind, lambda *a, _k=kind, **k: stub(kind=_k))
+        rp.Card = lambda blocks, **k: stub(kind="card", blocks=blocks)
         rp.Table = lambda rows, csv=True: stub(kind="table", rows=rows)
         rp.Window = window
         rp.Result = lambda windows: windows
@@ -413,7 +418,8 @@ class BiRadsTests(unittest.TestCase):
         captured = {}
         rp = _stand_in()
         stub = types.SimpleNamespace
-        for kind in ("Choice", "Number", "Checkbox", "TextField", "Label", "Note", "Row", "Section", "Separator", "Button"):
+        for kind in ("Choice", "Number", "Checkbox", "Switch", "TextField", "Label", "Note", "Row", "Section", "Separator",
+                     "Button", "Card", "Value", "Grid"):
             setattr(rp, kind, lambda *a, **k: stub())
         rp.Sketch = lambda *a, value=None, **k: captured.setdefault("value", value)
         rp.Table = lambda rows, csv=True: captured.setdefault("rows", [[str(c) for c in r] for r in rows])
@@ -498,7 +504,8 @@ class WindowLimitTests(unittest.TestCase):
                     names += found
                 self.assertLessEqual(len(names), 64)
                 self.assertEqual(len(names), len(set(names)))
-                self.assertTrue(any(b["kind"] == "table" for b in wired[0]["blocks"]))
+                self.assertTrue(any(c["kind"] == "table" for b in wired[0]["blocks"]
+                                    for c in (b["blocks"] if b["kind"] == "card" else [b])))
                 json.dumps(wired)  # the answer must serialise as it is sent
 
 

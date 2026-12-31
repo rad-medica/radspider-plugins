@@ -359,7 +359,7 @@ def models(volume, ctx):
     rest = [] if running else leftovers()
     summary = rp.tr("{d} downloading · {r} ready ({size}) · {free} free on disk", d=running, r=len(ready),
                     size=human(sum(ready)), free=human(free_space(cache_dirs()[0])))
-    blocks = [rp.Row([rp.Label(summary), rp.Button("refresh", rp.tr("Refresh"), icon="arrow-clockwise")])]
+    blocks = [rp.Row([rp.Label(summary), rp.Spacer(), rp.Button("refresh", rp.tr("Refresh"), icon="arrow-clockwise")])]
     if note is not None:
         blocks.append(note)
     query = str(ctx.controls.get("find", "")).strip()
@@ -370,7 +370,7 @@ def models(volume, ctx):
         title, _, licence, _ = FAMILIES[w.family]
         state, button = status(w, states[w.label], confirm == str(w.index))
         return rp.Row([rp.Label(w.part), rp.Label(title, weak=True), rp.Label(detail or licence, weak=True),
-                       state, *([button] if button else [])])
+                       rp.Spacer(), state, *([button] if button else [])])
 
     if query:
         hits = [(w, matches(w, query)) for w in weights]
@@ -378,8 +378,8 @@ def models(volume, ctx):
         inner = [row(w, found) for w, found in hits]
         blocks.append(rp.Section(rp.trn(len(hits), "{n} model segments “{q}”", "{n} models segment “{q}”",
                                         q=query),
-                                 inner or [rp.Label(rp.tr("No model segments a structure with that name. Names are "
-                                                          "in English, as the models give them."), weak=True)]))
+                                 inner or [rp.Empty(rp.tr("No model segments a structure with that name. Names are "
+                                                          "in English, as the models give them."))]))
     else:
         for region, title in REGIONS.items():
             inner = [row(w) for w in weights if w.region == region]
@@ -388,7 +388,7 @@ def models(volume, ctx):
             blocks.append(rp.Section(title, inner, open=region in ("body", "liver")))
     blocks.append(rp.Section(rp.tr("Models and licences"), [
         b for family, (title, description, licence, url) in FAMILIES.items() for b in (
-            rp.Row([rp.Label(title), rp.Label(rp.tr("Licence: {licence}", licence=licence), weak=True),
+            rp.Row([rp.Label(title), rp.Label(rp.tr("Licence: {licence}", licence=licence), weak=True), rp.Spacer(),
                     rp.Button("web_" + family, rp.tr("Website"), icon="globe", help=url)]),
             rp.Label(description, weak=True))
     ], open=False))
@@ -397,7 +397,7 @@ def models(volume, ctx):
         rp.Row([rp.Label(rp.tr("Leftovers are counted when no download runs") if running else
                          rp.trn(len(rest), "{n} leftover of interrupted downloads ({size})",
                                 "{n} leftovers of interrupted downloads ({size})",
-                                size=human(sum(size_of(p) for p in rest))), weak=True),
+                                size=human(sum(size_of(p) for p in rest))), weak=True), rp.Spacer(),
                 rp.Button("clean", rp.tr("Clean up"), icon="broom",
                           help=rp.tr("Removes what interrupted downloads left behind. Not while a download runs"))]),
         rp.Label(rp.tr("Downloads go on when this window closes and stop when radspider closes."), weak=True),

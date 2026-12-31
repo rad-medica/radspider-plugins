@@ -26,6 +26,11 @@ CLOSED = ("polygon", "ellipse")
 # ------------------------------------------------------------------ geometry helpers
 
 
+def _main(message, table, plots=(), tone="ok"):
+    """The answer's window: the result as a note, then the charts and the table."""
+    return [rp.Window("main", None, [rp.Note(message, tone), *plots, rp.Table(table)])]
+
+
 def _need(ctx, scope):
     """What is not granted is absent from the call: say so instead of "there is none"."""
     if scope not in ctx.granted:
@@ -210,7 +215,7 @@ def export_rois(volume, ctx):
             "{n} measurement: Save as CSV… writes the table (no place in the patient: mm are from the first voxel)",
             "{n} measurements: Save as CSV… writes the table (no place in the patient: mm are from the first voxel)",
         )
-    return rp.Result(table=table, message=message)
+    return rp.Result(windows=_main(message, table))
 
 
 # ------------------------------------------------------------------ 2. Rotate ROI
@@ -240,7 +245,7 @@ def rotate_roi(volume, ctx):
     message = rp.trn(
         len(chosen), "Rotated {n} measurement by {angle}°", "Rotated {n} measurements by {angle}°", angle="%g" % angle
     )
-    return rp.Result(table=table, replace_rois=replace, message=message)
+    return rp.Result(windows=_main(message, table), replace_rois=replace)
 
 
 # ------------------------------------------------------------------ 3. Points to line
@@ -274,7 +279,7 @@ def points_to_line(volume, ctx):
     message = rp.tr(
         "{n} probes joined: {added} added, path length {length} mm", n=len(probes), added=len(added), length="%.1f" % length
     )
-    return rp.Result(table=table, rois=added, message=message)
+    return rp.Result(windows=_main(message, table), rois=added)
 
 
 # ------------------------------------------------------------------ 4. Sphere volumes
@@ -310,7 +315,7 @@ def sphere_volumes(volume, ctx):
         change="%+.2f" % change,
         ratio="%.2f" % (v2 / v1),
     )
-    return rp.Result(table=table, message=message)
+    return rp.Result(windows=_main(message, table))
 
 
 # ------------------------------------------------------------------ 5. ROIs to labels
@@ -379,7 +384,7 @@ def rois_to_labels(volume, ctx):
         ml="%.2f" % (total * ml),
         shapes=len(shapes),
     )
-    return rp.Result(table=table, labels=(labels, [order[i - 1] for i in kept]), message=message)
+    return rp.Result(windows=_main(message, table), labels=(labels, [order[i - 1] for i in kept]))
 
 
 # ------------------------------------------------------------------ 6. Sector statistics
@@ -528,7 +533,7 @@ def sector_statistics(volume, ctx):
         image=k + 1,
         pixels=int(ys.size),
     )
-    return rp.Result(table=table, plots=plots, rois=rois, message=message)
+    return rp.Result(windows=_main(message, table, plots), rois=rois)
 
 
 # ------------------------------------------------------------------ 7. Count points
@@ -596,7 +601,7 @@ def count_points(volume, ctx):
             "{n} marks of {types} type(s), no line to give a density",
             types=len(totals),
         )
-    return rp.Result(table=table, plots=plots, message=message)
+    return rp.Result(windows=_main(message, table, plots))
 
 
 # ------------------------------------------------------------------ 8. Grow from seed
@@ -668,4 +673,4 @@ def grow_from_seed(volume, ctx):
         "{n} voxels, {ml} ml (segment needs MPR open on the series)",
         ml="%.2f" % ml,
     )
-    return rp.Result(table=table, labels=(region.astype(np.uint8), [name]), message=message)
+    return rp.Result(windows=_main(message, table), labels=(region.astype(np.uint8), [name]))

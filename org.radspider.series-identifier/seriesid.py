@@ -176,14 +176,14 @@ def _model(volume, ctx, findings, series, has_geometry, b_value):
         kind = R.mr_kind(findings)
         verdict = R.model_verdict(kind, b_value, label, p, M.LOW_PROBABILITY)
         if verdict == "unreliable":  # spec call 5: no probability when four features are blind
-            detail.append(rp.Label(rp.tr("Probabilities not shown: without the standard b-value (0018,9087), four of "
-                                         "the 28 features are blind."), weak=True))
+            detail.append(rp.Note(rp.tr("Probabilities not shown: without the standard b-value (0018,9087), four of "
+                                        "the 28 features are blind."), "warn"))
         else:
             top = [[rp.tr("Class"), rp.tr("Probability")]] + [[c, "%.2f" % q] for c, q in pairs[:3]]
             detail.append(rp.Table(top))
         if label != raw:
-            detail.append(rp.Label(rp.tr("The series has a b-value above 0, so {before} becomes {after}, as the "
-                                         "reference does.", before=raw, after=label), weak=True))
+            detail.append(rp.Note(rp.tr("The series has a b-value above 0, so {before} becomes {after}, as the "
+                                        "reference does.", before=raw, after=label), "info"))
         detail.append(features_table)
         return _verdict_text(verdict, label, "%.2f" % p), detail
     except Exception as e:  # the model is a second opinion: whatever breaks it, the rules still answer
@@ -203,9 +203,9 @@ def identify(volume, ctx):
     for f in findings:
         if f.result == T.MODALITY_INFERRED:
             modality = dict(f.args).get("modality")
-    header = [rp.Label(modality or _NONE)]
-    header += [rp.Label(_result(f)) for f in findings if f.item == "region" and not f.result.startswith(_ND_PREFIX)]
-    header.append(rp.Button("refresh", rp.tr("Refresh"), icon="arrow-clockwise"))
+    header = [rp.Pill(modality or _NONE, "accent" if modality else "muted")]
+    header += [rp.Pill(_result(f), "info") for f in findings if f.item == "region" and not f.result.startswith(_ND_PREFIX)]
+    header += [rp.Spacer(), rp.Button("refresh", rp.tr("Refresh"), icon="arrow-clockwise")]
 
     rows = [[rp.tr("Item"), rp.tr("Result"), rp.tr("Evidence")]]
     rows += [[_item_label(f.item), _result(f), f.evidence] for f in findings]

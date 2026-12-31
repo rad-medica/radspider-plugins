@@ -180,6 +180,9 @@ def schematic():
     return shapes
 
 
+TONES = {5: "error", 4: "warn", 3: "accent", 2: "ok", 1: "ok"}
+
+
 @rp.tool("report")
 def report(volume, ctx):
     c = ctx.controls
@@ -225,7 +228,7 @@ def report(volume, ctx):
         cat, m["manual"] = lesion(m["data"], zone, rows)
         found.append(cat)
         m["label"] = "L%d P%s" % (count, cat or "?")
-        m["tone"] = {5: "error", 4: "warn", 3: "accent", 2: "ok", 1: "ok"}.get(cat, "accent")
+        m["tone"] = TONES.get(cat, "accent")
 
     staging = []
     for name, label in (("nodes", rp.tr("Suspicious pelvic lymph nodes")), ("bone", rp.tr("Suspicious bone lesions"))):
@@ -253,20 +256,23 @@ def report(volume, ctx):
         blocks.append(rp.Note(rp.tr("A mark outside the three sections is not reported: move it or delete it."),
                               "warn"))
     if selected is not None:
-        head = [rp.Label(selected["title"] or rp.tr("Outside the map")),
-                rp.Button("delete", rp.tr("Delete"), icon="trash")]
-        if selected["title"] is not None:  # three labels: a marked text cannot be an argument of another
-            head[1:1] = [rp.Label(t, weak=True) for t in selected["where"]]
-        blocks += [rp.Separator(), rp.Row(head)]
-        if selected["title"] is not None:
-            blocks += editor(selected["data"], selected["id"], selected["manual"])
+        inside = selected["title"] is not None
+        # three labels: a marked text cannot be an argument of another, so not one card note
+        body = [rp.Row([rp.Label(t, weak=True) for t in selected["where"]])] + editor(
+            selected["data"], selected["id"], selected["manual"]) if inside else []
+        blocks.append(rp.Card(body, title=selected["title"] or rp.tr("Outside the map"),
+                              icon="circle" if inside else "question",
+                              actions=[rp.Button("delete", rp.tr("Delete"), icon="trash")]))
     blocks += [
         rp.Separator(),
         rp.Row(staging),
         rp.TextField("comment", rp.tr("Comment"), comment, max_length=500),
-        rp.Separator(),
-        rp.Label(rp.tr("Report")),
-        rp.Table(rows),
+        rp.Card([rp.Value(rp.tr("Overall assessment"), overall,
+                          tone=TONES[max(found)] if found and None not in found else None)]
+                + ([rp.Grid(2, [rp.Value(rp.tr("Prostate volume"), ml, "ml", digits=1)]
+                            + ([rp.Value(rp.tr("PSA density"), psa / ml, "ng/ml/ml", digits=2)] if psa > 0 else []))]
+                   if ml > 0 else [])
+                + [rp.Table(rows)], title=rp.tr("Report"), icon="clipboard-text"),
         rp.Label(
             rp.tr(
                 "PI-RADS v2.1 (Turkbey et al., Eur Urol 2019). The category is computed from the scores the "

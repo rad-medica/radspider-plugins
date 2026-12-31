@@ -4,6 +4,11 @@ import numpy as np
 import radspider_plugin as rp
 
 
+def _main(message, table, plots=(), tone="ok"):
+    """The answer's window: the result as a note, then the charts and the table."""
+    return [rp.Window("main", None, [rp.Note(message, tone), *plots, rp.Table(table)])]
+
+
 def design(bvals, grads):
     """Rows of ln S = ln S0 - b gᵀDg in the unknowns (ln S0, Dxx, Dyy, Dzz, Dxy, Dxz, Dyz)."""
     b, g = np.asarray(bvals, float), np.asarray(grads, float)
@@ -146,9 +151,9 @@ def dti_tracts(volume, ctx):
              ["Seeds", len(seeds)], ["Fibres kept", int(keep.sum())],
              ["Mean FA (brain mask)", round(float(np.nanmean(fa)), 3)]]
     if not keep.any():
-        return rp.Result(table=table, message="No fibre reaches the minimum length: lower it or the stop FA")
+        return rp.Result(windows=_main("No fibre reaches the minimum length: lower it or the stop FA", table, tone="warn"))
     vols = [rp.NewVolume(fa, "FA", unit="none")] if p["fa_series"] and "image.write" in ctx.granted else []
     fibres = ([rp.Fibers(patient.astype(np.float32), lengths, name="DTI", radius=0.3)]
               if "view.write" in ctx.granted else [])
-    return rp.Result(table=table, fibers=fibres, volumes=vols,
-                     message="%d fibres from %d seeds" % (int(keep.sum()), len(seeds)))
+    return rp.Result(windows=_main("%d fibres from %d seeds" % (int(keep.sum()), len(seeds)), table), fibers=fibres,
+                     volumes=vols)

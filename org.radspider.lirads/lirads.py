@@ -235,7 +235,7 @@ def report(volume, ctx):
         if any(v in c for v in names.values()):
             m["data"] = {k: encode(c[v]) for k, v in names.items() if v in c}
 
-    found, outside, count = [], False, 0
+    found, outside, count, worst = [], False, 0, None
     for m in marks:
         data = m.setdefault("data", {})
         m["form"], m["segment"] = "circle", locate(m["x"], m["y"])
@@ -259,7 +259,8 @@ def report(volume, ctx):
     elif None in found:
         rows.append([rp.tr("Most worrying observation"), rp.tr("Not assigned: an observation has no category yet")])
     else:
-        rows.append([rp.tr("Most worrying observation"), CATEGORIES[max(found, key=ORDER.index)][0]])
+        worst = max(found, key=ORDER.index)
+        rows.append([rp.tr("Most worrying observation"), CATEGORIES[worst][0]])
     comment = str(c.get("comment", "")).strip()
     if comment:
         rows.append([rp.tr("Comment"), comment])
@@ -268,7 +269,7 @@ def report(volume, ctx):
              "selected": selected["id"] if selected is not None else None}
     blocks = [
         rp.Choice("modality", rp.tr("Exam"), MODALITIES, str(modality)),
-        rp.Checkbox("at_risk", rp.tr("Patient at high risk for HCC (cirrhosis, chronic hepatitis B, current or prior "
+        rp.Switch("at_risk", rp.tr("Patient at high risk for HCC (cirrhosis, chronic hepatitis B, current or prior "
                                      "HCC)"), risk),
         rp.Sketch("liver", rp.tr("Liver segments (Couinaud)"), W, H, schematic(), value=value,
                   max_marks=MAX_OBSERVATIONS),
@@ -277,18 +278,16 @@ def report(volume, ctx):
     if outside:
         blocks.append(rp.Note(rp.tr("A mark outside the liver is not reported: move it or delete it."), "warn"))
     if selected is not None:
-        head = [rp.Label(selected["title"] or rp.tr("Outside the schematic"))]
-        if selected["title"] is not None:
-            head.append(rp.Label(rp.tr("Segment {s}", s=selected["segment"]), weak=True))
-        head.append(rp.Button("delete", rp.tr("Delete"), icon="trash"))
-        blocks += [rp.Separator(), rp.Row(head)]
-        if selected["title"] is not None and risk:
-            blocks += editor(selected["data"], selected["id"])
+        inside = selected["title"] is not None
+        blocks.append(rp.Card(editor(selected["data"], selected["id"]) if inside and risk else [],
+                              title=selected["title"] or rp.tr("Outside the schematic"),
+                              note=rp.tr("Segment {s}", s=selected["segment"]) if inside else "",
+                              icon="circle" if inside else "question",
+                              actions=[rp.Button("delete", rp.tr("Delete"), icon="trash")]))
     blocks += [
         rp.TextField("comment", rp.tr("Comment"), comment, max_length=500),
-        rp.Separator(),
-        rp.Label(rp.tr("Report")),
-        rp.Table(rows),
+        rp.Card(([rp.Value(rp.tr("Most worrying observation"), CATEGORIES[worst][0], tone=TONES[worst])] if worst
+                 else []) + [rp.Table(rows)], title=rp.tr("Report"), icon="clipboard-text"),
         rp.Label(
             rp.tr(
                 "LI-RADS CT/MRI v2018 diagnostic algorithm. LR-NC, LR-TIV, LR-1, LR-2 and LR-M are the "

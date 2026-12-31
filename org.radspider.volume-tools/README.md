@@ -21,6 +21,7 @@ the active series is the first / fixed one, the result is a new series on its gr
 | Item | |
 |---|---|
 | Change | *PetSpectFusion* also returns its transform (`Result(transform=…)`, the 4 × 4 of `q = R (p − c) + c + t`). radspider moves the fusion layer of the second series over the active one with it, when that fusion exists; otherwise the window says *Transform not applied*. The registered series is still returned |
+| Verified (4.1.0) | **4.1.0: window layout only.** Through a scratch Rust test calling radspider's `Host::call` (Windows, radspider main 6543743) on a synthetic 64 × 64 × 12 chest phantom, with measurements and a second volume (the same phantom): all 4 tools answer and the host accepts the window. Results not re-checked. GUI not checked |
 | Verified | The transform through the SDK request path (`radspider_plugin._handle`, radspider SDK of 2026-11-27, numpy 2.5.5, scipy 1.18.1, Python 3.13, **Windows**): 64 × 64 × 48 phantom of 12 Gaussian blobs at 2 mm, moving copy moved by (4, −3, 6)° and (7, −5, 6) mm on the same grid and Frame of Reference: the returned matrix maps 5 random points to their moved place within 0.018 mm, rotation error 0.026°. **Not run in radspider** (neither the host nor the GUI), no real data; the other entries not rerun |
 
 ## 1.1.0

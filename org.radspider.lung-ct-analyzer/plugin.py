@@ -475,12 +475,11 @@ def analyze(volume, ctx):
         ),
     ]
 
-    result = rp.Result(
-        table=table,
-        plots=plots,
-        controls=controls,
-        message=message,
-    )
+    result = rp.Result(windows=[rp.Window("main", None, [
+        rp.Note(message, "info"),
+        rp.Tabs([(rp.tr("Results"), [rp.Table(table)]), (rp.tr("Charts"), plots)]),
+        rp.Section(rp.tr("Adjust"), controls),
+    ])])
     # Segments are added on every run that returns them: only on the first run and on the button, not per slider move.
     if ctx.event == "segments" or (ctx.event is None and "segments.write" in ctx.granted):
         result.labels = (labels, ["%s %s" % (c, side) for side in ("right", "left") for c in CLASSES])

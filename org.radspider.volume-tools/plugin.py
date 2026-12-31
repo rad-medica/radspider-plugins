@@ -39,6 +39,11 @@ FLIP = np.array([[0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [1.0, 0.0, 0.0]])
 
 
 @rp.synth_node("invert")
+def _main(message, table, plots=(), tone="ok"):
+    """The answer's window: the result as a note, then the charts and the table."""
+    return [rp.Window("main", None, [rp.Note(message, tone), *plots, rp.Table(table)])]
+
+
 def invert(volume, ctx):
     # Plain negation, not max + min − x: that is what the reference tool does to grey images. −NaN is NaN.
     return -volume.numpy()
@@ -197,13 +202,10 @@ def normalize(volume, ctx):
     table += stats_rows(inside, volume.unit or "")
     table += [[rp.tr("Target mean"), target], [rp.tr("Factor (target / mean)"), _sig(factor, 9)],
               [rp.tr("Series builder"), text]]
-    return rp.Result(
-        table=table,
-        message=rp.tr(
-            "Mean {mean} → factor {factor}. Series builder: Volume tools · Scale with that factor",
-            mean="%.6g" % mean, factor="%.9g" % factor,
-        ),
-    )
+    return rp.Result(windows=_main(rp.tr(
+        "Mean {mean} → factor {factor}. Series builder: Volume tools · Scale with that factor",
+        mean="%.6g" % mean, factor="%.9g" % factor,
+    ), table))
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -392,13 +394,11 @@ def delta_r2_map(volume, ctx):
     return rp.Result(
         volume=out,
         volume_name=rp.tr("Delta R2 map (TE {te} ms)", te="%g" % te),
-        table=table,
-        plots=[plot],
-        message=rp.trn(
+        windows=_main(rp.trn(
             int(values.size), "ΔR2 mean {mean} {unit} over {n} voxel ({where})",
             "ΔR2 mean {mean} {unit} over {n} voxels ({where})",
             mean="%.4g" % values.astype(np.float64).mean(), unit=unit, where=str(where)[:300],
-        ),
+        ), table, [plot]),
     )
 
 
@@ -455,8 +455,8 @@ def merge_tag_grids(volume, ctx):
         [rp.tr("Largest slice maximum before"), _sig(top)],
     ]
     return rp.Result(
-        volume=out, volume_name=rp.tr("Tag grid"), table=table,
-        message=rp.trn(nz, "Tag grid of {n} slice", "Tag grid of {n} slices"),
+        volume=out, volume_name=rp.tr("Tag grid"),
+        windows=_main(rp.trn(nz, "Tag grid of {n} slice", "Tag grid of {n} slices"), table),
     )
 
 
@@ -737,10 +737,9 @@ def rigid_register(volume, ctx):
         volume=out,
         volume_name=rp.tr("Registered (rigid)"),
         transform=transform if "view.write" in ctx.granted else None,
-        table=table,
-        message=rp.tr(
+        windows=_main(rp.tr(
             "Rotation {rx}, {ry}, {rz}°; translation {tx}, {ty}, {tz} mm; mutual information {before} → {after}",
             rx="%.2f" % d[0], ry="%.2f" % d[1], rz="%.2f" % d[2], tx="%.1f" % t[0], ty="%.1f" % t[1],
             tz="%.1f" % t[2], before="%.3f" % found["before"], after="%.3f" % found["after"],
-        ),
+        ), table),
     )

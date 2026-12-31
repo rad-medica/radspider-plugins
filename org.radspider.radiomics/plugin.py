@@ -49,28 +49,25 @@ def _options(ctx, segment_names):
 
 
 def _controls(o, segment_names):
-    out = [rp.Choice("segment", rp.tr("Segment"), [ALL_SEGMENTS] + segment_names, o["segment"])]
-    out += [rp.Checkbox("class_" + k, CLASS_LABELS[k], o["classes"][k]) for k in sorted(CLASSES)]
-    out += [
-        rp.Button("all_classes", rp.tr("All classes")),
-        rp.Button("no_classes", rp.tr("No classes")),
+    classes = rp.Card([rp.Grid(2, [rp.Checkbox("class_" + k, CLASS_LABELS[k], o["classes"][k]) for k in sorted(CLASSES)])],
+                      title=rp.tr("Feature classes"),
+                      actions=[rp.Button("all_classes", rp.tr("All classes")), rp.Button("no_classes", rp.tr("No classes"))])
+    options = [
         rp.Number("bin_width", rp.tr("Bin width"), o["bin_width"], min=0.01, max=10000.0, step=1.0,
                   help=rp.tr("Width of the grey-level bins, in the unit of the series (25 suits HU)")),
         rp.Number("resample_mm", rp.tr("Resampled voxel size (mm, 0 = none)"), o["resample_mm"], min=0.0, max=50.0,
                   step=0.5, help=rp.tr("Isotropic voxel size the image and the mask are resampled to before extraction")),
         rp.Switch("symmetric_glcm", rp.tr("Symmetrical GLCM"), o["symmetric_glcm"]),
     ]
-    out += [
+    options.append(rp.Row([
         rp.Number(k, rp.tr("LoG kernel size {number} (mm, 0 = off)", number=i + 1), o["log_sigmas"][i], min=0.0, max=50.0,
                   step=0.5,
                   help=rp.tr("Sigma of a Laplacian of Gaussian filter; features are also computed on the filtered image"))
         for i, k in enumerate(LOG_FIELDS)
-    ]
-    out += [
-        rp.Switch("wavelet", rp.tr("Wavelet features (8 decompositions, slow)"), o["wavelet"]),
-        rp.Button("extract", rp.tr("Extract"), primary=True),
-    ]
-    return out
+    ]))
+    options.append(rp.Switch("wavelet", rp.tr("Wavelet features (8 decompositions, slow)"), o["wavelet"]))
+    return [rp.Choice("segment", rp.tr("Segment"), [ALL_SEGMENTS] + segment_names, o["segment"]), classes,
+            rp.Section(rp.tr("Options"), options), rp.Button("extract", rp.tr("Extract"), primary=True)]
 
 
 def _unique_names(segments):
@@ -178,14 +175,11 @@ def radiomics(volume, ctx):
     enabled = [k for k in CLASSES if o["classes"][k]]
 
     if ctx.event != "extract":
-        return rp.Result(
-            controls=controls,
-            message=rp.trn(
-                len(segments),
-                "{n} segment. Choose the feature classes and options, then press Extract.",
-                "{n} segments. Choose the feature classes and options, then press Extract.",
-            ),
-        )
+        return rp.Result(windows=[rp.Window("main", None, controls + [rp.Note(rp.trn(
+            len(segments),
+            "{n} segment. Choose the feature classes and options, then press Extract.",
+            "{n} segments. Choose the feature classes and options, then press Extract.",
+        ), "info")])])
     if not enabled:
         raise ValueError("No feature class selected: tick at least one, then press Extract")
 
@@ -242,4 +236,5 @@ def radiomics(volume, ctx):
             "pyradiomics {version}: {features} features × {n} segments, classes {classes}.",
             **args,
         )
-    return rp.Result(table=table, controls=controls, message=message)
+    return rp.Result(windows=[rp.Window("main", None, controls + [rp.Note(message, "warn" if failed else "ok"),
+                                                                    rp.Table(table)])])

@@ -322,13 +322,13 @@ def report(volume, ctx):
     if outside:
         blocks.append(rp.Note(rp.tr("A mark outside the lungs is not reported: move it or delete it."), "warn"))
     if selected is not None:
-        delete = rp.Button("delete", rp.tr("Delete"), icon="trash")
+        delete = [rp.Button("delete", rp.tr("Delete"), icon="trash")]
         if selected["id"] in seen:
             n, lobe, sel_code = seen[selected["id"]]
-            head = [rp.Label(rp.tr("Nodule {n}", n=n)), rp.Label(LOBES[lobe], weak=True), delete]
-            blocks += [rp.Separator(), rp.Row(head)] + editor(selected["data"], selected["id"], sel_code)
+            blocks.append(rp.Card(editor(selected["data"], selected["id"], sel_code), title=rp.tr("Nodule {n}", n=n),
+                                  note=LOBES[lobe], icon="circle", actions=delete))
         else:
-            blocks += [rp.Separator(), rp.Row([rp.Label(rp.tr("Outside the schematic")), delete])]
+            blocks.append(rp.Card([], title=rp.tr("Outside the schematic"), icon="question", actions=delete))
     blocks += [
         rp.Choice("incomplete", rp.tr("Incomplete exam (category 0)"), INCOMPLETE, str(incomplete)),
         rp.Row(
@@ -338,9 +338,8 @@ def report(volume, ctx):
             ]
         ),
         rp.TextField("comment", rp.tr("Comment"), comment, max_length=500),
-        rp.Separator(),
-        rp.Label(rp.tr("Report")),
-        rp.Table(rows),
+        rp.Card(([rp.Value(rp.tr("Lung-RADS category"), CATEGORIES[code][0], tone=TONES.get(code, "warn"))] if code
+                 else []) + [rp.Table(rows)], title=rp.tr("Report"), icon="clipboard-text"),
         rp.Label(
             rp.tr(
                 "Lung-RADS v2022. The exam category is that of the most suspicious finding; without "

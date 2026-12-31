@@ -299,6 +299,15 @@ def bone_silhouette(volume, ctx):
     return labels, ["Skeletal bone"]
 
 
+def _answer(table, plots, image, rois, controls, message):
+    """One window: the result first, then table, charts and image as tabs, the controls below."""
+    return rp.Result(rois=rois, windows=[rp.Window("main", None, [
+        rp.Note(message, "ok"),
+        rp.Tabs([(rp.tr("Image"), [image]), (rp.tr("Results"), [rp.Table(table)]), (rp.tr("Charts"), plots)]),
+        rp.Section(rp.tr("Adjust"), controls),
+    ])])
+
+
 # ------------------------------------------------------------------ 1. Tool: spine
 
 
@@ -534,7 +543,7 @@ def spine(volume, ctx):
         rp.tr("Spine: Cobb {cobb}° (Moderate (25–45°)), balance {balance} mm, wedge ratio {ratio}", **spine_args),
         rp.tr("Spine: Cobb {cobb}° (Severe (≥ 45°)), balance {balance} mm, wedge ratio {ratio}", **spine_args),
     )[severity_index]
-    return rp.Result(table=table, plots=plots, images=[image], rois=rois, controls=controls, message=msg)
+    return _answer(table, plots, image, rois, controls, msg)
 
 
 # ------------------------------------------------------------------ 2. Tool: lower_limb
@@ -914,7 +923,7 @@ def lower_limb(volume, ctx):
         ),
     ]
     message = _limb_message(names, results)
-    return rp.Result(table=table, plots=plots, images=[image], rois=rois, controls=controls, message=message)
+    return _answer(table, plots, image, rois, controls, message)
 
 
 # ------------------------------------------------------------------ 3. Tool: hip_pelvis
@@ -1221,7 +1230,7 @@ def hip_pelvis(volume, ctx):
         msg = rp.tr("Hip/pelvis: Right LCEA {right_lcea}°, Tönnis {right_tonnis}°, CCD {right_ccd}°", **hip_args)
     else:
         msg = rp.tr("Hip/pelvis: Left LCEA {left_lcea}°, Tönnis {left_tonnis}°, CCD {left_ccd}°", **hip_args)
-    return rp.Result(table=table, plots=plots, images=[image], rois=rois, controls=controls, message=msg)
+    return _answer(table, plots, image, rois, controls, msg)
 
 
 # ------------------------------------------------------------------ 4. Tool: bone_morphometry
@@ -1447,7 +1456,7 @@ def bone_morphometry(volume, ctx):
         inner="%.2f" % inner_d,
         ci="%.1f" % cortical_index,
     )
-    return rp.Result(table=table, plots=plots, images=[image], rois=rois, controls=controls, message=msg)
+    return _answer(table, plots, image, rois, controls, msg)
 
 
 # ------------------------------------------------------------------ 5. Tool: foot_hand
@@ -1765,4 +1774,4 @@ def foot_hand(volume, ctx):
         rp.Slider("bone_percentile", rp.tr("Bone intensity percentile (%)"), pct, 40.0, 98.0, step=1.0),
         rp.Button("stamp", rp.tr("Stamp ROIs on image"), help=rp.tr("Adds goniometric axes and labels to the slice")),
     ]
-    return rp.Result(table=table, plots=plots, images=[image], rois=rois, controls=controls, message=msg)
+    return _answer(table, plots, image, rois, controls, msg)

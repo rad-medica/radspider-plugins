@@ -31,6 +31,7 @@ drawn as fibres in the 3D view (coloured by direction: red x, green y, blue z), 
 | Speed | Synthetic 48 × 40 × 24 × 31 volumes: 0.1 s. Not timed on a real brain DWI |
 | Requirements | `numpy>=1.26` |
 | Licence | Own code, numpy (BSD-3-Clause) |
+| Verified (4.1.0) | **4.1.0: window layout only** (answer moved to `windows`). `ruff`, `tools/validate_plugins.py`. Not run: the scratch host test gave no patient geometry. GUI not checked |
 | Verified | Through the SDK request path only (`radspider_plugin._handle`, radspider SDK at commit 1e42319, numpy 2.5.3, Python 3.13.18, Linux): synthetic DWI, 48 × 40 × 24 voxels of 1.8 × 2.0 × 2.5 mm on an oblique grid (rotated 20° and 10°), one b = 0 and 30 random directions at b = 1000, noise σ = 10 on S0 = 1000, two 4 mm-radius tubes (λ = 1.7, 0.3, 0.3 µm²/ms) along patient x and (0, 0.6, 0.8) in isotropic 0.8 µm²/ms. FA 0.799 in both tubes (analytic 0.80), 0.022 outside; 95 seeds, 72 fibres ≥ 20 mm, all 72 run along their tube's axis (|cos| > 0.97) and stay within it (+2.5 mm); every step 1.000 mm; points add up to the lengths. Refusal checked with no gradient directions. **Not run in radspider** (host or GUI), not on real DWI, segment seeding not run, no comparison with another tractography package |
 
 ## Evidence
